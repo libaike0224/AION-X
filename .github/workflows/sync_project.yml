@@ -1,0 +1,40 @@
+name: sync-project-from-release-zip
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync_project.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download AION-X AX-MATH-00.23 zip
+        run: |
+          curl -fsSL -o /tmp/aionx.zip "https://aka.doubaocdn.com/s/U8tij0Yppw"
+          ls -la /tmp/aionx.zip
+
+      - name: Unpack into repo root
+        run: |
+          rm -rf /tmp/aionx_unpack && mkdir -p /tmp/aionx_unpack
+          unzip -q /tmp/aionx.zip -d /tmp/aionx_unpack
+          cp -a /tmp/aionx_unpack/AION-X/. .
+          find . -name '__pycache__' -type d -prune -exec rm -rf {} + || true
+          ls -la
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "sync: AION-X full project (AX-MATH-00.23 v1.0)"
+            git push
+          fi
