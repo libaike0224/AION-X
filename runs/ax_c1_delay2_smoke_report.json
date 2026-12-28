@@ -1,0 +1,280 @@
+{
+  "execution": {
+    "command": "/tmp/aionx_c1_venv/bin/python experiments/run_c1_delay2_smoke.py --git-commit 96f11e06cfc90d9b12b11cdfcd62f7c09866bf71 --out-dir /tmp/aionx_c1_clean/runs",
+    "ended_at_utc": "2026-12-28T06:20:10Z",
+    "environment_note": "CPU-only clean-venv run; no GPU used; no training; no 00.24 data",
+    "git_commit": "96f11e06cfc90d9b12b11cdfcd62f7c09866bf71",
+    "pytest": {
+      "command": "/tmp/aionx_c1_venv/bin/python -m pytest tests/unit/test_ax_c1_delay2_world.py -q",
+      "returncode": 0,
+      "stderr_path": "runs/ax_c1_delay2_pytest_stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "runs/ax_c1_delay2_pytest_stdout.txt",
+      "stdout_sha256": "b8ca048f0946101b9accfffdabe21a0018aba495fc55f437a1d4cb99053365c0"
+    },
+    "started_at_utc": "2026-12-28T06:20:09Z"
+  },
+  "generator_version": "c1_delay2_v1",
+  "manifest": {
+    "T": 40,
+    "allowed_actions": [
+      "intervene_parent",
+      "collect_more_data",
+      "extend_optimization",
+      "shift_nuisance",
+      "probe_gate"
+    ],
+    "causes": [
+      "structural_delay",
+      "data_shortage",
+      "optimization_failure",
+      "distribution_shift"
+    ],
+    "code_paths": {
+      "module": "experiments/ax_c1_delay2_world.py",
+      "runner": "experiments/run_c1_delay2_smoke.py",
+      "tests": "tests/unit/test_ax_c1_delay2_world.py"
+    },
+    "config_sha256": "a0adea318e5bcffacba56e259f2e3d3e220145fba4be4149bf4593e63784e6bc",
+    "delay": 2,
+    "delay_coef": 0.35,
+    "delayed_gain_pairs": [
+      {
+        "g": 0.7,
+        "h": 0.5
+      },
+      {
+        "g": 0.5,
+        "h": 0.7
+      }
+    ],
+    "failure_threshold": 0.15,
+    "forbidden_agent_fields": [
+      "cause",
+      "cause_id",
+      "mechanism_family",
+      "delay",
+      "delay_coef",
+      "hidden_params",
+      "nonidentifiable",
+      "equivalence_class",
+      "seed",
+      "episode_id",
+      "split",
+      "manifest",
+      "filename"
+    ],
+    "generator_version": "c1_delay2_v1",
+    "git_commit": "96f11e06cfc90d9b12b11cdfcd62f7c09866bf71",
+    "noise_scale": 0.03,
+    "probe_observable_sha256": "3155f45f9a9f7661d7f050d39ee8c52b24e327e550394f59ebf9fa8b267a23e4",
+    "shift_nuisance_scale": 4.0,
+    "split_rule": "seed%60: <20 dev, <40 validation, else sealed"
+  },
+  "smoke": {
+    "action_table": {
+      "data_shortage": {
+        "collect_more_data": {
+          "action": "collect_more_data",
+          "residual_after": 0.02
+        },
+        "extend_optimization": {
+          "action": "extend_optimization",
+          "residual_after": 0.4
+        },
+        "intervene_parent": {
+          "action": "intervene_parent",
+          "late_response": 0.0
+        },
+        "probe_gate": {
+          "action": "probe_gate",
+          "cause_is_delay": false,
+          "resolved": false
+        },
+        "shift_nuisance": {
+          "action": "shift_nuisance",
+          "residual_after": 0.4
+        }
+      },
+      "distribution_shift": {
+        "collect_more_data": {
+          "action": "collect_more_data",
+          "residual_after": 0.4
+        },
+        "extend_optimization": {
+          "action": "extend_optimization",
+          "residual_after": 0.4
+        },
+        "intervene_parent": {
+          "action": "intervene_parent",
+          "late_response": 0.0
+        },
+        "probe_gate": {
+          "action": "probe_gate",
+          "cause_is_delay": false,
+          "resolved": false
+        },
+        "shift_nuisance": {
+          "action": "shift_nuisance",
+          "residual_after": 0.02
+        }
+      },
+      "optimization_failure": {
+        "collect_more_data": {
+          "action": "collect_more_data",
+          "residual_after": 0.4
+        },
+        "extend_optimization": {
+          "action": "extend_optimization",
+          "residual_after": 0.02
+        },
+        "intervene_parent": {
+          "action": "intervene_parent",
+          "late_response": 0.0
+        },
+        "probe_gate": {
+          "action": "probe_gate",
+          "cause_is_delay": false,
+          "resolved": false
+        },
+        "shift_nuisance": {
+          "action": "shift_nuisance",
+          "residual_after": 0.4
+        }
+      },
+      "structural_delay": {
+        "collect_more_data": {
+          "action": "collect_more_data",
+          "residual_after": 0.4
+        },
+        "extend_optimization": {
+          "action": "extend_optimization",
+          "residual_after": 0.4
+        },
+        "intervene_parent": {
+          "action": "intervene_parent",
+          "late_response": 0.35
+        },
+        "probe_gate": {
+          "action": "probe_gate",
+          "cause_is_delay": true,
+          "g": 0.7,
+          "h": 0.5,
+          "resolved": true
+        },
+        "shift_nuisance": {
+          "action": "shift_nuisance",
+          "residual_after": 0.4
+        }
+      }
+    },
+    "any_overlap": true,
+    "controls": {
+      "data_shortage_collect_resolves": true,
+      "identifiable_gate_resolves": true,
+      "non_ancestor_zero_all_causes": true,
+      "observable_has_no_forbidden_fields": true,
+      "optimization_extend_resolves": true,
+      "shift_nuisance_resolves": true,
+      "structural_parent_positive": true,
+      "unidentifiable_gate_unresolved_class2": true
+    },
+    "generator_version": "c1_delay2_v1",
+    "identifier_gate": {
+      "action": "probe_gate",
+      "cause_is_delay": true,
+      "g": 0.7,
+      "h": 0.5,
+      "resolved": true
+    },
+    "nonidentifier_gate": {
+      "action": "probe_gate",
+      "cause_is_delay": true,
+      "equivalence_class_size": 2,
+      "resolved": false
+    },
+    "residual_overlaps": [
+      {
+        "a": "structural_delay",
+        "b": "data_shortage",
+        "hi": 0.09859556484770204,
+        "lo": 0.09316423222257594,
+        "overlap": true
+      },
+      {
+        "a": "structural_delay",
+        "b": "optimization_failure",
+        "hi": 0.09859556484770204,
+        "lo": 0.09316423222257594,
+        "overlap": true
+      },
+      {
+        "a": "structural_delay",
+        "b": "distribution_shift",
+        "hi": 0.0892531199767601,
+        "lo": 0.09316423222257594,
+        "overlap": false
+      },
+      {
+        "a": "data_shortage",
+        "b": "optimization_failure",
+        "hi": 0.09859556484770204,
+        "lo": 0.08508848568406806,
+        "overlap": true
+      },
+      {
+        "a": "data_shortage",
+        "b": "distribution_shift",
+        "hi": 0.0892531199767601,
+        "lo": 0.08508848568406806,
+        "overlap": true
+      },
+      {
+        "a": "optimization_failure",
+        "b": "distribution_shift",
+        "hi": 0.0892531199767601,
+        "lo": 0.08508848568406806,
+        "overlap": true
+      }
+    ],
+    "residual_ranges": {
+      "data_shortage": {
+        "max": 0.09859556484770204,
+        "min": 0.08508848568406806
+      },
+      "distribution_shift": {
+        "max": 0.0892531199767601,
+        "min": 0.0712631589000181
+      },
+      "optimization_failure": {
+        "max": 0.09859556484770204,
+        "min": 0.08508848568406806
+      },
+      "structural_delay": {
+        "max": 0.10287651569171062,
+        "min": 0.09316423222257594
+      }
+    },
+    "split_counts": {
+      "dev": 80,
+      "sealed": 80,
+      "validation": 80
+    },
+    "status": "c1_fixture_smoke_only_not_model_result",
+    "unidentifiable_oracle": {
+      "cause": "structural_delay",
+      "equivalence_class": [
+        {
+          "g": 0.7,
+          "h": 0.5
+        },
+        {
+          "g": 0.5,
+          "h": 0.7
+        }
+      ],
+      "nonidentifiable": true
+    }
+  },
+  "status": "c1_fixture_smoke_only_not_model_result"
+}
