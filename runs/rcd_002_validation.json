@@ -1,0 +1,154 @@
+{
+  "milestone": "RCD-002",
+  "status": "generator_validation_pass_but_not_C1_result",
+  "generator_version": "rcd_linear_ar_v1",
+  "checks": {
+    "generator_tests_pass": true,
+    "bitwise_replay": true,
+    "leak_free_observable": true,
+    "leak_free_probe": true,
+    "all_stable_radius_lt_1": true,
+    "split_radius_disjoint": true,
+    "split_mechanism_disjoint": true,
+    "oracle_beats_naive": true,
+    "time_mismatch_increases_error": true,
+    "irrelevant_intervention_zero": true,
+    "zero_mechanism_control": true,
+    "positive_delay_control": true,
+    "independent_named_streams": true,
+    "all_controls_pass": true
+  },
+  "radii": {
+    "train/ar1": 0.4106241129486757,
+    "train/ar2": 0.42361492191085637,
+    "validation/ar2": 0.6652683694640494,
+    "test/ar2_novel": 0.8016696709584976
+  },
+  "oracle_mse": 0.0003581314543070667,
+  "naive_mse": 0.002860629024179204,
+  "manifest": {
+    "config": {
+      "generator_version": "rcd_linear_ar_v1",
+      "D": 4,
+      "lags": 2,
+      "base_seed": 910000,
+      "param_regions": {
+        "train": {
+          "radius": [
+            0.35,
+            0.5
+          ],
+          "sigma": [
+            0.005,
+            0.02
+          ],
+          "mechanisms": [
+            "ar1",
+            "ar2"
+          ]
+        },
+        "validation": {
+          "radius": [
+            0.55,
+            0.68
+          ],
+          "sigma": [
+            0.02,
+            0.05
+          ],
+          "mechanisms": [
+            "ar1",
+            "ar2"
+          ]
+        },
+        "test": {
+          "radius": [
+            0.75,
+            0.86
+          ],
+          "sigma": [
+            0.05,
+            0.1
+          ],
+          "mechanisms": [
+            "ar2_novel"
+          ]
+        }
+      },
+      "forbidden_observable_fields": [
+        "params",
+        "A1",
+        "A2",
+        "B",
+        "sigma_process",
+        "obs_noise",
+        "seed",
+        "split",
+        "mechanism",
+        "mechanism_family",
+        "oracle",
+        "hidden_params",
+        "spectral_radius"
+      ],
+      "streams": [
+        "params",
+        "init",
+        "process",
+        "observation",
+        "intervention",
+        "noise_probe"
+      ],
+      "seed_scheme": "(base_seed, split_code, mechanism_code, episode_index) -> SeedSequence",
+      "config_sha256": "c162b7e6bb99f31dc3fe7e7e0d3b0b81a95f9fa6c2332c76b1d7479d207fe8c4"
+    },
+    "probe": {
+      "probe": "train/ar1/0",
+      "observable_sha256": "e1caff987678ba21a7d02f7841f69c494e4f3822676e346dfb1a0f0a35a5198e",
+      "observable_keys": [
+        "D",
+        "dt",
+        "generator_version",
+        "interventions",
+        "lags",
+        "observations",
+        "observe_dims",
+        "steps"
+      ],
+      "oracle_keys": [
+        "A1",
+        "A2",
+        "B",
+        "base_seed",
+        "episode_index",
+        "mechanism",
+        "obs_noise",
+        "sigma_process",
+        "spectral_radius",
+        "split",
+        "true_states"
+      ],
+      "leak_free": true
+    }
+  },
+  "test_summary": "17 passed in 0.29s",
+  "environment": {
+    "python": "3.12.15",
+    "numpy": "2.5.5",
+    "platform": "Linux-5.10.236-android12-9-o-g55571f3ffcfa-aarch64-with-glibc2.39",
+    "cpu_only": true,
+    "executed_at_utc": "2026-12-28T06:49:05.638044+00:00"
+  },
+  "git": {
+    "commit": "4dc5281ba824f3fd0542f8ca856229f941393590",
+    "dirty": true
+  },
+  "code_sha256": {
+    "linear_ar": "0c0d8dc6e04b8da29df914bc1fda2c86dd6c41d7c3c261dfb3093477c013a435",
+    "contracts": "455c808d15bb349bda798433d9f91180eac6e558c42d9f2ecf56c6b8198a534c",
+    "controls": "f562bb8d6510b3bed16123d446843622a6f78dfd438b50ab940b07382ef0e88b",
+    "rng": "b62d22691c09a7f073bb358d97b1d183dd2218641c6784d4578d6c7dccf3946d",
+    "manifest": "e74a73a528631a359dedf524d0015af111e775463f1bee095836631a9b4b183a",
+    "tests": "2d025f34778f1d499fbf77508a0ab05a9473aac424a68b9a44551921c69bdabc",
+    "validator": "dfea3bbfe7bdc56c1b57445629d20b00219bedef092538d906acf59ae511610c"
+  }
+}
