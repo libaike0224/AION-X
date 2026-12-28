@@ -1,0 +1,70 @@
+{
+  "artifacts": {
+    "pytest_returncode": 0,
+    "pytest_stderr_path": "runs/ax_c1_delay2_pytest_stderr.txt",
+    "pytest_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pytest_stdout_path": "runs/ax_c1_delay2_pytest_stdout.txt",
+    "pytest_stdout_sha256": "b8ca048f0946101b9accfffdabe21a0018aba495fc55f437a1d4cb99053365c0",
+    "report_path": "runs/ax_c1_delay2_smoke_report.json",
+    "report_sha256": "3ff72191358e0a3d2db09069ce81489013ad4db2f821aecf99da426b0de8301b"
+  },
+  "generator_version": "c1_delay2_v1",
+  "git_commit": "96f11e06cfc90d9b12b11cdfcd62f7c09866bf71",
+  "manifest": {
+    "T": 40,
+    "allowed_actions": [
+      "intervene_parent",
+      "collect_more_data",
+      "extend_optimization",
+      "shift_nuisance",
+      "probe_gate"
+    ],
+    "causes": [
+      "structural_delay",
+      "data_shortage",
+      "optimization_failure",
+      "distribution_shift"
+    ],
+    "code_paths": {
+      "module": "experiments/ax_c1_delay2_world.py",
+      "runner": "experiments/run_c1_delay2_smoke.py",
+      "tests": "tests/unit/test_ax_c1_delay2_world.py"
+    },
+    "config_sha256": "a0adea318e5bcffacba56e259f2e3d3e220145fba4be4149bf4593e63784e6bc",
+    "delay": 2,
+    "delay_coef": 0.35,
+    "delayed_gain_pairs": [
+      {
+        "g": 0.7,
+        "h": 0.5
+      },
+      {
+        "g": 0.5,
+        "h": 0.7
+      }
+    ],
+    "failure_threshold": 0.15,
+    "forbidden_agent_fields": [
+      "cause",
+      "cause_id",
+      "mechanism_family",
+      "delay",
+      "delay_coef",
+      "hidden_params",
+      "nonidentifiable",
+      "equivalence_class",
+      "seed",
+      "episode_id",
+      "split",
+      "manifest",
+      "filename"
+    ],
+    "generator_version": "c1_delay2_v1",
+    "git_commit": "96f11e06cfc90d9b12b11cdfcd62f7c09866bf71",
+    "noise_scale": 0.03,
+    "probe_observable_sha256": "3155f45f9a9f7661d7f050d39ee8c52b24e327e550394f59ebf9fa8b267a23e4",
+    "shift_nuisance_scale": 4.0,
+    "split_rule": "seed%60: <20 dev, <40 validation, else sealed"
+  },
+  "status": "reproducibility_manifest_only"
+}

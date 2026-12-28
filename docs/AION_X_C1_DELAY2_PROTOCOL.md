@@ -32,7 +32,7 @@ C1-DELAY-2 要检验：给定一个固定的、故意不完美的基线诊断器
 - 噪声：`u1,u2 ~ N(0, 0.03^2)`，确定性 numpy `default_rng(seed)`。
 - 失败区域：`|x0(t) - M0_pred(t)| > 0.15`，只在 oracle 中，agent 不可见。
 
-**关键设计**：四类原因的初始 `baseline_residual_rmse` 区间在 20 个种子上全部重叠（见 §8 冒烟实际值），所以仅凭残差大小不能稳定分类；原因只能通过动作结果（是否加数据/加优化/移 nuisance/父节点延迟响应/门控探测）区分。
+**关键设计**：四类原因中五对原因的初始 `baseline_residual_rmse` 区间在 20 个种子上重叠（仅 structural_delay 与 distribution_shift 不重叠，见 §8 冒烟实际值），所以仅凭残差大小不能稳定区分多数原因；原因只能通过动作结果（是否加数据/加优化/移 nuisance/父节点延迟响应/门控探测）区分。
 
 ## 3. 动作菜单与观察
 
@@ -106,12 +106,12 @@ python3 experiments/run_c1_delay2_smoke.py --git-commit LOCAL_C1_SMOKE --out-dir
 - `observable_has_no_forbidden_fields=true`
 
 残差区间（20 种子，`baseline_residual_rmse`）：
-- structural_delay: [0.0932, 0.1029]
-- data_shortage: [0.0851, 0.0986]
-- optimization_failure: [0.0851, 0.0986]
-- distribution_shift: [0.0814, 0.1020]
+- structural_delay: [0.09316, 0.10288]
+- data_shortage: [0.08509, 0.09860]
+- optimization_failure: [0.08509, 0.09860]
+- distribution_shift: [0.07126, 0.08925]
 
-四类两两区间全部重叠；因此残差大小本身不能作为无泄漏标签。split 计数：dev=80、validation=80、sealed=80（4 causes × 20 seeds each）。
+六对原因中五对区间重叠（仅 structural_delay 与 distribution_shift 不重叠）；因此残差大小本身不能稳定区分多数原因，且单靠残差阈值会产生系统性混淆。split 计数：dev=80、validation=80、sealed=80（4 causes × 20 seeds each）。
 
 ## 9. 未声明事项
 
