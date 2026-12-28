@@ -65,6 +65,15 @@ D=10，`U_all = {(i,j): i≠j}`，|U_all|=90（每族分析在活跃门控/评�
 - 报告每套矩阵时必须同时报告：分母、分子四项、`den` 与 `U_all` 的差（说明未评估边来源：源不在 inter_by_node / pair 回归无效 / 其他），禁止只报比例不报分母。
 - **DeepSeek 审查项**：三套矩阵分母是否一致、是否覆盖全部有向边——本 §2.3 给出规范；当前分支草稿 `diag01_dual_channel.py` 尚未满足「U_v3 覆盖 j∈susp 源边 / pair 无效例外」（见 §12），需冻结后一次性修正并复审。
 
+### 2.3.1 `v3_overridden`（第五情形，回应 DeepSeek 第 6 轮 8136816303 M1'）
+- 定义：`v3_overridden := { (i,j) ∈ U_pair_eval : i∈susp, pair_evaluated=1, pair_hit=0, v3_hit=1 }`（即 §2.2 真值表第 3 行：v3 原始判正，被 pair 判负覆盖，`merged=0`）。它是 `U_pair_eval` 四类中 `v3_only` 的子标签，**不新增分类域**，但必须单独计数落盘。
+- **FP 归因规则（写死，无歧义）**：
+  - 合并矩阵 M_merged 中该边为 **negative**（merged=0），因此**不是 merged FP**，不计入任何 `fp_from_*` 分解；
+  - M_pair 中该边为 pair negative（计入 M_pair 的 tn 或 fn，按 truth_label）；
+  - M_v3 中该边为 v3 positive（若 truth_label=0 则计入 M_v3 的 fp），即「v3 判正被 pair 覆盖压成负」只在 v3 通道矩阵与 `v3_overridden` 计数中体现；
+  - 逐边字段新增 `v3_overridden` (bool)，并在每个 family×seed 汇总 `n_v3_overridden`。
+- **与历史复算的关系**：validation-dev v1.2 现有结果中 i∈susp 且 pair_hit=0、v3_hit=1 的边是否 >0，须在 DIAG-01 实际双通道执行记录上统计，不得由本轮历史反推；若新种子 `n_v3_overridden=0`，如实报告并保留本规则。
+
 ### 2.4 历史复算中的 v3-only 反例（历史归因，不是新诊断结果）
 - validation-dev 现有结果 JSON 的只读复算（DeepSeek 第 4/5 轮与豆包核对一致）：活跃 run 的 lag2 假边共 479 条，其中 478 条目标 i∈susp（仅说明「具备 pair 写入资格」，不能证明由 pair 独立产生），1 条为目标 i∉susp 的边：**N7, seed 533001, 边 (3,1)**，按 v9 路径只能由 v3/2SLS 通道写入 → 记为历史复算中的 **v3-only 反例**。
 - 该反例仅用于说明 v3 通道也必须校准，不代表新诊断矩阵结果，不得用于回写 v1.2 或推断新种子表现；DIAG-01 必须在实际双通道执行记录上重新统计四类与三套矩阵。
@@ -170,7 +179,7 @@ D=10，`U_all = {(i,j): i≠j}`，|U_all|=90（每族分析在活跃门控/评�
 | 项 | v0.2 正文 | v0.3 补充 | v0.4 处置 |
 |---|---|---|---|
 | D1 合并规则 | 写「i∈susp 用 best[i]≥阈值覆盖，i∉susp 保留 v3」，未写 pair 判负覆盖 v3 判正 | 未展开真值表 | §2.1–2.2 写死 `merged = pair_hit if i∈susp else v3_hit` + 8 行真值表；明确「pair 判负覆盖 v3 判正」最终 merged=0，不记作最终 FP |
-| D1 逐边字段 | FP 来源分列（3 类） | 四类 pair_only/v3_only/both/neither | §2.2 统一为四类（限 U_pair_eval）+ 未评估表 + 逐边字段清单；FP 来源拆分按 merged FP 单列 |
+| D1 逐边字段 | FP 来源分列（3 类） | 四类 pair_only/v3_only/both/neither | §2.2 统一为四类（限 U_pair_eval）+ 未评估表 + 逐边字段清单；FP 来源拆分按 merged FP 单列；§2.3.1 增补 `v3_overridden` 子标签与 FP 归因规则（回应 DeepSeek 8136816303 M1'） |
 | 混淆矩阵分母 | 未定义分母 | 提「分通道混淆矩阵」未定义 U | §2.3 定义 U_all/U_v3/U_pair_eval/U_merged 与三套矩阵及辅助表，要求报分母与未评估边来源 |
 | tol_rel | 正文写成固定判错阈值 `tol_rel=1e-12` | 未纠 | §5/§11：全部 candidate_TBD，先过尺度/病态/极端量纲测试再申请冻结 |
 | 盲复核样本量 | 草案写「8 families × 5 seeds = 40 seeds」 | 未纠 | §9.4 改为 5 unique seeds × 8 families = 40 cell-seed assignments，仅程序性盲复核、非独立 40 seeds |
