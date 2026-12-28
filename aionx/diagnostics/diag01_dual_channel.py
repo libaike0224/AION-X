@@ -177,6 +177,38 @@ def _prune_round_map(execution: dict, D: int) -> dict[tuple[int, int], int]:
     return m
 
 
+def _validate_prune_counts(execution: dict) -> dict | None:
+    """P0-A: validate raw/filtered prune counts in the consumer layer."""
+    pc = execution.get("prune_counts")
+    if pc is None:
+        return None
+    if not isinstance(pc, dict):
+        raise ValueError("prune_counts must be a dict")
+    for scope in ("main", "round1", "round2"):
+        c = pc.get(scope)
+        if not isinstance(c, dict):
+            raise ValueError(f"prune_counts missing scope {scope}")
+        raw = int(c["raw_records"])
+        lag1 = int(c["filtered_lag1"])
+        selfloop = int(c["filtered_selfloop"])
+        lag2 = int(c["lag2_edges"])
+        if raw != lag1 + selfloop + lag2:
+            raise ValueError(f"prune_counts {scope} raw != filtered_lag1 + filtered_selfloop + lag2_edges")
+    main, r1, r2 = pc["main"], pc["round1"], pc["round2"]
+    if int(main["raw_records"]) != int(r1["raw_records"]) + int(r2["raw_records"]):
+        raise ValueError("prune_counts main raw_records != round1 + round2 raw_records")
+    if (
+        int(main["filtered_lag1"]) != int(r1["filtered_lag1"]) + int(r2["filtered_lag1"])
+        or int(main["filtered_selfloop"]) != int(r1["filtered_selfloop"]) + int(r2["filtered_selfloop"])
+        or int(main["lag2_edges"]) != int(r1["lag2_edges"]) + int(r2["lag2_edges"])
+    ):
+        raise ValueError("prune_counts main filtered/lag2 counts != round1 + round2")
+    n_raw = execution.get("n_pruned_raw")
+    if n_raw is not None and int(n_raw) != int(main["raw_records"]):
+        raise ValueError(f"n_pruned_raw={n_raw} != prune_counts main raw_records={main['raw_records']}")
+    return pc
+
+
 def build_prune_ledger(execution: dict, edges: list[dict]) -> dict:
     """P0 prune ledger: partition lag2 prune events into audited U_v3 records and
     source_not_audited_pruned_edges, failing closed on duplicates/omissions/mismatch."""
@@ -184,8 +216,16 @@ def build_prune_ledger(execution: dict, edges: list[dict]) -> dict:
     audited = {int(j) for j in execution["audited_sources"]}
     pruned = _parse_prune_lists(execution, D)
     pruned_round = _prune_round_map(execution, D)
-    edge_by_key = {(int(e["target_i"]), int(e["source_j"])): e
-                   for e in edges if bool(e.get("v3_evaluated", False))}
+    edge_by_key: dict[tuple[int, int], dict] = {}
+    pruned_edges: dict[tuple[int, int], dict] = {}
+    for e in edges:
+        key = (int(e["target_i"]), int(e["source_j"]))
+        if key in edge_by_key:
+            raise ValueError(f"duplicate edge record key {key}")
+        edge_by_key[key] = e
+        if bool(e.get("pruned", False)):
+            pruned_edges[key] = e
+    edge_by_key = {k: e for k, e in edge_by_key.items() if bool(e.get("v3_evaluated", False))}
     audited_events: list[dict] = []
     unaudited_events: list[dict] = []
     seen: set[tuple[int, int]] = set()
@@ -210,7 +250,6 @@ def build_prune_ledger(execution: dict, edges: list[dict]) -> dict:
         else:
             unaudited_events.append({"target_i": int(i), "source_j": int(j),
                                      "margin": float(margin), "round": int(rnd)})
-    pruned_edges = {(int(e["target_i"]), int(e["source_j"])): e for e in edges if bool(e.get("pruned", False))}
     for key, e in pruned_edges.items():
         if not bool(e.get("v3_evaluated", False)):
             raise ValueError(f"non-U_v3 edge {key} cannot carry pruned=True; use source_not_audited_pruned_edges ledger")
@@ -235,6 +274,7 @@ def build_prune_ledger(execution: dict, edges: list[dict]) -> dict:
 
 
 def build_edge_records(execution: dict, truth_lag2: np.ndarray | None = None) -> list[dict]:
+    _validate_prune_counts(execution)
     D = int(execution["D"])
     audited = {int(j) for j in execution["audited_sources"]}
     susp = {int(k) for k in execution["susp"]}
@@ -370,10 +410,14 @@ def build_report(edges: list[dict], D: int, truth_lag2: np.ndarray | None = None
     rfa = run_fp_attribution(edges, truth_lag2) if truth_lag2 is not None else None
     excluded = None if execution is None else dict(execution.get("excluded_reason_counts", {}))
     if execution is not None:
+        prune_counts = _validate_prune_counts(execution)
         ledger = build_prune_ledger(execution, edges)
         prune_trace_counts = execution.get("prune_counts")
         n_pruned_raw = execution.get("n_pruned_raw")
+        if prune_counts is not None and n_pruned_raw is None:
+            raise ValueError("prune_counts present but n_pruned_raw missing")
     else:
+        prune_counts = None
         audited_events = [{"target_i": int(e["target_i"]), "source_j": int(e["source_j"]),
                            "margin": None if e.get("prune_margin") is None else float(e["prune_margin"]),
                            "round": e.get("prune_round")}
@@ -405,6 +449,12 @@ def build_report(edges: list[dict], D: int, truth_lag2: np.ndarray | None = None
             "fp_neither_zero": True if fb is None else fb["fp_neither"] == 0,
             "prune_ledger_identity_ok": bool(ledger["prune_ledger_identity_ok"]),
             "prune_ledger_validated": execution is not None,
+            "prune_counts_consistent": (
+                True if execution is None else (prune_counts is None or bool(
+                    prune_counts["main"]["raw_records"] ==
+                    int(prune_counts["round1"]["raw_records"]) + int(prune_counts["round2"]["raw_records"])
+                ))
+            ),
         },
     }
 
