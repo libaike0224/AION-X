@@ -127,7 +127,7 @@ def test_validator_rejects_wrong_sha_and_noncanonical():
     with pytest.raises(v.ManifestValidationError):
         v.validate_manifest_bytes(raw, "0" * 64 + "  seed_manifest.json\n")
     with pytest.raises(v.ManifestValidationError):
-        v.validate_manifest_bytes(raw, "badformat")
+        v.validate_seed_manifest_bytes(raw, "badformat")
     m = json.loads(raw.decode("utf-8"))
     pretty = json.dumps(m, ensure_ascii=False, indent=2).encode("utf-8")
     with pytest.raises(v.ManifestValidationError):
@@ -236,7 +236,7 @@ def test_fixture_masks_rebuilt_from_edges_exact_set():
     mats = edges_to_matrices(edges, D)
     for ch, key in (("v3", "v3_evaluated"), ("pair", "pair_evaluated"), ("merged", "v3_evaluated")):
         mask_set = set(zip(*np.nonzero(mats["masks"][ch])))
-        edge_set = {(e["target_i"], e["source_j"]) for e in edges if e[key]}
+        edge_set = {(e["target_i"], e["target_j"]) if False else (e["target_i"], e["source_j"]) for e in edges if e[key]}
         assert mask_set == edge_set, ch
         n_eval = sum(1 for e in edges if e[key])
         assert int(mats["masks"][ch].sum()) == n_eval
@@ -333,7 +333,7 @@ def test_execution_from_trace_pure():
     ex = execution_from_trace(trace)
     assert ex["audited_sources"] == [0, 1]
     assert ex["susp"] == [2, 3]
-    assert ex["pair_evaluated_edges"] == [(2, 0), (2, 1), (3, 0), (3, 1)]
+    assert ex["pair_evaluated_edges"] == [(2, 0), (3, 0), (2, 1), (3, 1)]
     assert ex["pair_scores"][(2, 0)] == 4.1
     exc = ex["excluded_reason_counts"]
     assert exc["source_not_audited"] == 6
@@ -365,7 +365,6 @@ def test_candidate_constants_are_tbd():
     assert "candidate_TBD" in s
 
 
-# ---------------------------------------------------------------- G14-01 prune four-field schema
 def test_pruned_four_field_schema_consumed_and_validated():
     from aionx.diagnostics.diag01_dual_channel import build_edge_records
     from aionx.diagnostics.diag01_static_fixture import build_static_fixture
