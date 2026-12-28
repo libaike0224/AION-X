@@ -1,0 +1,66 @@
+{
+  "milestone": "C1C2C3D-ACCEPTANCE",
+  "status": "qa_complete_scientific_verdict_in_results_json",
+  "executed_at_utc": "2026-12-28T06:37:33.902782+00:00",
+  "checks": {
+    "new_tests_pass": true,
+    "new_tests_summary": "45 passed in 2.06s",
+    "c1_results_exist": true,
+    "c2c3d_results_exist": true,
+    "c1_sealed_marker": true,
+    "c2c3d_sealed_marker": true,
+    "c1_code_hashes_match": true,
+    "c2c3d_code_hashes_match": true,
+    "protocols_exist": true,
+    "mutation_audit_all_caught": true,
+    "all_deliverable_checks": true
+  },
+  "gates": {
+    "C1_engineering_gates": {
+      "coverage_ge_0.80": true,
+      "brier_le_0.10": true,
+      "wrong_exact_le_0.10": true,
+      "mean_actions_le_3.0": true,
+      "all_engineering_gates": true
+    },
+    "C1_evidence_vs_strongest_baseline": {
+      "coverage_diff_vs_B3": {
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "lower_gt_zero": false
+      },
+      "brier_diff_vs_B3": {
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "lower_gt_zero": false
+      },
+      "strictly_better_than_B3": false
+    },
+    "C2C3D_gates": {
+      "C2_primary_gain": true,
+      "C2_beats_generic_full_lag2_ci": false,
+      "C3_governance": true,
+      "C3_adoption_precision": 1.0,
+      "C3_regression_rate": 0.0,
+      "D_closed_loop": true,
+      "all_passed": true
+    }
+  },
+  "C1_verdict": "active_diagnosis_engineering_fixture_demo_not_above_eig",
+  "C2C3D_verdict": {
+    "C2": "candidate_within_frozen_dsl_gain_vs_m0_generic_baseline_matches",
+    "C3": "governed_scope_adopted_global_and_bad_rejected",
+    "D": "four_cause_closed_loop_reduces_error_without_claiming_agi"
+  },
+  "mutation": {
+    "n_caught": 18,
+    "n_mutants": 18
+  },
+  "note": "QA completeness only. C1 scientific verdict is downgrade: the fixture's deterministic action signatures make the EIG baseline tie the agent. C2 is L2 within the frozen DSL. C3/D are fixture engineering demos, not AGI evidence."
+}

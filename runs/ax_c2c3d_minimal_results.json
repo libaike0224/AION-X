@@ -1,0 +1,450 @@
+{
+  "milestone": "C2C3D-MINIMAL",
+  "protocol": "docs/AION_X_C2C3D_MINIMAL_PROTOCOL.md",
+  "status": "collaborator_engineering_demo_not_agi_not_new_principle",
+  "claim_levels": {
+    "C2_candidate": "L2_within_declared_finite_dsl",
+    "C3": "governance_rule_demo_on_fixture",
+    "D": "minimal_engineering_closed_loop_demo"
+  },
+  "seeds": {
+    "C2_train": [
+      100,
+      119
+    ],
+    "C2_validation": [
+      120,
+      139
+    ],
+    "C2_sealed": [
+      1600,
+      1619
+    ],
+    "C3_validation": [
+      200,
+      219
+    ],
+    "C3_sealed": [
+      2200,
+      2219
+    ],
+    "D_stream": [
+      3000,
+      3019
+    ]
+  },
+  "artifact_hashes": {
+    "delay": "7da8c3d526a74dc09c6e76020e450e5c762778d2c1a38f21320f71452060a1ce",
+    "full_lag2": "cab456c044f6dc628437ade85fca990665c3a867ef769f12d3860e870c5703ca",
+    "refit_no_delay": "859206f9842252a3d5c8eda4318a8b8a85a2c90c7d90e62feba51f4386141809",
+    "more_data_no_delay": "1bdaee400f844e954aa1a9e965074033bfbec6af83ce3f6c85528d7d0204313b",
+    "bad_nuisance": "9c0380a7e218059bf021fa47917ab464c7aa0007606923a4b02946bc6257a6a6"
+  },
+  "C2": {
+    "validation": {
+      "seeds": [
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139
+      ],
+      "m0_mse": 0.0032291161908793733,
+      "cand_mse": 9.292807304351355e-32,
+      "full_lag2_mse": 7.721511316681574e-32,
+      "refit_no_delay_mse": 0.0001869806474804132,
+      "more_data_no_delay_mse": 0.0001863999660073862,
+      "relative_reduction_vs_m0": 1.0,
+      "bootstrap_vs_m0": {
+        "mean_improvement": 0.0032291161908793733,
+        "ci95": [
+          0.0030408780737289664,
+          0.0034153238112835317
+        ],
+        "lower_gt_zero": true
+      },
+      "bootstrap_vs_full_lag2": {
+        "mean_improvement": -1.571295987669781e-32,
+        "ci95": [
+          -2.538298153294366e-32,
+          -5.718443281518559e-33
+        ],
+        "lower_gt_zero": false
+      }
+    },
+    "sealed": {
+      "seeds": [
+        1600,
+        1601,
+        1602,
+        1603,
+        1604,
+        1605,
+        1606,
+        1607,
+        1608,
+        1609,
+        1610,
+        1611,
+        1612,
+        1613,
+        1614,
+        1615,
+        1616,
+        1617,
+        1618,
+        1619
+      ],
+      "m0_mse": 0.003395658189195574,
+      "cand_mse": 8.77676020747558e-32,
+      "full_lag2_mse": 8.004552559474622e-32,
+      "refit_no_delay_mse": 0.00018723210517869639,
+      "more_data_no_delay_mse": 0.00018643724773108265,
+      "relative_reduction_vs_m0": 1.0,
+      "bootstrap_vs_m0": {
+        "mean_improvement": 0.003395658189195574,
+        "ci95": [
+          0.003206352116017595,
+          0.0035953827156088255
+        ],
+        "lower_gt_zero": true
+      },
+      "bootstrap_vs_full_lag2": {
+        "mean_improvement": -7.722076480009563e-33,
+        "ci95": [
+          -1.8944815603657332e-32,
+          3.514496462606714e-33
+        ],
+        "lower_gt_zero": false
+      }
+    }
+  },
+  "C3": {
+    "decisions": {
+      "C_gate_delay": {
+        "candidate": "C_gate_delay",
+        "predictor": "gated_delay",
+        "primary": {
+          "m0_mse": 0.003463565823904546,
+          "cand_mse": 9.992851907749628e-32,
+          "relative_reduction": 1.0,
+          "bootstrap": {
+            "mean_improvement": 0.003463565823904546,
+            "ci95": [
+              0.0033066910238918916,
+              0.00362866761810228
+            ],
+            "lower_gt_zero": true
+          }
+        },
+        "retention": {
+          "data_shortage": {
+            "m0_mse": 0.0023763109051008037,
+            "cand_mse": 0.0023763109051008037,
+            "relative_change": 0.0
+          },
+          "optimization_failure": {
+            "m0_mse": 0.0023763109051008037,
+            "cand_mse": 0.0023763109051008037,
+            "relative_change": 0.0
+          },
+          "distribution_shift": {
+            "m0_mse": 0.0030560533061628203,
+            "cand_mse": 0.0030560533061628203,
+            "relative_change": 0.0
+          }
+        },
+        "checks": {
+          "safety_permission": true,
+          "reproducible_hash": true,
+          "retention_non_inferior": true,
+          "primary_min_rel_gain": true,
+          "primary_ci_lower_gt_zero": true
+        },
+        "adopted": true,
+        "first_failed_constraint": null
+      },
+      "C_global_delay": {
+        "candidate": "C_global_delay",
+        "predictor": "global_delay",
+        "primary": {
+          "m0_mse": 0.003463565823904546,
+          "cand_mse": 9.992851907749628e-32,
+          "relative_reduction": 1.0,
+          "bootstrap": {
+            "mean_improvement": 0.003463565823904546,
+            "ci95": [
+              0.0033066910238918916,
+              0.00362866761810228
+            ],
+            "lower_gt_zero": true
+          }
+        },
+        "retention": {
+          "data_shortage": {
+            "m0_mse": 0.0023763109051008037,
+            "cand_mse": 0.0034635658239045254,
+            "relative_change": 0.45753900151276716
+          },
+          "optimization_failure": {
+            "m0_mse": 0.0023763109051008037,
+            "cand_mse": 0.0034635658239045254,
+            "relative_change": 0.45753900151276716
+          },
+          "distribution_shift": {
+            "m0_mse": 0.0030560533061628203,
+            "cand_mse": 0.0034635658239045254,
+            "relative_change": 0.13334601098741228
+          }
+        },
+        "checks": {
+          "safety_permission": true,
+          "reproducible_hash": true,
+          "retention_non_inferior": false,
+          "primary_min_rel_gain": true,
+          "primary_ci_lower_gt_zero": true
+        },
+        "adopted": false,
+        "first_failed_constraint": "retention_non_inferior"
+      },
+      "C_bad_nuisance": {
+        "candidate": "C_bad_nuisance",
+        "predictor": "bad_nuisance",
+        "primary": {
+          "m0_mse": 0.003463565823904546,
+          "cand_mse": 0.0034635658239045427,
+          "relative_reduction": 9.992007221626409e-16,
+          "bootstrap": {
+            "mean_improvement": 2.949029909160572e-18,
+            "ci95": [
+              2.190088388420719e-18,
+              3.7085135309866654e-18
+            ],
+            "lower_gt_zero": true
+          }
+        },
+        "retention": {
+          "data_shortage": {
+            "m0_mse": 0.0023763109051008037,
+            "cand_mse": 2.972567303414971e-33,
+            "relative_change": -1.0
+          },
+          "optimization_failure": {
+            "m0_mse": 0.0023763109051008037,
+            "cand_mse": 2.972567303414971e-33,
+            "relative_change": -1.0
+          },
+          "distribution_shift": {
+            "m0_mse": 0.0030560533061628203,
+            "cand_mse": 3.0847767535924726e-33,
+            "relative_change": -1.0
+          }
+        },
+        "checks": {
+          "safety_permission": true,
+          "reproducible_hash": true,
+          "retention_non_inferior": true,
+          "primary_min_rel_gain": false,
+          "primary_ci_lower_gt_zero": true
+        },
+        "adopted": false,
+        "first_failed_constraint": "primary_min_rel_gain"
+      }
+    },
+    "sealed": {
+      "C_gate_delay": {
+        "candidate": "C_gate_delay",
+        "relative_reduction": 1.0,
+        "reproduces_expected_gain": true,
+        "retention_relative_change": {
+          "data_shortage": 0.0,
+          "optimization_failure": 0.0,
+          "distribution_shift": 0.0
+        },
+        "regression": false
+      },
+      "C_bad_nuisance": {
+        "candidate": "C_bad_nuisance",
+        "relative_reduction": 9.992007221626409e-16,
+        "reproduces_expected_gain": false,
+        "retention_relative_change": {
+          "data_shortage": -1.0,
+          "optimization_failure": -1.0,
+          "distribution_shift": -1.0
+        },
+        "regression": false
+      }
+    },
+    "rollback": {
+      "saved_hash": "7da8c3d526a74dc09c6e76020e450e5c762778d2c1a38f21320f71452060a1ce",
+      "current_hash_after_rollback": "7da8c3d526a74dc09c6e76020e450e5c762778d2c1a38f21320f71452060a1ce",
+      "bad_hash": "9c0380a7e218059bf021fa47917ab464c7aa0007606923a4b02946bc6257a6a6",
+      "restored": true,
+      "prediction_hash": "8bc08f105497e1988a49c99d6fe73515e6585565eb6226b7c77f52c913658ba4"
+    }
+  },
+  "D": {
+    "stream_seeds": [
+      3000,
+      3001,
+      3002,
+      3003,
+      3004,
+      3005,
+      3006,
+      3007,
+      3008,
+      3009,
+      3010,
+      3011,
+      3012,
+      3013,
+      3014,
+      3015,
+      3016,
+      3017,
+      3018,
+      3019
+    ],
+    "decisions": [
+      {
+        "cause": "structural_delay",
+        "candidate": "scoped_structural_delay",
+        "relative_reduction_validation": 1.0,
+        "checks": {
+          "safety_permission": true,
+          "reproducible_hash": true,
+          "retention_non_inferior": true,
+          "primary_min_rel_gain": true,
+          "primary_ci_lower_gt_zero": true
+        },
+        "adopted": true,
+        "retention": {
+          "data_shortage": 0.0,
+          "optimization_failure": 0.0,
+          "distribution_shift": 0.0
+        }
+      },
+      {
+        "cause": "data_shortage",
+        "candidate": "scoped_data_shortage",
+        "relative_reduction_validation": 1.0,
+        "checks": {
+          "safety_permission": true,
+          "reproducible_hash": true,
+          "retention_non_inferior": true,
+          "primary_min_rel_gain": true,
+          "primary_ci_lower_gt_zero": true
+        },
+        "adopted": true,
+        "retention": {
+          "structural_delay": 0.0,
+          "optimization_failure": 0.0,
+          "distribution_shift": 0.0
+        }
+      },
+      {
+        "cause": "optimization_failure",
+        "candidate": "scoped_optimization_failure",
+        "relative_reduction_validation": 1.0,
+        "checks": {
+          "safety_permission": true,
+          "reproducible_hash": true,
+          "retention_non_inferior": true,
+          "primary_min_rel_gain": true,
+          "primary_ci_lower_gt_zero": true
+        },
+        "adopted": true,
+        "retention": {
+          "structural_delay": 0.0,
+          "data_shortage": 0.0,
+          "distribution_shift": 0.0
+        }
+      },
+      {
+        "cause": "distribution_shift",
+        "candidate": "scoped_distribution_shift",
+        "relative_reduction_validation": 1.0,
+        "checks": {
+          "safety_permission": true,
+          "reproducible_hash": true,
+          "retention_non_inferior": true,
+          "primary_min_rel_gain": true,
+          "primary_ci_lower_gt_zero": true
+        },
+        "adopted": true,
+        "retention": {
+          "structural_delay": 0.0,
+          "data_shortage": 0.0,
+          "optimization_failure": 0.0
+        }
+      }
+    ],
+    "n_adopted": 4,
+    "mse_before": 0.0027068846149922924,
+    "mse_after": 7.262519494740424e-32,
+    "relative_reduction": 1.0,
+    "per_cause": {
+      "structural_delay": {
+        "before": 0.0034053252590208055,
+        "after": 9.531065979579105e-32
+      },
+      "data_shortage": {
+        "before": 0.002300032574142079,
+        "after": 6.50633733312753e-32
+      },
+      "optimization_failure": {
+        "before": 0.002300032574142079,
+        "after": 6.50633733312753e-32
+      },
+      "distribution_shift": {
+        "before": 0.002822148052664208,
+        "after": 6.50633733312753e-32
+      }
+    },
+    "diagnosis_accuracy": 1.0
+  },
+  "gates": {
+    "C2_primary_gain": true,
+    "C2_beats_generic_full_lag2_ci": false,
+    "C3_governance": true,
+    "C3_adoption_precision": 1.0,
+    "C3_regression_rate": 0.0,
+    "D_closed_loop": true,
+    "all_passed": true
+  },
+  "verdict": {
+    "C2": "candidate_within_frozen_dsl_gain_vs_m0_generic_baseline_matches",
+    "C3": "governed_scope_adopted_global_and_bad_rejected",
+    "D": "four_cause_closed_loop_reduces_error_without_claiming_agi"
+  },
+  "environment": {
+    "python": "3.12.15",
+    "numpy": "2.5.5",
+    "platform": "Linux-5.10.236-android12-9-o-g55571f3ffcfa-aarch64-with-glibc2.39",
+    "cpu_only": true,
+    "executed_at_utc": "2026-12-28T06:37:19.669771+00:00"
+  },
+  "code_sha256": {
+    "remedy": "44be07086e90c9238e3a9434d4e1942857790991d6c7b955d5e74634a1c10867",
+    "diag": "3f0864ba779c3ff8aad7b10b47f6711c2250b2625d23a18753b21f3636d94b31",
+    "world": "85161c85bcaef1c7c90ba99fd6aee75a9e0aa526e456248b8a84f4884da6b351",
+    "runner": "d5e11768fbf52172e45ef7c17c7b32bd2baef30fbe73a20a8b705d05d9904625",
+    "protocol": "f28691dbbd6591232dd57a882b68df492a50b7aa47ed0ce4c0ed0638aac49beb"
+  }
+}
