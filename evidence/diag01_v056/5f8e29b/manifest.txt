@@ -1,0 +1,38 @@
+AX-MATH-00.24-DIAG-01 v0.5.6 P0-A/P0-B evidence manifest
+================================================================
+code patch commit: 5f8e29b17ff4949ff08fab6ef2cea8ea250d85e0
+protocol errata commit: 6ba50aee833846b09722d412cfdd5bf010846618 (includes P0-A/P0-B addendum)
+v0.5.6 base commit: 0685b5e68b3d2f5d8d37026ee403877fc69d6cf8
+v0.5.6 errata commit: a1ffd5fbc5eb2df371b6d670bce685f1ca3c78a9
+branch: work/ax-math-00-24-diag01
+production baseline (unchanged): a27957469aec33d8c894e8d8316930526ce73e66
+clean tarball (5f8e29b): sha256 a6e50e346a6ce8f31b751f544fb9e81fbabfb95a4335d91ec9d9dc694f3bf83d
+environment: 4090 container autodl-container-54a349a934-b3324943; Python 3.12.3; numpy 2.3.2; pytest 9.2.0; CPU numpy path (GPU not used)
+clean path: /root/autodl-tmp/aionx_audit/doubao_v056_p1/clean_5f8e29b17ff4949ff08fab6ef2cea8ea250d85e0
+
+commands:
+  cd /root/autodl-tmp/aionx_audit/doubao_v056_p1/clean_5f8e29b17ff4949ff08fab6ef2cea8ea250d85e0
+  /root/miniconda3/bin/python -m pytest tests/unit/test_diag01_contracts.py tests/unit/test_diag01_adapter_boundary.py tests/unit/test_diag01_prune_ledger.py -q
+  cd /root/autodl-tmp/aionx_audit/probe_v056_p1 && OMP_NUM_THREADS=1 /root/miniconda3/bin/python probe_v05_l2.py
+
+results:
+  pytest: 108 passed in 1.45s (4 new tests for P0-A/P0-B)
+  probe: n_seeds=10; n_verification_all_true=10; total_edge_mismatches=0; total_merge_rule_violations=0; n_runs_with_prune=8;
+         sum_n_pruned_raw=18; sum_n_pruned_lag2_total=15; sum_n_pruned_lag2_audited=15; sum_n_pruned_lag2_source_not_audited=0;
+         all_prune_ledger_identity_ok=true; seconds=4.015
+  seeds: 999011-999020 only; no protocol/statistical/holdout/blind/calibration seeds touched
+
+source sha256 (clean tarball 5f8e29b):
+  f7fc623a88ea46748499bdf3d1f1fb35aeb9496b5d9b70a7ba8536cfe27b8019  aionx/diagnostics/diag01_dual_channel.py
+  37fafe789ec23fa5536f4eac39bdde1e7b1e3ec3c0993fca95aba295b7885264  aionx/diagnostics/diag01_v9_adapter.py
+  937e82bab194c1ab8e06cbf82b5bc4ec3d0189c1d952397442b6466797e60def  tests/unit/test_diag01_contracts.py
+  cd63e4e1842caf4276e05c8c1817fa6598aca6cfa020dac80c7cbcc2f867c5f5  tests/unit/test_diag01_adapter_boundary.py
+  5808f667e7898debe211c4a99fde1cffa846daffd1def9666593815d74a45900  tests/unit/test_diag01_prune_ledger.py
+  1597e052d049fa9b795cea607725e95d5f74d099b8e1781c25ea1e26d27f6f2b  protocol/00_24_DIAG_01_v0.5.6_ERRATA.md
+
+evidence file sha256:
+  d85c057a4791bd27968ca9d86f9646fbcab46394fa4494af8e55e3934ff48182  evidence/diag01_v056/5f8e29b/pytest.log
+  7ba5f0e153e80598bb027815dd2794028767d3a1c2a53cf77cb2adabb501630b  evidence/diag01_v056/5f8e29b/probe.log
+  10e69c245f556aeca8f63451480b8e4ef8215784e8d84ec318a88eeeeb191d4b  evidence/diag01_v056/5f8e29b/probe_v05_l2.py
+  f0edd56430ead34e4f44958a7b8b3e58fe269ec998016d20c929bf6d82103c7d  evidence/diag01_v056/5f8e29b/probe_results_v056_p1.min.json
+  (raw indented JSON sha256 on 4090: dd3adab6175d64912caaac80a1aadcf614083d200a57e6a3b65d52fd517ed9a8)
