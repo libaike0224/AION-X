@@ -52,6 +52,7 @@ errata sha256 by commit (verified with:
 evidence file sha256 (repo files):
   5d46f27c754f6400b774f53274fbf0ac80a27a9e4ce978518f1c6dc43520e435  evidence/diag01_v056/6119db2/pytest.log
   c4ef82cff23cc09a1811526533d3d2d31bda7dc4334cdb2b8bf19dd3a0dde846  evidence/diag01_v056/6119db2/probe.log
-  425d6b64fe286ee5a2502e1e594a3ffec85f806caa0e8f697ffbe465e9cd772d  evidence/diag01_v056/6119db2/probe_v05_l2.py
+  2076e24ea542e18011a6f7304ce36681e9e764b2be5d94bd33ad84282d534d2f  evidence/diag01_v056/6119db2/probe_v05_l2.py
+  (raw SFTP copy on 4090 without final newline: 425d6b64fe286ee5a2502e1e594a3ffec85f806caa0e8f697ffbe465e9cd772d)
   a7b5077b7f2eb848a7711e3a2321e8f92d05a8023951c632540542ff5d0d936c  evidence/diag01_v056/6119db2/probe_results_v056_p2.min.json
   (raw indented JSON sha256 on 4090: 8d6213d0e6c19af7b197e3d942617487d35649667c221e26b9f3fd6e34bba142)
