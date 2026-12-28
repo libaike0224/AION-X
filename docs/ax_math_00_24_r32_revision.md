@@ -12,7 +12,7 @@
   - sha256：`7acd9502720893b8485ac0486f3a1e0064512b827a8876d36fadecbac5940f26`
   - 行数：约 420；默认 dry-run；只允许 `--run-pilot --approve-r30-pilot`；pilot base 种子仍限定 `810001+100*i, i=0..7`。
 - 兼容入口：`experiments/ax_math_00_24_r30_pilot.py`（旧路径改为 shim，转发到 v2；旧整数 offset 种子方案已删除）
-  - sha256：`e5531c60cd4087b189529a28cad6cf5a217bd6b2b0243639fdb4483b19033379`
+  - 远端 sha256：`e877d0e925bbfb641a0c6188dd84fcca46227515bf836f388a766536bfd99ef1`
 - 原始 R30 审计文档（分支上仍为旧版；其与本文冲突的 §5/§7 以本文为准）
   - 远端 sha256：`edd09eecf5b58090e85c443835203b453fd927159f9e3a4767b03bda3dcf2cd9`
 
