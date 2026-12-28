@@ -65,9 +65,12 @@ def validate_manifest_bytes(raw: bytes, sha256_text: str | None = None,
     """Validate raw manifest JSON bytes; return computed summary or raise."""
     try:
         text = raw.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        _fail(f"manifest is not valid UTF-8: {exc}")
+    try:
         m = json.loads(text)
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        _fail(f"manifest not valid UTF-8 JSON: {exc}")
+    except json.JSONDecodeError as exc:
+        _fail(f"manifest is not valid JSON: {exc}")
     if not isinstance(m, dict):
         _fail("manifest root must be an object")
 
