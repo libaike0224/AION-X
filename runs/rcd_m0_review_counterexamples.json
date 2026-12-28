@@ -1,0 +1,84 @@
+{
+  "P0_1_zero_coupling": {
+    "adjacency_edges": 8,
+    "offdiag_coefficient_nonzero": 0,
+    "inconsistent": true
+  },
+  "P0_1_damping_090": {
+    "norm2": 0.9,
+    "adjacency_edges": 8,
+    "offdiag_coefficient_nonzero": 0,
+    "inconsistent": true
+  },
+  "P0_2_truth_exposed_on_episode": {
+    "fields_present": [
+      "adjacency",
+      "coefficients",
+      "latent_states",
+      "seed"
+    ],
+    "leak": true
+  },
+  "P0_3_contraction_contract": {
+    "self_damping": 0.95,
+    "norm2": 0.95,
+    "claimed_bound_doc": 0.92,
+    "violates_claim": true
+  },
+  "P1_nan_process_noise": {
+    "accepted": true,
+    "observations_finite": false
+  },
+  "P1_timing_without_node": {
+    "accepted": true,
+    "mask_count": 0
+  },
+  "P1_float_node": {
+    "accepted": false,
+    "error": "IndexError"
+  },
+  "P1_oracle_ignores_intervention": {
+    "intervention_mask_rows": 4,
+    "one_step_oracle_violations": 3
+  },
+  "boundary_semantics": {
+    "0-1-4-0": {
+      "mask_count": 1,
+      "target_values": [
+        5.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "0-4-4-0": {
+      "mask_count": 4,
+      "target_values": [
+        5.0,
+        5.0,
+        5.0,
+        5.0
+      ]
+    },
+    "3-4-4-0": {
+      "mask_count": 1,
+      "target_values": [
+        0.0,
+        0.0,
+        0.0,
+        5.0
+      ]
+    },
+    "0-4-4-5": {
+      "mask_count": 4,
+      "target_values": [
+        5.0,
+        5.0,
+        5.0,
+        5.0
+      ]
+    }
+  },
+  "executed_at_utc": "2026-12-28T06:52:18.393448+00:00",
+  "note": "adversarial review evidence; not a model/C1 result"
+}
