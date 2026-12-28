@@ -1,7 +1,9 @@
 AX-MATH-00.24-DIAG-01 v0.5.6 P0-A/P0-B evidence manifest
 ================================================================
 code patch commit: 5f8e29b17ff4949ff08fab6ef2cea8ea250d85e0
-protocol errata commit: 6ba50aee833846b09722d412cfdd5bf010846618 (includes P0-A/P0-B addendum)
+protocol errata commit after code patch: 6ba50aee833846b09722d412cfdd5bf010846618 (includes P0-A/P0-B §5 addendum; errata sha256 at 6ba50ae = 26f1aa096b9e32f8429604ea8573e8000b4ffcfea69f57a0da26ee82792e95e3)
+errata bytes inside clean tarball 5f8e29b: a1ffd5f version (no §5 addendum yet), sha256 1597e052d049fa9b795cea607725e95d5f74d099b8e1781c25ea1e26d27f6f2b
+NOTE: earlier version of this manifest mistakenly paired 1597... with 6ba50ae; corrected mapping is in evidence/diag01_v056/6119db2/manifest.txt
 v0.5.6 base commit: 0685b5e68b3d2f5d8d37026ee403877fc69d6cf8
 v0.5.6 errata commit: a1ffd5fbc5eb2df371b6d670bce685f1ca3c78a9
 branch: work/ax-math-00-24-diag01
@@ -28,7 +30,7 @@ source sha256 (clean tarball 5f8e29b):
   937e82bab194c1ab8e06cbf82b5bc4ec3d0189c1d952397442b6466797e60def  tests/unit/test_diag01_contracts.py
   cd63e4e1842caf4276e05c8c1817fa6598aca6cfa020dac80c7cbcc2f867c5f5  tests/unit/test_diag01_adapter_boundary.py
   5808f667e7898debe211c4a99fde1cffa846daffd1def9666593815d74a45900  tests/unit/test_diag01_prune_ledger.py
-  1597e052d049fa9b795cea607725e95d5f74d099b8e1781c25ea1e26d27f6f2b  protocol/00_24_DIAG_01_v0.5.6_ERRATA.md
+  1597e052d049fa9b795cea607725e95d5f74d099b8e1781c25ea1e26d27f6f2b  protocol/00_24_DIAG_01_v0.5.6_ERRATA.md (at 5f8e29b / a1ffd5f; at 6ba50ae it is 26f1aa096b9e32f8429604ea8573e8000b4ffcfea69f57a0da26ee82792e95e3)
 
 evidence file sha256:
   d85c057a4791bd27968ca9d86f9646fbcab46394fa4494af8e55e3934ff48182  evidence/diag01_v056/5f8e29b/pytest.log

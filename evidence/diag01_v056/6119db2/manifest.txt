@@ -1,0 +1,57 @@
+AX-MATH-00.24-DIAG-01 v0.5.6 R28 evidence manifest
+================================================================
+code/test tested commit: 6119db27406caa1a483bba5d84af3ff04ee1b9b3
+  (80d922717f01be069c5aee267de3b7a7cbeb5952 = code R28; 6119db2 = + R28 tests)
+v0.5.6 base commit: 0685b5e68b3d2f5d8d37026ee403877fc69d6cf8
+v0.5.6 errata commit (initial): a1ffd5fbc5eb2df371b6d670bce685f1ca3c78a9
+v0.5.6 P0-A/P0-B code commit: 5f8e29b17ff4949ff08fab6ef2cea8ea250d85e0
+v0.5.6 P0-A/P0-B errata commit: 6ba50aee833846b09722d412cfdd5bf010846618
+v0.5.6 R28 errata commit: e279084bf28165073aa7364d9eb9a022d9823907
+branch: work/ax-math-00-24-diag01
+production baseline (unchanged): a27957469aec33d8c894e8d8316930526ce73e66
+clean tarball (6119db2): sha256 2e152940bc89351ba7b526759e86b4e0a1179206b25a84835202ff8dfcf5413f
+environment: 4090 container autodl-container-54a349a934-b3324943; Python 3.12.3; numpy 2.3.2; pytest 9.2.0; CPU numpy path (GPU not used)
+clean path: /root/autodl-tmp/aionx_audit/doubao_v056_p2/clean_6119db27406caa1a483bba5d84af3ff04ee1b9b3
+
+commands:
+  curl -fsSL --retry 3 https://codeload.github.com/libaike0224/AION-X/tar.gz/6119db27406caa1a483bba5d84af3ff04ee1b9b3 -o repo.tar.gz
+  sha256sum repo.tar.gz
+  tar -xzf repo.tar.gz --strip-components=1
+  cd /root/autodl-tmp/aionx_audit/doubao_v056_p2/clean_6119db27406caa1a483bba5d84af3ff04ee1b9b3
+  /root/miniconda3/bin/python -m pytest tests/unit/test_diag01_contracts.py tests/unit/test_diag01_adapter_boundary.py tests/unit/test_diag01_prune_ledger.py -q
+  cd /root/autodl-tmp/aionx_audit/probe_v056_p2 && OMP_NUM_THREADS=1 /root/miniconda3/bin/python probe_v05_l2.py
+
+results:
+  pytest: 125 passed in 1.39s (17 new tests for R28 strict key/count types)
+  probe: n_seeds=10; n_verification_all_true=10; total_edge_mismatches=0; total_merge_rule_violations=0; n_runs_with_prune=8;
+         sum_n_pruned_raw=18; sum_n_pruned_lag2_total=15; sum_n_pruned_lag2_audited=15; sum_n_pruned_lag2_source_not_audited=0;
+         all_prune_ledger_identity_ok=true; seconds=4.062
+  seeds: 999011-999020 only; no protocol/statistical/holdout/blind/calibration seeds touched
+  note: probe did not trigger source_not_audited or round2 prune paths (both 0); those paths are covered by synthetic unit tests.
+
+source sha256 (clean tarball 6119db2):
+  b13d29ba5f86d65077492ded8611f040974064b2caf1b073317d7b5307acdd34  aionx/diagnostics/diag01_dual_channel.py
+  37fafe789ec23fa5536f4eac39bdde1e7b1e3ec3c0993fca95aba295b7885264  aionx/diagnostics/diag01_v9_adapter.py
+  937e82bab194c1ab8e06cbf82b5bc4ec3d0189c1d952397442b6466797e60def  tests/unit/test_diag01_contracts.py
+  cd63e4e1842caf4276e05c8c1817fa6598aca6cfa020dac80c7cbcc2f867c5f5  tests/unit/test_diag01_adapter_boundary.py
+  0ae03a2dcb8bcb28896180778533c0d0bbf74f7e7d58b34d1a58991aaee0bdd9  tests/unit/test_diag01_prune_ledger.py
+  26f1aa096b9e32f8429604ea8573e8000b4ffcfea69f57a0da26ee82792e95e3  protocol/00_24_DIAG_01_v0.5.6_ERRATA.md  (at 6119db2, before §6 addendum)
+
+errata sha256 by commit (verified with:
+  curl -sL https://raw.githubusercontent.com/libaike0224/AION-X/<commit>/protocol/00_24_DIAG_01_v0.5.6_ERRATA.md | sha256sum ):
+  a1ffd5fbc5eb2df371b6d670bce685f1ca3c78a9  1597e052d049fa9b795cea607725e95d5f74d099b8e1781c25ea1e26d27f6f2b
+  5f8e29b17ff4949ff08fab6ef2cea8ea250d85e0  1597e052d049fa9b795cea607725e95d5f74d099b8e1781c25ea1e26d27f6f2b
+  6ba50aee833846b09722d412cfdd5bf010846618  26f1aa096b9e32f8429604ea8573e8000b4ffcfea69f57a0da26ee82792e95e3
+  6119db27406caa1a483bba5d84af3ff04ee1b9b3  26f1aa096b9e32f8429604ea8573e8000b4ffcfea69f57a0da26ee82792e95e3
+  e279084bf28165073aa7364d9eb9a022d9823907  3ddc8492a2a971efddecdbe2c82a1f2c8766850b835a639d74b1e51db382523f
+  reconciliation: 1597... is the errata byte hash as of a1ffd5f/5f8e29b (no §5 addendum);
+                  26f1... is the errata byte hash as of 6ba50ae/6119db2 (with §5 addendum);
+                  3ddc... is the errata byte hash as of e279084 (with §6 addendum).
+                  The earlier 5f8e29b manifest listed 1597... next to errata commit 6ba50ae; corrected below.
+
+evidence file sha256 (repo files):
+  5d46f27c754f6400b774f53274fbf0ac80a27a9e4ce978518f1c6dc43520e435  evidence/diag01_v056/6119db2/pytest.log
+  c4ef82cff23cc09a1811526533d3d2d31bda7dc4334cdb2b8bf19dd3a0dde846  evidence/diag01_v056/6119db2/probe.log
+  425d6b64fe286ee5a2502e1e594a3ffec85f806caa0e8f697ffbe465e9cd772d  evidence/diag01_v056/6119db2/probe_v05_l2.py
+  a7b5077b7f2eb848a7711e3a2321e8f92d05a8023951c632540542ff5d0d936c  evidence/diag01_v056/6119db2/probe_results_v056_p2.min.json
+  (raw indented JSON sha256 on 4090: 8d6213d0e6c19af7b197e3d942617487d35649667c221e26b9f3fd6e34bba142)
