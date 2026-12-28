@@ -1,0 +1,12 @@
+   PID USER     %CPU %MEM COMMAND
+   916 root      2.2  0.0 supervisord
+   936 root      0.1  0.0 tensorboard
+     1 root      0.0  0.0 bash
+   929 root      0.0  0.0 sshd
+   935 root      0.0  0.0 autopanel
+   937 root      0.0  0.0 jupyter-lab
+   940 root      0.0  0.0 proxy
+   941 root      0.0  0.0 proxy
+  1000 root      0.0  0.0 server
+  5045 root      0.0  0.0 sshd
+  5056 root      0.0  0.0 bash
