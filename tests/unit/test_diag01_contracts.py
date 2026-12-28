@@ -92,7 +92,8 @@ def test_validator_rejects_missing_seed():
 def test_validator_rejects_duplicate_seed():
     v = _validator_mod()
     m = json.loads((PROTO / "seed_manifest.json").read_text(encoding="utf-8"))
-    m["blocks"]["core_noise_sigma"]["seed_values"][1] = m["blocks"]["core_noise_sigma"]["seed_values"][0]
+    b = m["blocks"]["core_noise_sigma"]
+    b["seed_values"][1] = b["seed_values"][0]
     with pytest.raises(v.ManifestValidationError):
         v.validate_manifest_bytes(_canon(m))
 
@@ -127,7 +128,7 @@ def test_validator_rejects_wrong_sha_and_noncanonical():
     with pytest.raises(v.ManifestValidationError):
         v.validate_manifest_bytes(raw, "0" * 64 + "  seed_manifest.json\n")
     with pytest.raises(v.ManifestValidationError):
-        v.validate_seed_manifest_bytes(raw, "badformat")
+        v.validate_manifest_bytes(raw, "badformat")
     m = json.loads(raw.decode("utf-8"))
     pretty = json.dumps(m, ensure_ascii=False, indent=2).encode("utf-8")
     with pytest.raises(v.ManifestValidationError):
@@ -236,7 +237,7 @@ def test_fixture_masks_rebuilt_from_edges_exact_set():
     mats = edges_to_matrices(edges, D)
     for ch, key in (("v3", "v3_evaluated"), ("pair", "pair_evaluated"), ("merged", "v3_evaluated")):
         mask_set = set(zip(*np.nonzero(mats["masks"][ch])))
-        edge_set = {(e["target_i"], e["target_j"]) if False else (e["target_i"], e["source_j"]) for e in edges if e[key]}
+        edge_set = {(e["target_i"], e["source_j"]) for e in edges if e[key]}
         assert mask_set == edge_set, ch
         n_eval = sum(1 for e in edges if e[key])
         assert int(mats["masks"][ch].sum()) == n_eval
