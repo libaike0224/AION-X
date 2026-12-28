@@ -7,6 +7,10 @@ import pytest
 
 from experiments.ax_sgcd_r44_probe import (
     ProbeConfig,
+    build_manifest,
+    config_sha256,
+    history_future_mismatch_control,
+    known_dynamics_r0_estimate,
     observable_view,
     phase1_evidence_max_abs_diff,
     phase2_relation_diff,
@@ -15,6 +19,7 @@ from experiments.ax_sgcd_r44_probe import (
     run_correctness_checks,
     simulate_ab,
     simulate_episode,
+    unknown_dynamics_design_rank,
 )
 
 
@@ -103,10 +108,11 @@ def test_observable_view_excludes_latent_state_and_metadata():
     cfg = ProbeConfig()
     out = simulate_episode(cfg, cfg.r0_a, noise_seed=None)
     view = observable_view(out)
-    assert set(view.keys()) == {"y_i", "y_j", "do_i", "do_j"}
+    assert {"y_i", "y_j", "do_i", "do_j"} <= set(view.keys())
     assert "r_state" not in view
     assert "r0" not in view
     assert "noise_seed" not in view
+    assert "episode_id" not in view
 
 
 def test_rng_reproducibility_and_seed_isolation():
@@ -128,3 +134,81 @@ def test_correctness_json_serializable_and_all_pass():
     assert isinstance(text, str)
     failing = [k for k, v in checks.items() if isinstance(v, bool) and not v]
     assert failing == []
+
+
+def test_non_ancestor_node_do_is_invariant_and_independent_rng():
+    cfg0 = ProbeConfig(do_k_phase3=None)
+    cfg1 = ProbeConfig(do_k_phase3=7.0)
+    a0 = simulate_episode(cfg0, cfg0.r0_a, noise_seed=777)
+    a1 = simulate_episode(cfg1, cfg1.r0_a, noise_seed=777)
+    for key in ("y_i", "y_j", "x_i", "x_j", "r_state", "do_i", "do_j"):
+        assert np.array_equal(a0[key], a1[key], equal_nan=True)
+    # k itself changes under its intervention, confirming the intervention is live
+    assert not np.array_equal(a0["y_k"], a1["y_k"])
+
+
+def test_crn_and_independent_noise_are_distinct_modes():
+    cfg = ProbeConfig(sigma_x=1e-3, sigma_y=1e-3)
+    crn = simulate_ab(cfg, noise_seed=123, paired=True)
+    indep = simulate_ab(cfg, noise_seed=123, paired=False)
+    assert crn["paired_common_random_numbers"] is True
+    assert indep["paired_common_random_numbers"] is False
+    assert crn["seed_a"] == crn["seed_b"] == 123
+    assert indep["seed_a"] != indep["seed_b"]
+    t2, t3 = crn["A"]["phase2_start"], crn["A"]["phase3_start"]
+    assert np.array_equal(crn["A"]["y_i"][t2:t3], crn["B"]["y_i"][t2:t3])
+    assert not np.array_equal(indep["A"]["y_i"][t2:t3], indep["B"]["y_i"][t2:t3])
+
+
+def test_known_dynamics_identifiability_and_no_excitation_control():
+    cfg = ProbeConfig(beta=0.0, gamma=0.0)
+    ep = simulate_episode(cfg, cfg.r0_a, noise_seed=None)
+    out = known_dynamics_r0_estimate(cfg, ep)
+    assert out["identifiable"] is True
+    assert out["excitation_energy"] > 0.0
+    assert np.isclose(out["r0_hat"], cfg.r0_a, atol=1e-12)
+
+    no_exc = ProbeConfig(beta=0.0, gamma=0.0, x_j0=0.0, b=0.0, u_j=0.0)
+    ep0 = simulate_episode(no_exc, no_exc.r0_a, noise_seed=None)
+    out0 = known_dynamics_r0_estimate(no_exc, ep0)
+    assert out0["identifiable"] is False
+    assert out0["excitation_energy"] == 0.0
+
+
+def test_unknown_dynamics_design_rank_confounding_example():
+    cfg = ProbeConfig(beta=0.0, gamma=0.0)
+    ep = simulate_episode(cfg, cfg.r0_a, noise_seed=None)
+    rank = unknown_dynamics_design_rank(cfg, ep)
+    assert rank["rank"] == 3
+    assert rank["all_three_identifiable_linearized"] is True
+
+    # x_j constant and alpha=1 -> r0 and u_i columns are collinear.
+    conf = ProbeConfig(
+        beta=0.0, gamma=0.0, alpha=1.0, x_j0=1.0, b=1.0, u_j=0.0, x_i0=0.2
+    )
+    ep_conf = simulate_episode(conf, conf.r0_a, noise_seed=None)
+    rank_conf = unknown_dynamics_design_rank(conf, ep_conf)
+    assert rank_conf["r0_and_ui_columns_collinear"] is True
+    assert rank_conf["all_three_identifiable_linearized"] is False
+
+
+def test_history_future_mismatch_control():
+    cfg = ProbeConfig()
+    pair = simulate_ab(cfg, noise_seed=None)
+    out = history_future_mismatch_control(pair)
+    assert out["aligned_correct_out_of_2"] == 2.0
+    assert out["mismatched_correct_out_of_2"] == 0.0
+    assert out["degraded_under_mismatch"] is True
+
+
+def test_manifest_hashes_are_deterministic_and_json_serializable():
+    cfg = ProbeConfig()
+    pair = simulate_ab(cfg, noise_seed=None)
+    m1 = build_manifest(cfg, pair)
+    m2 = build_manifest(cfg, pair)
+    assert m1 == m2
+    assert m1["config_sha256"] == config_sha256(cfg)
+    assert len(m1["config_sha256"]) == 64
+    assert "observable_hashes" in m1 and "A.y_i" in m1["observable_hashes"]
+    assert "forbidden_model_inputs" in m1
+    json.dumps(m1)

@@ -1,0 +1,117 @@
+{
+  "checks": {
+    "boundary_order": "do_before_record_and_relation_update",
+    "crn_phase2_diff_should_be_zero": 0.0,
+    "history_future_mismatch": {
+      "aligned_correct_out_of_2": 2.0,
+      "degraded_under_mismatch": true,
+      "mismatched_correct_out_of_2": 0.0
+    },
+    "independent_noise_phase2_diff_should_be_nonzero": 0.0030440782822077554,
+    "independent_noise_phase2_nonzero": true,
+    "known_dynamics_r0_hat": 0.9999999999999998,
+    "known_dynamics_r0_identifiable": true,
+    "manifest_config_sha256": "7eaf3e5ee2666d2d9829c04627c8b8def83a99a8c99c653dc77e8bcd77a3fefd",
+    "no_excitation_phase1_max_abs_diff": 0.0,
+    "no_excitation_unidentifiable_expected": true,
+    "non_ancestor_do_invariant": true,
+    "phase1_evidence_max_abs_diff": 6.1769522358563,
+    "phase1_evidence_present": true,
+    "phase2_observable_bitwise_equal": true,
+    "phase2_observable_max_abs_diff": 0.0,
+    "phase2_relation_max_abs_diff": 3.0315537477900163,
+    "phase2_relation_preserved": true,
+    "phase3_oracle_above_threshold": true,
+    "phase3_oracle_max_abs_diff": 8.027862368555185,
+    "phase_lengths": [
+      10,
+      15,
+      5
+    ],
+    "repeat_bitwise_equal": true,
+    "same_r_bitwise_equal": true,
+    "unknown_dynamics_design_rank": {
+      "all_three_identifiable_linearized": true,
+      "n_columns": 3,
+      "note": "local design rank only; nonlinear/global identifiability needs separate analysis",
+      "r0_and_ui_columns_collinear": false,
+      "rank": 3
+    },
+    "zero_relation_ablation_max_abs_diff": 0.0,
+    "zero_relation_ablation_passes": true
+  },
+  "manifest": {
+    "boundary_order": "do_before_record_and_relation_update",
+    "config": {
+      "a": 0.8,
+      "alpha": 0.99,
+      "b": 0.9,
+      "beta": 0.05,
+      "c": 0.7,
+      "do_k_phase3": null,
+      "do_xj_phase3": 1.0,
+      "gamma": 0.0,
+      "include_k": true,
+      "oracle_threshold": 0.05,
+      "r0_a": 1.0,
+      "r0_b": -1.0,
+      "sigma_x": 0.0,
+      "sigma_y": 0.0,
+      "t_phase1": 10,
+      "t_phase2": 15,
+      "t_phase3": 5,
+      "u_i": 0.0,
+      "u_j": 0.0,
+      "u_k": 0.0,
+      "x_i0": 0.0,
+      "x_j0": 1.0,
+      "x_k0": 0.5
+    },
+    "config_sha256": "7eaf3e5ee2666d2d9829c04627c8b8def83a99a8c99c653dc77e8bcd77a3fefd",
+    "crn_policy": "paired_common_random_numbers_only_for_diagnostic; independent_noise_required_for_formal_eval",
+    "forbidden_model_inputs": [
+      "r_state",
+      "r0",
+      "noise_seed",
+      "episode_id",
+      "manifest",
+      "seed",
+      "filename"
+    ],
+    "generator_version": "sgcd_r44_probe_v1",
+    "model_input_fields": [
+      "y_i",
+      "y_j",
+      "do_i",
+      "do_j",
+      "y_k",
+      "do_k"
+    ],
+    "numpy_version": "1.26.4",
+    "observable_hashes": {
+      "A.do_i": "3083580224892846ec1ec120e067797cca4c78a54e5c09d475f1ea2ddfe03eb2",
+      "A.do_j": "3f74dc80b2d8c77ba156395983c1a5664f79acba4bfad0eca2fa7ee76ca7e282",
+      "A.do_k": "05b1cf66fdac11d203e6cdc50aa8a0f2beba696f5544d03ccdc27598e2aec3ee",
+      "A.y_i": "a6056cb0190d1ce77c3c61ecb3b88cb85c31c2c41c23bece8321f4cf6b5a7b0c",
+      "A.y_j": "c19f70d2781c2549cf08440fcc1ed4c4eb5178ecb24621ec4ff4b974802b740a",
+      "A.y_k": "ef3e6777283f7fe64f2a78a41c261a99133c66709c0930f4dddc55eed9515186",
+      "B.do_i": "3083580224892846ec1ec120e067797cca4c78a54e5c09d475f1ea2ddfe03eb2",
+      "B.do_j": "3f74dc80b2d8c77ba156395983c1a5664f79acba4bfad0eca2fa7ee76ca7e282",
+      "B.do_k": "05b1cf66fdac11d203e6cdc50aa8a0f2beba696f5544d03ccdc27598e2aec3ee",
+      "B.y_i": "6c50fa332d5590fd8d9fde34463f7d41a3cc928e69c6f994641ab625378b444d",
+      "B.y_j": "c19f70d2781c2549cf08440fcc1ed4c4eb5178ecb24621ec4ff4b974802b740a",
+      "B.y_k": "ef3e6777283f7fe64f2a78a41c261a99133c66709c0930f4dddc55eed9515186"
+    },
+    "paired_common_random_numbers": false,
+    "phase3_do_semantics": "sustained_do_xj_replaces_equation",
+    "phase_lengths": [
+      10,
+      15,
+      5
+    ],
+    "python_version": "3.12.11",
+    "seed_a": null,
+    "seed_b": null
+  },
+  "status": "deterministic_correctness_only_not_model_result"
+}
