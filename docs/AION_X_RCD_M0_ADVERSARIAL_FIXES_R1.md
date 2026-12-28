@@ -41,13 +41,17 @@ The contract is deliberately stated as <= 0.90, not < 0.90, because the valid ed
 
 ## Tests
 
-python -m pytest -q on the patch working tree:
+python -m pytest -q tests/rcd/test_rcd_dynamics.py on the R2 test-layout working tree:
 
-26 passed in 0.07s
+27 passed in 0.08s
 
-The 26 tests cover reproducibility, shape/finite outputs, hard intervention indexing, RNG stream isolation, invalid inputs, graph support equality, contraction bounds across extreme configurations, learner-facing field restrictions, intervention-aware Oracle prediction, and burn-in recommendations.
+The 27 targeted RCD tests cover reproducibility, shape/finite outputs, hard intervention indexing, RNG stream isolation, invalid inputs, graph support equality, contraction bounds across extreme configurations, learner-facing field restrictions, intervention-aware Oracle prediction, and burn-in recommendations.
 
-This is a local run in the current Python environment. It has not yet been independently reproduced on another machine or by DeepSeek. The original 14-test branch is preserved unchanged.
+This is a local targeted run in the current Python environment, not a full-repository test run. The review identified a module-name collision between the former tests/test_dynamics.py and the pre-existing tests/unit/test_dynamics.py; the R2 branch relocates the RCD suite to tests/rcd/test_rcd_dynamics.py and removes the colliding path. The full repository test suite and CI have not yet been run in a complete checkout, so no full-repository pass is claimed. This R2 test-layout change has not yet been independently reproduced on another machine or by DeepSeek. The original 14-test branch is preserved unchanged.
+
+## R2 test-layout correction
+
+The RCD test module now lives at `tests/rcd/test_rcd_dynamics.py`, avoiding the existing `tests/unit/test_dynamics.py` basename collision. One additional test verifies that changing the process-noise stream leaves the generated adjacency and coefficients unchanged while changing the latent trajectory. Targeted result: `27 passed in 0.08s`. A complete-repository `python -m pytest -q` result remains pending and is a hard gate before M0 acceptance.
 
 ## Still not complete
 
