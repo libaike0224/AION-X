@@ -1,0 +1,18 @@
+== 1/4 pytest ==
+   194 passed in 26.96s
+== 2/4 experiment ==
+   canon: ABP P1=1.0000 P2=1.0000 P3=1.0000 (perfect P3 3/3) | RCS_B2 P3=0.9302 | CTAA P3=1.0000 | ABP inter=8.7 steps=13333
+   dev: ABP P1=0.9952 P2=0.9903 P3=0.9963 (perfect P3 23/26) | RCS_B2 P3=0.9604 | CTAA P3=1.0000 | ABP inter=7.8 steps=13162
+   holdout: ABP P1=0.9924 P2=0.9973 P3=0.9845 (perfect P3 9/12) | RCS_B2 P3=0.9494 | CTAA P3=1.0000 | ABP inter=8.1 steps=13217
+== 3/4 reproducibility ==
+   {'101': True, '201': True, 'all_equal': True}
+== 4/4 checks ==
+[PASS] C1_pytest
+[FAIL] C2_fairness
+[FAIL] C3_mechanism_real
+[PASS] C4_reproducibility
+[PASS] C5_no_leakage
+[PASS] C6_numeric_health
+[PASS] C7_authenticity
+H14: 按预注册字面 H14 总体拒绝（部分支持）：H14a ❌（P1 逐位等价 False，round1 账目 True，扩张率/干预均值 True）、H14b ❌（P3 完美 dev 23/26、holdout 9/12；均值 0.9963/0.9845；提升 +0.0358/+0.0351；扩张率 0.769/0.750）、H14c ✅（成本）、H14d ❌（P2 dev 完美 20/26）、H14e ✅（00.11 对齐）
+工程判据: 存在未通过项（见报告 §6/§7）

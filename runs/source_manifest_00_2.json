@@ -1,0 +1,150 @@
+{
+  "files": [
+    {
+      "path": "aionx/__init__.py",
+      "sha256": "f15ba65d381253bbfca6a9ce3f8cb4dcdb1abf0acdf4dafe575f787f8de74925",
+      "bytes": 305
+    },
+    {
+      "path": "aionx/baselines/__init__.py",
+      "sha256": "9cd70d34c72988b387ec57b7b76c18652c23037aef30da86501792e8ac2ba87f",
+      "bytes": 432
+    },
+    {
+      "path": "aionx/baselines/episodes.py",
+      "sha256": "afb2b7aae5ff518e4aed107d59d8a3348b693e76d1b6046c7132e64fd107e08d",
+      "bytes": 1787
+    },
+    {
+      "path": "aionx/baselines/gru.py",
+      "sha256": "8b42b8f9207656f2920db7be7a68f53b66eec1d7719e355935ad67f02a400204",
+      "bytes": 2763
+    },
+    {
+      "path": "aionx/baselines/linear_ar.py",
+      "sha256": "8fb74b7c84ab36e71b3d061e1f3d98bc2feb27d498f2345135dbf9fa7895a156",
+      "bytes": 1571
+    },
+    {
+      "path": "aionx/baselines/metrics.py",
+      "sha256": "f77c83dbc8635c1461b8781f43d800697c32b1a76e8b0264abbe29fdd5f2207a",
+      "bytes": 1063
+    },
+    {
+      "path": "aionx/baselines/persistence.py",
+      "sha256": "af320c4b6074712e41f87ff5059df795046811e887f2ba3fae70b2a5f6efc597",
+      "bytes": 472
+    },
+    {
+      "path": "aionx/envs/__init__.py",
+      "sha256": "4de1f7c3f337fdcef855d8c5c385f44f2b0574c452714ee5ad0c2cf7d11ddfd7",
+      "bytes": 483
+    },
+    {
+      "path": "aionx/envs/env.py",
+      "sha256": "5fede24fb803a057a47b4dc036d78425e2d425c44bd472e2560d0d2f9469e856",
+      "bytes": 8464
+    },
+    {
+      "path": "aionx/envs/generator.py",
+      "sha256": "695ac54e1dc8cf11900ae5a06b971de4206b9bec45d4031d5abdf1f95cc56307",
+      "bytes": 5813
+    },
+    {
+      "path": "aionx/envs/integrators.py",
+      "sha256": "d2e0c9b6ba2a43e3be7aabe2b1d3a9e11136760d4e0dc55dc49d9b3708184bc5",
+      "bytes": 496
+    },
+    {
+      "path": "aionx/envs/learner_view.py",
+      "sha256": "0a28d1cbc741157e134b21482cd3c30e2bff24d950a57fc59cb537c3b5f3fb76",
+      "bytes": 642
+    },
+    {
+      "path": "aionx/envs/switching.py",
+      "sha256": "e6519d6d9253d53a3084426520fea1f1041525fe10c59993698e02a3756d981f",
+      "bytes": 1362
+    },
+    {
+      "path": "aionx/envs/systems.py",
+      "sha256": "70df4194a50cee1d8e280148185157bdf8b4155b3d90b2248826884652c89313",
+      "bytes": 2976
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "b76efd12a47bcd1c11871c38bcab04561e42b3dd491d82d9411d5f6f7108b631",
+      "bytes": 143
+    },
+    {
+      "path": "tests/system/test_baseline_benchmark.py",
+      "sha256": "c39929955dcf51f3e45b345d7e4a91fe55646fad3379aa4cc959f646a95cae63",
+      "bytes": 2420
+    },
+    {
+      "path": "tests/system/test_leakage.py",
+      "sha256": "ced3a6686f190df242d624b029e7f60d1af8d8ab1c6a2092cd3e97b29801f337",
+      "bytes": 4446
+    },
+    {
+      "path": "tests/system/test_replay.py",
+      "sha256": "1f2c360d88b28678da56de7cc4af52fa8aa54a31f641df42e0ae85e50192197c",
+      "bytes": 1816
+    },
+    {
+      "path": "tests/system/test_reproducibility.py",
+      "sha256": "912481b285a17a0570d26079206f8261a7dbf834ce0ecfb7c601d7ac69d3816f",
+      "bytes": 2249
+    },
+    {
+      "path": "tests/system/test_switching.py",
+      "sha256": "b926635a3e569f8eb8e538b9ff44e66b8209841c5da6f7042f7c72117c457ee4",
+      "bytes": 6008
+    },
+    {
+      "path": "tests/unit/test_baselines.py",
+      "sha256": "c8735fd161b329adeb4749559c006f87516eabfd0a97faab8bae09168c55b41d",
+      "bytes": 3501
+    },
+    {
+      "path": "tests/unit/test_dynamics.py",
+      "sha256": "cb9db9f446d19d3445bd760ba0459bec5e8ab119a5a0a91d21e212d0fa3a7d18",
+      "bytes": 1562
+    },
+    {
+      "path": "tests/unit/test_integrator.py",
+      "sha256": "8de6cacc36363af60967a0a85fedb2aa952779869f48e19e9069b05bf9f53818",
+      "bytes": 2927
+    },
+    {
+      "path": "tests/unit/test_intervention.py",
+      "sha256": "89253fb885a9649d2d072a452f27fcc641a403cb9ff6fdbc06c51ec972909000",
+      "bytes": 2033
+    },
+    {
+      "path": "tests/unit/test_noise.py",
+      "sha256": "32782b3113d7713dfe295a30934d09a3317866526392c9bcb29552c042ecd05a",
+      "bytes": 1198
+    },
+    {
+      "path": "experiments/audit_mutation_test.py",
+      "sha256": "233777bf326ccedc784f96bfaae6d401df34d04b0fe167f298f533860b0ed65c",
+      "bytes": 9259
+    },
+    {
+      "path": "experiments/ax_math_00_1_acceptance.py",
+      "sha256": "9e55cedc9b24e43f039cf8af5a811a5188d5e637b08440f08aa5b5e37a8b65a4",
+      "bytes": 23532
+    },
+    {
+      "path": "experiments/ax_math_00_2_acceptance.py",
+      "sha256": "2e3b5df354c02a61a184e02c4f0fb02f867cdfc8efcd31631418b8332e9cce0e",
+      "bytes": 14035
+    },
+    {
+      "path": "experiments/ax_math_00_2_baselines.py",
+      "sha256": "31287362c3260dce8644cbdd62b3777200263009a54a147af3eeaf3b3b04b093",
+      "bytes": 4411
+    }
+  ],
+  "manifest_sha256": "72aab75ab7b390651a5a8349e01a6cabd6c8122f9ac666558153ca440275bd7a"
+}

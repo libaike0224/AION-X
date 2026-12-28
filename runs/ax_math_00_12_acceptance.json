@@ -1,0 +1,198 @@
+{
+  "milestone": "AX-MATH-00.12",
+  "generated_at": "2026-12-27 02:16:05 UTC+08:00",
+  "all_passed": true,
+  "duration_seconds": 35.1,
+  "manifest_sha256": "670d2490a49b63bf8feae33f3e454ec8b9e9b6347183781556566e8c921d8ba0",
+  "checks": {
+    "C1_pytest": {
+      "passed": true,
+      "detail": "175 passed / 0 failed"
+    },
+    "C2_fairness": {
+      "passed": true,
+      "detail": {
+        "constants": true,
+        "budget_ok": true,
+        "budget": 2,
+        "inter_steps_per_arm": 400,
+        "random_pairs": 28
+      }
+    },
+    "C3_mechanism_real": {
+      "passed": true,
+      "detail": {
+        "canon": {
+          "101": {
+            "picks": [
+              5,
+              6
+            ],
+            "rcs_f1": 1.0,
+            "ac_f1": 0.9285714285714286,
+            "sus_f1": 0.9285714285714286,
+            "random_f1": 0.9223627159428843,
+            "best_f1": 1.0
+          },
+          "201": {
+            "picks": [
+              3,
+              5
+            ],
+            "rcs_f1": 1.0,
+            "ac_f1": 0.967741935483871,
+            "sus_f1": 1.0,
+            "random_f1": 0.9758064516129034,
+            "best_f1": 1.0
+          },
+          "301": {
+            "picks": [
+              6,
+              5
+            ],
+            "rcs_f1": 1.0,
+            "ac_f1": 1.0,
+            "sus_f1": 1.0,
+            "random_f1": 0.9758064516129034,
+            "best_f1": 1.0
+          }
+        },
+        "dev_diffs": {
+          "rcs_minus_ac": 0.0527,
+          "rcs_minus_sus": 0.0417,
+          "rcs_minus_nocov": 0.0405,
+          "rcs_minus_noac": 0.0012,
+          "rcs_minus_covonly": 0.0255,
+          "rcs_minus_random": 0.0555,
+          "rcs_minus_best": -0.0025
+        },
+        "holdout_diffs": {
+          "rcs_minus_ac": 0.0468,
+          "rcs_minus_sus": 0.0417,
+          "rcs_minus_nocov": 0.0417,
+          "rcs_minus_noac": 0.0,
+          "rcs_minus_covonly": 0.0321,
+          "rcs_minus_random": 0.0552,
+          "rcs_minus_best": 0.0
+        },
+        "counts": {
+          "dev_ge_random": 26,
+          "dev_n": 26,
+          "holdout_ge_random": 12,
+          "holdout_n": 12,
+          "dev_eq_best": 24,
+          "holdout_eq_best": 12
+        },
+        "H12e_00_8_archive": true
+      }
+    },
+    "C4_reproducibility": {
+      "passed": true,
+      "detail": {
+        "101": true,
+        "201": true,
+        "all_equal": true
+      }
+    },
+    "C5_no_leakage": {
+      "passed": true,
+      "detail": "tests/unit/test_rcs.py::test_rcs_constants_and_signature_no_truth"
+    },
+    "C6_numeric_health": {
+      "passed": true,
+      "detail": {
+        "nonfinite": []
+      }
+    },
+    "C7_authenticity": {
+      "passed": true,
+      "detail": {
+        "manifest": "670d2490a49b63bf8feae33f3e454ec8b9e9b6347183781556566e8c921d8ba0",
+        "mutation": {
+          "caught": {
+            "M46": true,
+            "M47": true,
+            "M48": true,
+            "M49": true,
+            "M50": true
+          },
+          "mutations_total": 50,
+          "all_caught": true
+        }
+      }
+    }
+  },
+  "h12": {
+    "H12a_canon_perfect": true,
+    "H12b_dev_beats_all_baselines": true,
+    "H12c_holdout_unseen_generalises": true,
+    "H12d_ablation_coverage_necessary": true,
+    "H12d_ablation_confound_weight_weak": true,
+    "H12e_ac_arm_matches_00_8_archive": true,
+    "supported": true,
+    "verdict": "支持 H12：RCS-0.1 在 B=2 预算下显著优于 00.8 的残差自相关选题、可疑度选题与穷举随机，经典 3 种子全对，26 个开发种子均值 0.9913，12 个冻结前从未跑过的留出种子均值 1.0000",
+    "means": {
+      "canon": {
+        "PASSIVE": 0.9440118650352244,
+        "RCS_B2": 1.0,
+        "AC_B2": 0.9654377880184333,
+        "SUS_B2": 0.9761904761904763,
+        "NOCOV_B2": 0.9761904761904763,
+        "NOAC_B2": 1.0,
+        "COVONLY_B2": 0.967741935483871,
+        "RANDOM_B2": 0.9579918730562303,
+        "BEST_B2": 1.0
+      },
+      "dev": {
+        "PASSIVE": 0.9147252589827674,
+        "RCS_B2": 0.9913151364764269,
+        "AC_B2": 0.938623017231193,
+        "SUS_B2": 0.9495746189294576,
+        "NOCOV_B2": 0.9508153137185396,
+        "NOAC_B2": 0.990074441687345,
+        "COVONLY_B2": 0.9657963004737199,
+        "RANDOM_B2": 0.9358301412257692,
+        "BEST_B2": 0.9937965260545908
+      },
+      "holdout": {
+        "PASSIVE": 0.9264120627858113,
+        "RCS_B2": 1.0,
+        "AC_B2": 0.9531746031746032,
+        "SUS_B2": 0.9583333333333334,
+        "NOCOV_B2": 0.9583333333333334,
+        "NOAC_B2": 1.0,
+        "COVONLY_B2": 0.9679099462365593,
+        "RANDOM_B2": 0.9447728792573761,
+        "BEST_B2": 1.0
+      }
+    },
+    "diffs": {
+      "dev": {
+        "rcs_minus_ac": 0.05269211924523387,
+        "rcs_minus_sus": 0.04174051754696928,
+        "rcs_minus_nocov": 0.04049982275788733,
+        "rcs_minus_noac": 0.001240694789081842,
+        "rcs_minus_covonly": 0.02551883600270699,
+        "rcs_minus_random": 0.05548499525065764,
+        "rcs_minus_best": -0.002481389578163906
+      },
+      "holdout": {
+        "rcs_minus_ac": 0.04682539682539677,
+        "rcs_minus_sus": 0.04166666666666663,
+        "rcs_minus_nocov": 0.04166666666666663,
+        "rcs_minus_noac": 0.0,
+        "rcs_minus_covonly": 0.03209005376344065,
+        "rcs_minus_random": 0.055227120742623925,
+        "rcs_minus_best": 0.0
+      }
+    },
+    "counts": {
+      "dev_ge_random": 26,
+      "dev_n": 26,
+      "holdout_ge_random": 12,
+      "holdout_n": 12,
+      "dev_eq_best": 24,
+      "holdout_eq_best": 12
+    }
+  }
+}

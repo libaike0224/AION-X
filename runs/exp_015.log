@@ -1,0 +1,29 @@
+== canon (n=3) ==
+  NO_ADAPT           P1: 1.0000 (perfect 3/3) | P2: 0.8000 (perfect 0/3) | P3: 0.8667 (perfect 0/3) | inter=0.0 total_steps=0
+  STREAM_CTAA        P1: 1.0000 (perfect 3/3) | P2: 1.0000 (perfect 3/3) | P3: 1.0000 (perfect 3/3) | inter=16.0 total_steps=14800
+  STREAM_RCS_B2      P1: 1.0000 (perfect 3/3) | P2: 1.0000 (perfect 3/3) | P3: 0.9302 (perfect 0/3) | inter=4.0 total_steps=12400
+  STREAM_ABP         P1: 1.0000 (perfect 3/3) | P2: 1.0000 (perfect 3/3) | P3: 1.0000 (perfect 3/3) | inter=8.7 total_steps=13333
+  STREAM_ABP2        P1: 1.0000 (perfect 3/3) | P2: 1.0000 (perfect 3/3) | P3: 1.0000 (perfect 3/3) | inter=8.7 total_steps=13333
+  STREAM_ABP2_EFP    P1: 1.0000 (perfect 3/3) | P2: 1.0000 (perfect 3/3) | P3: 1.0000 (perfect 3/3) | inter=8.7 total_steps=13333
+  ORACLE_ABP2_EFP    P1: 1.0000 (perfect 3/3) | P2: 1.0000 (perfect 3/3) | P3: 1.0000 (perfect 3/3) | inter=8.7 total_steps=12933
+  ABP2_EFP stage counts: {'P1': {'round1': 3, 'passive': 0, 'expanded': 0, 'none': 0}, 'P2': {'round1': 0, 'passive': 3, 'expanded': 0, 'none': 0}, 'P3': {'round1': 0, 'passive': 0, 'expanded': 3, 'none': 0}} inter/phase {'P1': 2.0, 'P2': 0.0, 'P3': 6.666666666666667} pruned {'P1': 0.0, 'P2': 0.0, 'P3': 0.6666666666666666}
+== dev (n=26) ==
+  NO_ADAPT           P1: 1.0000 (perfect 26/26) | P2: 0.8000 (perfect 0/26) | P3: 0.8667 (perfect 0/26) | inter=0.0 total_steps=0
+  STREAM_CTAA        P1: 1.0000 (perfect 26/26) | P2: 0.9914 (perfect 20/26) | P3: 1.0000 (perfect 26/26) | inter=16.0 total_steps=14800
+  STREAM_RCS_B2      P1: 0.9935 (perfect 22/26) | P2: 0.9914 (perfect 20/26) | P3: 0.9519 (perfect 4/26) | inter=4.0 total_steps=12400
+  STREAM_ABP         P1: 0.9963 (perfect 23/26) | P2: 0.9914 (perfect 20/26) | P3: 0.9926 (perfect 22/26) | inter=7.8 total_steps=13162
+  STREAM_ABP2        P1: 1.0000 (perfect 26/26) | P2: 0.9914 (perfect 20/26) | P3: 1.0000 (perfect 26/26) | inter=10.2 total_steps=13631
+  STREAM_ABP2_EFP    P1: 1.0000 (perfect 26/26) | P2: 1.0000 (perfect 26/26) | P3: 1.0000 (perfect 26/26) | inter=9.9 total_steps=13585
+  ORACLE_ABP2_EFP    P1: 1.0000 (perfect 26/26) | P2: 1.0000 (perfect 26/26) | P3: 1.0000 (perfect 26/26) | inter=9.9 total_steps=13185
+  ABP2_EFP stage counts: {'P1': {'round1': 21, 'passive': 0, 'expanded': 5, 'none': 0}, 'P2': {'round1': 0, 'passive': 26, 'expanded': 0, 'none': 0}, 'P3': {'round1': 0, 'passive': 0, 'expanded': 26, 'none': 0}} inter/phase {'P1': 2.9615384615384617, 'P2': 0.0, 'P3': 6.961538461538462} pruned {'P1': 0.15384615384615385, 'P2': 0.2692307692307692, 'P3': 0.8846153846153846}
+== holdout (n=12) ==
+  NO_ADAPT           P1: 1.0000 (perfect 12/12) | P2: 0.8000 (perfect 0/12) | P3: 0.8667 (perfect 0/12) | inter=0.0 total_steps=0
+  STREAM_CTAA        P1: 1.0000 (perfect 12/12) | P2: 0.9924 (perfect 11/12) | P3: 1.0000 (perfect 12/12) | inter=16.0 total_steps=14800
+  STREAM_RCS_B2      P1: 1.0000 (perfect 12/12) | P2: 0.9924 (perfect 11/12) | P3: 0.9593 (perfect 4/12) | inter=4.0 total_steps=12400
+  STREAM_ABP         P1: 1.0000 (perfect 12/12) | P2: 0.9924 (perfect 11/12) | P3: 0.9918 (perfect 10/12) | inter=6.8 total_steps=12950
+  STREAM_ABP2        P1: 1.0000 (perfect 12/12) | P2: 0.9924 (perfect 11/12) | P3: 1.0000 (perfect 12/12) | inter=8.9 total_steps=13383
+  STREAM_ABP2_EFP    P1: 1.0000 (perfect 12/12) | P2: 1.0000 (perfect 12/12) | P3: 1.0000 (perfect 12/12) | inter=8.9 total_steps=13383
+  ORACLE_ABP2_EFP    P1: 1.0000 (perfect 12/12) | P2: 1.0000 (perfect 12/12) | P3: 1.0000 (perfect 12/12) | inter=8.8 total_steps=12950
+  ABP2_EFP stage counts: {'P1': {'round1': 12, 'passive': 0, 'expanded': 0, 'none': 0}, 'P2': {'round1': 0, 'passive': 12, 'expanded': 0, 'none': 0}, 'P3': {'round1': 0, 'passive': 0, 'expanded': 12, 'none': 0}} inter/phase {'P1': 2.0, 'P2': 0.0, 'P3': 6.916666666666667} pruned {'P1': 0.0, 'P2': 0.25, 'P3': 0.8333333333333334}
+
+写入: /home/user/Doubao/chats/38461958762286850/AION-X/runs/ax_math_00_15_results.json  (53.46s)

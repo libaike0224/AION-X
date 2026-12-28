@@ -1,0 +1,10 @@
+[resume] 复用检查点中已完成的 90 项: M01..M90
+[M91] caught=True | 1 failed, 247 passed in 59.18s | 干净控制集规则被放宽（去掉 s_k<ac_tau 的干净性检查）：把可疑节点也当控制，功率崩
+[M92] caught=True | 5 failed, 243 passed in 55.21s | 2SLS 的 t 统计量退化成点估计（t=beta）：|beta|≈0.36 < 3.9 使全部深滞后边被拒
+[M93] caught=True | 5 failed, 243 passed in 54.65s | 2SLS 结构方程丢掉 s 的各滞后列（填 0）：工具与回归元脱钩、t 全乱
+[M94] caught=True | 6 failed, 242 passed in 55.03s | 2SLS 退化成 OLS（Xhat=X）：被混杂目标滞后与 u(t) 共线、伪 lag2 6←5/7←5 复活
+[M95] caught=True | 3 failed, 245 passed in 55.75s | 审计器 v2 深滞后块被整块跳过（if False）：S_new 的 lag≥2 行保留被动结构
+[M96] caught=True | 5 failed, 243 passed in 54.99s | 审计器 v2 的 lag1 审计门槛被置零（delta≥0.0）：lag1 结构变成全接受
+[M97] caught=True | 3 failed, 245 passed in 55.00s | 仪器滞后窗口被缩成 z∈{1..L}（L=2 时只有 1..2）：工具与原方程内生列重合、2SLS 失效
+
+写入: /home/user/Doubao/chats/38461958762286850/AION-X/runs/audit_mutation_report.md

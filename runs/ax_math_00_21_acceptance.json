@@ -1,0 +1,354 @@
+{
+  "milestone": "AX-MATH-00.21",
+  "kind": "acceptance",
+  "generated_at": "2026-12-28 07:52:24 UTC+08:00",
+  "protocol": "docs/ax_math_00_21_protocol.md",
+  "manifest_sha256": "b54c27ffc5e44fd5c38248dc03198d95dc6f996f8e2063020cb69f8297a558ff",
+  "pytest": {
+    "passed": true,
+    "n_passed": 287,
+    "n_failed": 0,
+    "summary": "287 passed in 84.55s (0:01:24)"
+  },
+  "verdict": "负结果：8 路新候选无一通过 canon 接受规则",
+  "baseline": {
+    "ok": true,
+    "tp": 32,
+    "fp": 0,
+    "fn": 4,
+    "fn_keys": [
+      [
+        101,
+        3,
+        6,
+        4,
+        3.643
+      ],
+      [
+        201,
+        1,
+        7,
+        4,
+        2.344
+      ],
+      [
+        201,
+        3,
+        6,
+        4,
+        3.643
+      ],
+      [
+        301,
+        3,
+        6,
+        4,
+        3.643
+      ]
+    ],
+    "fn_abs_t": [
+      2.344,
+      3.643
+    ],
+    "missing": [],
+    "extra": []
+  },
+  "accept_rule": {
+    "ok": true,
+    "n_new_candidates": 8,
+    "passing_new": [],
+    "identity_arms": {
+      "D0_baseline_2sls": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 4
+      },
+      "D7_gmm_distance": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 4
+      }
+    },
+    "rule": {
+      "FP": 0,
+      "FN_lt": 4,
+      "TP_min": 32
+    },
+    "verdict": "负结果：8 路新候选无一通过 canon 接受规则"
+  },
+  "weak_first_stage": {
+    "ok": true,
+    "r2_min": 0.011564003965183391,
+    "r2_median": 0.22030256134803247,
+    "r2_mean": 0.38635725907563334,
+    "r2_max": 0.9573143388561273,
+    "per_case_min": 0.011564003965183391
+  },
+  "d7_identity": {
+    "ok": true,
+    "d0": [
+      32,
+      0,
+      4
+    ],
+    "d7": [
+      32,
+      0,
+      4
+    ]
+  },
+  "candidates": [
+    {
+      "id": "D0_baseline_2sls",
+      "desc": "基线：审计器 v4 深滞后 2SLS（Z=s_j(t−1..t−6)∪C∪1，|t|≥3.9）",
+      "tp": 32,
+      "fp": 0,
+      "fn": 4
+    },
+    {
+      "id": "D1_more_lags_z12",
+      "desc": "工具集：s_j 滞后扩到 12 期",
+      "tp": 35,
+      "fp": 3,
+      "fn": 1
+    },
+    {
+      "id": "D2_clean_lag_instruments",
+      "desc": "工具集：增加干净节点 lag1–2 列（不放回 X）",
+      "tp": 33,
+      "fp": 9,
+      "fn": 3
+    },
+    {
+      "id": "D3_clean_lag_plus_z12",
+      "desc": "工具集：干净节点 lag1–2 + s_j 滞后到 12",
+      "tp": 36,
+      "fp": 9,
+      "fn": 0
+    },
+    {
+      "id": "D4_control_function_resid_proxy",
+      "desc": "控制函数：学习器残差伙伴代理（OLS 加 R_k(t)）",
+      "tp": 24,
+      "fp": 15,
+      "fn": 0
+    },
+    {
+      "id": "D5_partner_block_cf",
+      "desc": "控制函数：伙伴结构块（x_k(t),x_k(t−1..2),干净 lag1 列）",
+      "tp": 24,
+      "fp": 9,
+      "fn": 0
+    },
+    {
+      "id": "D6_cochrane_orcutt_qd",
+      "desc": "准差分：Cochrane–Orcutt（φ 由残差自相关估计）",
+      "tp": 36,
+      "fp": 15,
+      "fn": 0
+    },
+    {
+      "id": "D7_gmm_distance",
+      "desc": "C 统计量/GMM 距离（= t² 恒等）",
+      "tp": 32,
+      "fp": 0,
+      "fn": 4
+    },
+    {
+      "id": "D8_pair_diff_s_union",
+      "desc": "共因子差分：d=x_i−x_k，控制=两目标 S 并集",
+      "tp": 6,
+      "fp": 18,
+      "fn": 0
+    },
+    {
+      "id": "D9_pair_diff_clean_l1",
+      "desc": "共因子差分：d=x_i−x_k，控制=S 并集 ∪ 全部干净 lag1",
+      "tp": 3,
+      "fp": 3,
+      "fn": 3
+    }
+  ],
+  "checks": {
+    "C1_pytest": {
+      "passed": true,
+      "detail": {
+        "passed": true,
+        "n_passed": 287,
+        "n_failed": 0,
+        "summary": "287 passed in 84.55s (0:01:24)"
+      }
+    },
+    "C2_baseline_repro": {
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "tp": 32,
+        "fp": 0,
+        "fn": 4,
+        "fn_keys": [
+          [
+            101,
+            3,
+            6,
+            4,
+            3.643
+          ],
+          [
+            201,
+            1,
+            7,
+            4,
+            2.344
+          ],
+          [
+            201,
+            3,
+            6,
+            4,
+            3.643
+          ],
+          [
+            301,
+            3,
+            6,
+            4,
+            3.643
+          ]
+        ],
+        "fn_abs_t": [
+          2.344,
+          3.643
+        ],
+        "missing": [],
+        "extra": []
+      }
+    },
+    "C3_candidates_all_run": {
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "ids": [
+          "D0_baseline_2sls",
+          "D1_more_lags_z12",
+          "D2_clean_lag_instruments",
+          "D3_clean_lag_plus_z12",
+          "D4_control_function_resid_proxy",
+          "D5_partner_block_cf",
+          "D6_cochrane_orcutt_qd",
+          "D7_gmm_distance",
+          "D8_pair_diff_s_union",
+          "D9_pair_diff_clean_l1"
+        ],
+        "n_cases": 420,
+        "bad_counts": {
+          "D0_baseline_2sls": 4,
+          "D1_more_lags_z12": 4,
+          "D2_clean_lag_instruments": 12,
+          "D3_clean_lag_plus_z12": 9,
+          "D4_control_function_resid_proxy": 12,
+          "D5_partner_block_cf": 9,
+          "D6_cochrane_orcutt_qd": 12,
+          "D7_gmm_distance": 4,
+          "D8_pair_diff_s_union": 12,
+          "D9_pair_diff_clean_l1": 6
+        }
+      }
+    },
+    "C4_accept_rule_negative": {
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "n_new_candidates": 8,
+        "passing_new": [],
+        "identity_arms": {
+          "D0_baseline_2sls": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 4
+          },
+          "D7_gmm_distance": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 4
+          }
+        },
+        "rule": {
+          "FP": 0,
+          "FN_lt": 4,
+          "TP_min": 32
+        },
+        "verdict": "负结果：8 路新候选无一通过 canon 接受规则"
+      }
+    },
+    "C5_weak_first_stage": {
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "r2_min": 0.011564003965183391,
+        "r2_median": 0.22030256134803247,
+        "r2_mean": 0.38635725907563334,
+        "r2_max": 0.9573143388561273,
+        "per_case_min": 0.011564003965183391
+      }
+    },
+    "C6_d7_identity": {
+      "passed": true,
+      "detail": {
+        "ok": true,
+        "d0": [
+          32,
+          0,
+          4
+        ],
+        "d7": [
+          32,
+          0,
+          4
+        ]
+      }
+    },
+    "C7_reproducibility": {
+      "passed": true,
+      "detail": {
+        "candidates_equal": true,
+        "baseline_fn_equal": true,
+        "first_stage_r2_equal": true,
+        "n_cases_equal": true,
+        "threshold_equal": true,
+        "all_equal": true,
+        "stored_seconds": 3.04,
+        "fresh_seconds": 2.21
+      },
+      "clauses": {
+        "repro_diag_rerun_identical": true,
+        "report_has_negative_result": true,
+        "acceptance_all_passed_true": true
+      }
+    },
+    "C8_mutation_audit": {
+      "passed": true,
+      "detail": {
+        "mutation": {
+          "mutations_total": 127,
+          "mutations_caught": 127,
+          "all_caught": true
+        },
+        "new_mutations": {
+          "M118": true,
+          "M119": true,
+          "M120": true,
+          "M121": true,
+          "M122": true,
+          "M123": true,
+          "M124": true,
+          "M125": true,
+          "M126": true,
+          "M127": true
+        }
+      }
+    }
+  },
+  "all_passed": true,
+  "seconds": 88.53
+}

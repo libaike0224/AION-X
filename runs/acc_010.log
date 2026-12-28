@@ -1,0 +1,24 @@
+== 1/4 pytest ==
+   163 passed in 29.43s
+== 2/4 experiment ==
+[seed 101] PASSIVE   P1:F1=0.897(FP1,FN2) | P2:F1=1.000(FP0,FN0) | P3:F1=0.968(FP1,FN0)
+[seed 101] ALWAYS    P1:F1=1.000(FP0,FN0)* | P2:F1=1.000(FP0,FN0)* | P3:F1=1.000(FP0,FN0)*
+[seed 101] TRIGGERED P1:F1=1.000(FP0,FN0)* | P2:F1=1.000(FP0,FN0) | P3:F1=1.000(FP0,FN0)*
+[seed 201] PASSIVE   P1:F1=0.968(FP1,FN0) | P2:F1=1.000(FP0,FN0) | P3:F1=0.897(FP1,FN2)
+[seed 201] ALWAYS    P1:F1=1.000(FP0,FN0)* | P2:F1=1.000(FP0,FN0)* | P3:F1=1.000(FP0,FN0)*
+[seed 201] TRIGGERED P1:F1=1.000(FP0,FN0)* | P2:F1=1.000(FP0,FN0) | P3:F1=1.000(FP0,FN0)*
+[seed 301] PASSIVE   P1:F1=0.968(FP1,FN0) | P2:F1=1.000(FP0,FN0) | P3:F1=0.903(FP2,FN1)
+[seed 301] ALWAYS    P1:F1=1.000(FP0,FN0)* | P2:F1=1.000(FP0,FN0)* | P3:F1=1.000(FP0,FN0)*
+[seed 301] TRIGGERED P1:F1=1.000(FP0,FN0)* | P2:F1=1.000(FP0,FN0) | P3:F1=1.000(FP0,FN0)*
+== 3/4 reproducibility ==
+   bitwise_equal=True
+== 4/4 checks ==
+[PASS] C1_pytest
+[PASS] C2_fairness
+[PASS] C3_mechanism_real
+[PASS] C4_reproducibility
+[PASS] C5_no_leakage
+[PASS] C6_numeric_health
+[PASS] C7_authenticity
+H9: 支持 H9：残差自相关门在混杂重开时准确触发主动审计、在混杂关闭时省下干预预算，等总步数下达到全审计的完美结构（三种子、三阶段全对） | means: {'PASSIVE': {'P1': 0.944, 'P2': 1.0, 'P3': 0.9225}, 'ALWAYS': {'P1': 1.0, 'P2': 1.0, 'P3': 1.0}, 'TRIGGERED': {'P1': 1.0, 'P2': 1.0, 'P3': 1.0}}
+工程验收: 全部通过 ✅

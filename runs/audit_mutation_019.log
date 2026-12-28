@@ -1,0 +1,32 @@
+[resume] 复用检查点中已完成的 78 项: M01..M78
+[M79] caught=True | 15 failed, 246 passed in 94.47s (0:01:34) | 门 v2 的残差可疑度退化成旧门 ac（cc 被丢掉）：L=2 下 C3 混杂相门关、主臂退回零干预被动（00.16 边界回归）
+[M80] caught=True | 16 failed, 245 passed in 95.70s (0:01:35) | 门 v2 判据阈值失效（max_s >= cc_threshold 改成 max_s > 1.5）：门永远关 → C3 混杂相也不审计
+[M81] caught=True | 16 failed, 245 passed in 91.98s (0:01:31) | residual_cross_corr 直接返回全 0（跨节点残差相关未计算）→ 门 v2 看不到同期共享成分
+[M82] caught=True | 3 failed, 258 passed in 94.01s (0:01:34) | v4 扩张集合丢掉疑点列（只看 s_j < ac_tau）：带未审计入边的源列不被补审 → C1 P1 扩张集缺 [6,9]
+[M83] caught=True | 2 failed, 259 passed in 91.52s (0:01:31) | v4 认证判据去掉条件 (ii)（unverified 为空）：C2 P3 第一轮就认证通过、不再扩张 → 伪边残留
+[M84] caught=True | 1 failed, 260 passed in 93.95s (0:01:33) | v4 门关被动分支关闭 EFP-0.1：C3 P2 被动路径的 4 条弱伪边不被剪
+[M85] caught=True | 17 failed, 244 passed in 93.66s (0:01:33) | 门 v2 阈值常数被改（CC_THRESHOLD 0.15 → 1.5）：与预注册冻结值不一致
+[M86] caught=True | 3 failed, 258 passed in 96.80s (0:01:36) | 00.17 实验脚本把主臂的门 v2 阈值传成 1.5（强制关门）：主臂在 C3/C1/C2 都退化成被动
+[M87] caught=True | 10 failed, 251 passed in 91.00s (0:01:30) | 审计器 v2 深滞后阈值被改（AUDIT_T 3.9 → 30.0）：DO(x4)→7 真 lag2 边被拒、伪边不再被接受
+[M88] caught=True | 4 failed, 257 passed in 91.35s (0:01:31) | 审计器 v2 仪器滞后集被清空（z_lags=()）：L=2 时深滞后 IV 块被跳过、退回旧审计
+[M89] caught=True | 7 failed, 254 passed in 92.16s (0:01:32) | 审计器 v2 2SLS 判据门槛被置零（|t|≥0.0）：所有 lag2 边一律接受
+[M90] caught=True | 5 failed, 256 passed in 91.23s (0:01:31) | 审计器 v2 去掉干净中介控制（ctrl=[]）：经干净中介的间接路径变成伪 lag2 边
+[M91] caught=True | 1 failed, 260 passed in 92.75s (0:01:32) | 干净控制集规则被放宽（去掉 s_k<ac_tau 的干净性检查）：把可疑节点也当控制，功率崩
+[M92] caught=True | 7 failed, 254 passed in 94.64s (0:01:34) | 2SLS 的 t 统计量退化成点估计（t=beta）：|beta|≈0.36 < 3.9 使全部深滞后边被拒
+[M93] caught=True | 7 failed, 254 passed in 92.33s (0:01:32) | 2SLS 结构方程丢掉 s 的各滞后列（填 0）：工具与回归元脱钩、t 全乱
+[M94] caught=True | 9 failed, 252 passed in 94.29s (0:01:34) | 2SLS 退化成 OLS（Xhat=X）：被混杂目标滞后与 u(t) 共线、伪 lag2 6←5/7←5 复活
+[M95] caught=True | 4 failed, 257 passed in 91.73s (0:01:31) | 审计器 v2 深滞后块被整块跳过（if False）：S_new 的 lag≥2 行保留被动结构
+[M96] caught=True | 8 failed, 253 passed in 92.28s (0:01:32) | 审计器 v2 的 lag1 审计门槛被置零（delta≥0.0）：lag1 结构变成全接受
+[M97] caught=True | 5 failed, 256 passed in 94.72s (0:01:34) | 仪器滞后窗口被缩成 z∈{1..L}（L=2 时只有 1..2）：工具与原方程内生列重合、2SLS 失效
+[M98] caught=True | 5 failed, 256 passed in 96.18s (0:01:36) | 自环判决门槛被置零（|t_own|≥0.0）：所有 lag2 自环一律接受，6←6/7←7 留在结构里
+[M99] caught=True | 5 failed, 256 passed in 90.19s (0:01:30) | 自环判决结果写不回去（S_final 赋值被删）：自环通道形同虚设
+[M100] caught=True | 5 failed, 256 passed in 92.29s (0:01:32) | 自环判决循环被清空：两轮收集的 own-lag 证据从不落地
+[M101] caught=True | 5 failed, 256 passed in 91.54s (0:01:31) | 自环证据错用交叉边 t（t_own 换成 t_s）：把 s_j 的显著 t 当自身滞后证据 → 自环被误接受
+[M102] caught=True | 7 failed, 254 passed in 93.51s (0:01:33) | _iv_lag_t_both 返回值顺序写反（t_own 与 t_s 对调）：交叉边与自环证据串位
+[M103] caught=True | 5 failed, 256 passed in 95.48s (0:01:35) | 2SLS 的 t 统计量退化成点估计（t=beta）：全部深滞后/自环 |t| 塌到 <3.9 → 一律拒绝
+[M104] caught=True | 6 failed, 255 passed in 92.60s (0:01:32) | 审计器 v3 的深滞后块被整块跳过（if False）：own_t 为空，自环通道不触发
+[M105] caught=True | 6 failed, 255 passed in 94.85s (0:01:34) | 审计器 v3 的仪器滞后集被清空（z_lags=()）：L=2 时深滞后块不执行、自环证据为空
+[M106] caught=True | 2 failed, 259 passed in 91.46s (0:01:31) | 自环删除计数被条件屏蔽（if False）：n_self_removed 恒 0，成本账本谎报
+[M107] caught=True | 2 failed, 259 passed in 92.73s (0:01:32) | 返回字典里 n_self_removed / n_self_added 硬编码成 0（自环判决账本失真）
+
+写入: /home/user/Doubao/chats/38461958762286850/AION-X/runs/audit_mutation_report.md

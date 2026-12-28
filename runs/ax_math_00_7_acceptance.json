@@ -1,0 +1,105 @@
+{
+  "milestone": "AX-MATH-00.7",
+  "generated_at": "2026-12-26 22:14:33 UTC+08:00",
+  "all_passed": true,
+  "duration_seconds": 34.4,
+  "manifest_sha256": "8f19525234e92d7670996d7353d06b84d267f37e5c9ed93e074abe40cd42452b",
+  "checks": {
+    "C1_pytest": {
+      "passed": true,
+      "detail": "132 passed / 0 failed"
+    },
+    "C2_fairness": {
+      "passed": true,
+      "detail": {
+        "params": {
+          "ebce": 27,
+          "dense_ar": 136,
+          "gate_ar": 264
+        },
+        "same_data": true,
+        "n_train_A": 16,
+        "n_train_B": 1
+      }
+    },
+    "C3_mechanism_real": {
+      "passed": true,
+      "detail": {
+        "edge_init_empty": true,
+        "edges_after_A": 19,
+        "moves_B_add": {
+          "102": 14,
+          "202": 11,
+          "302": 7
+        },
+        "moves_B_remove": {
+          "102": 6,
+          "202": 6,
+          "302": 6
+        },
+        "gate_init_mean": 0.5,
+        "gate_after_A_mean": 0.2932005524635315
+      }
+    },
+    "C4_reproducibility": {
+      "passed": true,
+      "detail": {
+        "ebce_bitwise_equal": true,
+        "dense_bitwise_equal": true,
+        "gate_bitwise_equal": true,
+        "values": {
+          "ebce": 1.06195680863964,
+          "dense_ar": 1.14852786062031,
+          "gate_ar": 1.1389555871062573
+        },
+        "ebce_same_A_nmse": true
+      }
+    },
+    "C5_no_leakage": {
+      "passed": true,
+      "detail": "tests/unit/test_ebce.py::test_param_count_and_fit_signature"
+    },
+    "C6_numeric_health": {
+      "passed": true,
+      "detail": {
+        "nonfinite": []
+      }
+    },
+    "C7_authenticity": {
+      "passed": true,
+      "detail": {
+        "manifest": "8f19525234e92d7670996d7353d06b84d267f37e5c9ed93e074abe40cd42452b",
+        "mutation": {
+          "caught": {
+            "M28": true,
+            "M29": true,
+            "M30": true
+          },
+          "mutations_total": 30,
+          "all_caught": true
+        }
+      }
+    }
+  },
+  "h4": {
+    "H4a_structure_recovery": true,
+    "H4b_adapt_better": true,
+    "H4b_gap": 0.0624,
+    "H4c_less_forgetting": true,
+    "H4c_gap": 0.0724,
+    "supported": true,
+    "verdict": "支持 H4：证据驱动离散结构可被从零发现并在小样本切换下优于对照",
+    "detail": {
+      "mean_nmse_B": {
+        "ebce": 1.0453,
+        "dense_ar": 1.1169,
+        "gate_ar": 1.1077
+      },
+      "mean_forgetting": {
+        "ebce": 0.3918,
+        "dense_ar": 0.4868,
+        "gate_ar": 0.4642
+      }
+    }
+  }
+}

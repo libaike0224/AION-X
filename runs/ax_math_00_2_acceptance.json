@@ -1,0 +1,53 @@
+{
+  "milestone": "AX-MATH-00.2",
+  "generated_at": "2026-12-26 12:37:55 UTC+08:00",
+  "all_passed": true,
+  "duration_seconds": 174.4,
+  "manifest_sha256": "72aab75ab7b390651a5a8349e01a6cabd6c8122f9ac666558153ca440275bd7a",
+  "checks": {
+    "C1_pytest": {
+      "passed": true,
+      "detail": "69 passed / 0 failed"
+    },
+    "C2_oracle_noise_floor": {
+      "passed": true,
+      "detail": {
+        "oscillator": 0.982,
+        "pendulum": 0.9705,
+        "lorenz": 1.0434
+      },
+      "rule": "oracle NMSE in [0.85, 1.15] (all families)"
+    },
+    "C3_task_nontrivial": {
+      "passed": true,
+      "detail": {
+        "oscillator": 4.8851,
+        "pendulum": 4.8308,
+        "lorenz": 1342.9203
+      },
+      "rule": "persistence NMSE > 1.5 (all families)"
+    },
+    "C4_linear_system_learnable": {
+      "passed": true,
+      "detail": {
+        "oscillator_ar_nmse": 1.1879
+      },
+      "rule": "oscillator AR16 NMSE <= 1.35"
+    },
+    "C5_reproducibility": {
+      "passed": true,
+      "detail": {
+        "ar_retrain_bitwise_identical": true,
+        "gru_same_seed_test_covered_by": "tests/unit/test_baselines.py::test_gru_same_seed_bitwise_identical"
+      }
+    },
+    "C6_no_leakage": {
+      "passed": true,
+      "detail": "结构性测试覆盖于 tests/system/test_baseline_benchmark.py（只接收 ndarray 观测）"
+    },
+    "C7_authenticity": {
+      "passed": true,
+      "detail": "结果由当次运行写入；源码 sha256 见 runs/source_manifest_00_2.json；变异测试见 runs/audit_mutation_report.md"
+    }
+  }
+}

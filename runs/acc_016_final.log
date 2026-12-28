@@ -1,0 +1,21 @@
+== 1/4 pytest ==
+   224 passed in 39.29s
+== 2/4 experiment ==
+   C1 dev: STREAM_ABP2_EFP P1=1.0000 P2=1.0000 P3=1.0000 P4=1.0000 (perfect 12/12/12/12 of 12) | inter=18.25 steps=20250
+   C1 holdout: STREAM_ABP2_EFP P1=1.0000 P2=1.0000 P3=1.0000 P4=1.0000 (perfect 8/8/8/8 of 8) | inter=17.75 steps=20150
+   C2 dev: STREAM_ABP2_EFP P1=1.0000 P2=1.0000 P3=1.0000 P4=1.0000 (perfect 12/12/12/12 of 12) | inter=9.25 steps=18450
+   C2 holdout: STREAM_ABP2_EFP P1=1.0000 P2=1.0000 P3=1.0000 P4=1.0000 (perfect 8/8/8/8 of 8) | inter=8.50 steps=18300
+   C3 dev: STREAM_ABP2_EFP P1=0.8489 P2=0.9979 P3=0.8409 (perfect 0/11/0 of 12) | inter=0.00 steps=14800
+   C3 holdout: STREAM_ABP2_EFP P1=0.8462 P2=0.9968 P3=0.8456 (perfect 0/7/0 of 8) | inter=0.00 steps=14800
+== 3/4 reproducibility ==
+   {'101': True, '201': True, 'all_equal': True}
+== 4/4 checks ==
+[PASS] C1_pytest
+[PASS] C2_H16a_main_perfect
+[PASS] C3_H16b_c3_boundary
+[PASS] C4_H16c_budget
+[FAIL] C5_pressure_needs_adapt_and_ctaa_ceiling
+[PASS] C6_mutation_audit
+[FAIL] C7_reproducibility
+H16: H16a ✅ 支持（主臂 C1/C2 dev+holdout 全阶段完美）；H16b ✅ 支持（C3 L=2 门失效边界：max_ac<0.15、零干预、主臂均值 F1<1）；H16c ✅ 支持（C1+C2 省预算且不弱于基线）
+工程判据: 存在未通过项（见报告 §5/§7）

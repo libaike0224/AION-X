@@ -1,0 +1,115 @@
+{
+  "milestone": "AX-MATH-00.8",
+  "generated_at": "2026-12-26 22:40:33 UTC+08:00",
+  "all_passed": true,
+  "duration_seconds": 28.0,
+  "manifest_sha256": "a136b3c03a49c1612d3e415ebc72dd3b5a68818640a092f3207b51e8500e449d",
+  "checks": {
+    "C1_pytest": {
+      "passed": true,
+      "detail": "144 passed / 0 failed"
+    },
+    "C2_fairness": {
+      "passed": true,
+      "detail": {
+        "same_passive_data": true,
+        "inter_budget_episodes": 8,
+        "passive_budget_episodes": 16,
+        "audit_threshold": 10.0,
+        "budget": 2
+      }
+    },
+    "C3_mechanism_real": {
+      "passed": true,
+      "detail": {
+        "audit_added": {
+          "101": 2,
+          "201": 0,
+          "301": 0
+        },
+        "audit_removed": {
+          "101": 1,
+          "201": 1,
+          "301": 1
+        },
+        "min_true_delta": {
+          "101": 39.49,
+          "201": 39.49,
+          "301": 39.49
+        },
+        "max_nonedge_delta": {
+          "101": -1.08,
+          "201": -1.08,
+          "301": -1.08
+        }
+      }
+    },
+    "C4_reproducibility": {
+      "passed": true,
+      "detail": {
+        "pipeline_bitwise_equal": true
+      }
+    },
+    "C5_no_leakage": {
+      "passed": true,
+      "detail": "tests/unit/test_ebce_active.py::test_refit_with_structure_and_signature"
+    },
+    "C6_numeric_health": {
+      "passed": true,
+      "detail": {
+        "nonfinite": []
+      }
+    },
+    "C7_authenticity": {
+      "passed": true,
+      "detail": {
+        "manifest": "a136b3c03a49c1612d3e415ebc72dd3b5a68818640a092f3207b51e8500e449d",
+        "mutation": {
+          "caught": {
+            "M31": true,
+            "M32": true,
+            "M33": true
+          },
+          "mutations_total": 33,
+          "all_caught": true
+        }
+      }
+    }
+  },
+  "h5": {
+    "H5a_passive_broken": true,
+    "H5b_audit_all_perfect": true,
+    "H5c_resid_autocorr_locates": true,
+    "supported": true,
+    "verdict": "支持 H5：混杂让被动结构失效，主动干预审计全部消歧，残差自相关准确定位混杂节点",
+    "H5d_active_beats_random": false,
+    "H5d_f1_active_mean": 0.9654,
+    "H5d_f1_random_mean": 0.9634,
+    "detail": {
+      "passive_F1": {
+        "101": 0.8966,
+        "201": 0.9677,
+        "301": 0.9677
+      },
+      "audit_all_F1": {
+        "101": 1.0,
+        "201": 1.0,
+        "301": 1.0
+      },
+      "top_nodes": {
+        "101": [
+          7,
+          6
+        ],
+        "201": [
+          7,
+          6
+        ],
+        "301": [
+          7,
+          6
+        ]
+      }
+    }
+  }
+}

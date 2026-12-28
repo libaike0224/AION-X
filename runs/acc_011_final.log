@@ -1,0 +1,27 @@
+== 1/4 pytest ==
+   169 passed in 20.78s
+== 2/4 experiment ==
+[seed 101] STREAM det P2=47 P3=1 | dec=[True, False, True] | inter=16 | total_steps=14800 (oracle 14400) | monitor_alarms=[0, 0, 0] max|z|=[0.467, 0.144, 0.424]
+  ORACLE_CTAA P1:F1=1.000(0,0) | P2:F1=1.000(0,0) | P3:F1=1.000(0,0)
+  STREAM_CTAA P1:F1=1.000(0,0) | P2:F1=1.000(0,0) | P3:F1=1.000(0,0)
+  NO_ADAPT    P1:F1=1.000(0,0) | P2:F1=0.800(3,3) | P3:F1=0.867(2,2)
+[seed 201] STREAM det P2=52 P3=8 | dec=[True, False, True] | inter=16 | total_steps=14800 (oracle 14400) | monitor_alarms=[0, 0, 0] max|z|=[0.444, 0.16, 0.377]
+  ORACLE_CTAA P1:F1=1.000(0,0) | P2:F1=1.000(0,0) | P3:F1=1.000(0,0)
+  STREAM_CTAA P1:F1=1.000(0,0) | P2:F1=1.000(0,0) | P3:F1=1.000(0,0)
+  NO_ADAPT    P1:F1=1.000(0,0) | P2:F1=0.800(3,3) | P3:F1=0.867(2,2)
+[seed 301] STREAM det P2=25 P3=3 | dec=[True, False, True] | inter=16 | total_steps=14800 (oracle 14400) | monitor_alarms=[0, 0, 0] max|z|=[0.445, 0.159, 0.446]
+  ORACLE_CTAA P1:F1=1.000(0,0) | P2:F1=1.000(0,0) | P3:F1=1.000(0,0)
+  STREAM_CTAA P1:F1=1.000(0,0) | P2:F1=1.000(0,0) | P3:F1=1.000(0,0)
+  NO_ADAPT    P1:F1=1.000(0,0) | P2:F1=0.800(3,3) | P3:F1=0.867(2,2)
+== 3/4 reproducibility ==
+   bitwise_equal=True
+== 4/4 checks ==
+[PASS] C1_pytest
+[PASS] C2_fairness
+[PASS] C3_mechanism_real
+[PASS] C4_reproducibility
+[PASS] C5_no_leakage
+[PASS] C6_numeric_health
+[PASS] C7_authenticity
+H11: 支持 H11：在线检测器在两次切换上无先验地准确报警、平稳流零误报，流式闭环在等干预预算下三阶段精确恢复，代价仅 +1 条回合/切换 | means: {'ORACLE_CTAA': {'P1': 1.0, 'P2': 1.0, 'P3': 1.0}, 'STREAM_CTAA': {'P1': 1.0, 'P2': 1.0, 'P3': 1.0}, 'NO_ADAPT': {'P1': 1.0, 'P2': 0.8, 'P3': 0.8667}}
+工程验收: 全部通过 ✅

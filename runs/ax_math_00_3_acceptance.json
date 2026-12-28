@@ -1,0 +1,120 @@
+{
+  "milestone": "AX-MATH-00.3",
+  "generated_at": "2026-12-26 20:27:23 UTC+08:00",
+  "all_passed": true,
+  "duration_seconds": 436.2,
+  "manifest_sha256": "9aacde7fa5ad93e4dd771ce7900c932e760dec1630618945ffa38f1420a94e8d",
+  "checks": {
+    "C1_pytest": {
+      "passed": true,
+      "detail": "90 passed / 0 failed"
+    },
+    "C2_joint_updates_real_and_gated": {
+      "passed": true,
+      "detail": {
+        "per_family": {
+          "oscillator": {
+            "n_edits": 96,
+            "n_accepted": 33,
+            "prune_acc": 27,
+            "grow_acc": 6,
+            "gate_violations": 0
+          },
+          "pendulum": {
+            "n_edits": 96,
+            "n_accepted": 32,
+            "prune_acc": 29,
+            "grow_acc": 3,
+            "gate_violations": 0
+          },
+          "lorenz": {
+            "n_edits": 96,
+            "n_accepted": 23,
+            "prune_acc": 23,
+            "grow_acc": 0,
+            "gate_violations": 0
+          }
+        },
+        "total_accepted": 88
+      },
+      "rule": "每环境有编辑提案；全部 accepted 满足门控不等式；全局 accepted ≥ 1"
+    },
+    "C3_fair_ablation": {
+      "passed": true,
+      "detail": {
+        "oscillator": {
+          "n_edges_init_joint": 589,
+          "n_edges_init_frozen": 589,
+          "init_mask_sha_equal": true,
+          "epochs_total": 720
+        },
+        "pendulum": {
+          "n_edges_init_joint": 589,
+          "n_edges_init_frozen": 589,
+          "init_mask_sha_equal": true,
+          "epochs_total": 720
+        },
+        "lorenz": {
+          "n_edges_init_joint": 589,
+          "n_edges_init_frozen": 589,
+          "init_mask_sha_equal": true,
+          "epochs_total": 720
+        }
+      },
+      "rule": "joint/frozen 同初始 mask、同 720 epoch 预算；frozen 无编辑"
+    },
+    "C4_reproducibility": {
+      "passed": true,
+      "detail": {
+        "nmse_retrain_exact": true,
+        "edit_log_identical": true,
+        "retrain_nmse": 1.6154126158226731,
+        "bench_nmse": 1.6154126158226731
+      }
+    },
+    "C5_no_leakage": {
+      "passed": true,
+      "detail": "tests/unit/test_relational_cell.py::test_fit_accepts_only_observation_arrays + tests/system/test_rgc_benchmark.py::test_val_and_test_episodes_disjoint"
+    },
+    "C6_numeric_health": {
+      "passed": true,
+      "detail": {
+        "nonfinite": []
+      }
+    },
+    "C7_authenticity": {
+      "passed": true,
+      "detail": {
+        "manifest": "runs/source_manifest_00_3.json",
+        "mutation": {
+          "caught": {
+            "M15": true,
+            "M16": true,
+            "M17": true,
+            "M18": true
+          },
+          "baseline_passed": true,
+          "all_caught_total": true,
+          "mutations_total": 18
+        }
+      }
+    }
+  },
+  "h1": {
+    "deltas_joint_minus_frozen": {
+      "oscillator": 0.0498,
+      "pendulum": 0.0104,
+      "lorenz": 0.0521
+    },
+    "mean_delta": 0.0374,
+    "n_families_joint_better": 0,
+    "verdict": "无增益 / 负结果",
+    "positive": false
+  },
+  "reproducibility": {
+    "nmse_retrain_exact": true,
+    "edit_log_identical": true,
+    "retrain_nmse": 1.6154126158226731,
+    "bench_nmse": 1.6154126158226731
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "milestone": "AX-MATH-00.3",
+  "noise_std": 0.01,
+  "eval_start": 16,
+  "n_train": 24,
+  "n_val": 8,
+  "n_test": 8,
+  "episode_length": 300,
+  "hyper": {
+    "ar_order": 16,
+    "gru_hidden": 64,
+    "gru_epochs": 1200,
+    "gru_lr": 0.005,
+    "gru_seed": 0,
+    "rgc_hidden": 48,
+    "rgc_init_density": 0.25,
+    "rgc_lr": 0.005,
+    "rgc_rounds": 12,
+    "rgc_epochs_per_round": 60,
+    "rgc_total_epochs": 720,
+    "rgc_prune_k": 4,
+    "rgc_grow_k": 4,
+    "rgc_prune_tol": 0.0001,
+    "rgc_grow_margin": 0.001,
+    "rgc_grow_mag": 0.05,
+    "rgc_seed": 0
+  },
+  "families": {
+    "oscillator": {
+      "params": [
+        1.9322390067326647,
+        0.1398552583353933
+      ],
+      "dt": 0.05,
+      "observed_dims": [
+        0
+      ],
+      "models": {
+        "oracle": {
+          "nmse": 0.982,
+          "per_episode_mse": [
+            0.0001034731,
+            8.18508e-05,
+            0.000105291,
+            0.0001105387,
+            0.000104231,
+            8.05068e-05,
+            9.87053e-05,
+            0.0001009943
+          ]
+        },
+        "persistence": {
+          "nmse": 4.8851,
+          "nmse_exact": 4.885058494187511,
+          "per_episode_mse": [
+            0.0005137245,
+            0.0003682661,
+            0.0006357927,
+            0.0002426373,
+            0.000553924,
+            0.0004258662,
+            0.000801807,
+            0.000366029
+          ],
+          "fit_predict_seconds": 0.0
+        },
+        "linear_ar_16": {
+          "nmse": 1.1879,
+          "nmse_exact": 1.1879344286117222,
+          "per_episode_mse": [
+            0.000120718,
+            9.55774e-05,
+            0.0001289296,
+            0.0001401017,
+            0.0001271497,
+            9.90987e-05,
+            0.0001189831,
+            0.0001197892
+          ],
+          "fit_predict_seconds": 0.0
+        },
+        "gru_rnn_h64": {
+          "nmse": 1.1136,
+          "nmse_exact": 1.1136458362226418,
+          "per_episode_mse": [
+            0.0001200218,
+            9.13743e-05,
+            0.0001232567,
+            0.0001231105,
+            0.0001172654,
+            9.22405e-05,
+            0.0001122124,
+            0.000111435
+          ],
+          "fit_predict_seconds": 63.08,
+          "final_train_loss": 0.002091
+        },
+        "rgc01_joint": {
+          "nmse": 1.6154,
+          "nmse_exact": 1.6154126158226731,
+          "per_episode_mse": [
+            0.0001797158,
+            0.0001314989,
+            0.0001813493,
+            0.0001889901,
+            0.0001511863,
+            0.0001387379,
+            0.0001513734,
+            0.0001694785
+          ],
+          "fit_predict_seconds": 31.2,
+          "final_train_loss": 0.00316,
+          "epochs_total": 720,
+          "n_edges_init": 589,
+          "n_edges_final": 568,
+          "init_mask_sha": "d04fd9e21091c9f953511189fa47a5efaaaae894c3c9f0a3fca6bdf04d81d71b",
+          "edit_summary": {
+            "n_edits": 96,
+            "n_accepted": 33,
+            "prune_proposed": 48,
+            "prune_accepted": 27,
+            "grow_proposed": 48,
+            "grow_accepted": 6
+          },
+          "final_val_loss": 0.004039
+        },
+        "rgc01_frozen": {
+          "nmse": 1.5656,
+          "nmse_exact": 1.5655760182019627,
+          "per_episode_mse": [
+            0.0001725195,
+            0.0001270896,
+            0.0001748237,
+            0.0001826424,
+            0.0001470832,
+            0.0001359759,
+            0.0001480599,
+            0.0001642667
+          ],
+          "fit_predict_seconds": 30.9,
+          "final_train_loss": 0.00304,
+          "epochs_total": 720,
+          "n_edges_init": 589,
+          "n_edges_final": 589,
+          "init_mask_sha": "d04fd9e21091c9f953511189fa47a5efaaaae894c3c9f0a3fca6bdf04d81d71b",
+          "edit_summary": {
+            "n_edits": 0,
+            "n_accepted": 0,
+            "prune_proposed": 0,
+            "prune_accepted": 0,
+            "grow_proposed": 0,
+            "grow_accepted": 0
+          }
+        }
+      },
+      "family_seconds": 125.5
+    },
+    "pendulum": {
+      "params": [
+        1.899977862510759,
+        0.17578305445206818
+      ],
+      "dt": 0.05,
+      "observed_dims": [
+        0
+      ],
+      "models": {
+        "oracle": {
+          "nmse": 0.9705,
+          "per_episode_mse": [
+            0.0001009171,
+            8.70399e-05,
+            9.71355e-05,
+            0.0001018178,
+            9.60913e-05,
+            0.0001036232,
+            0.0001044027,
+            8.53986e-05
+          ]
+        },
+        "persistence": {
+          "nmse": 4.8308,
+          "nmse_exact": 4.830840197387898,
+          "per_episode_mse": [
+            0.0006987409,
+            0.0002101598,
+            0.000600023,
+            0.0002307924,
+            0.0005251986,
+            0.0008240526,
+            0.0005664801,
+            0.0002092247
+          ],
+          "fit_predict_seconds": 0.0
+        },
+        "linear_ar_16": {
+          "nmse": 1.2126,
+          "nmse_exact": 1.212606134149495,
+          "per_episode_mse": [
+            0.0001258141,
+            0.0001082666,
+            0.000126662,
+            0.0001218729,
+            0.0001210129,
+            0.0001325249,
+            0.0001268813,
+            0.0001070502
+          ],
+          "fit_predict_seconds": 0.0
+        },
+        "gru_rnn_h64": {
+          "nmse": 3.0767,
+          "nmse_exact": 3.0767027400760805,
+          "per_episode_mse": [
+            0.0004096719,
+            0.0001866657,
+            0.0003854309,
+            0.0001607302,
+            0.0003478294,
+            0.0004341137,
+            0.0003720995,
+            0.0001648208
+          ],
+          "fit_predict_seconds": 60.15,
+          "final_train_loss": 0.002091
+        },
+        "rgc01_joint": {
+          "nmse": 1.3245,
+          "nmse_exact": 1.3245221909732867,
+          "per_episode_mse": [
+            0.0001485265,
+            0.0001164509,
+            0.0001372872,
+            0.0001336561,
+            0.0001305341,
+            0.0001460179,
+            0.0001384141,
+            0.0001087311
+          ],
+          "fit_predict_seconds": 31.44,
+          "final_train_loss": 0.001506,
+          "epochs_total": 720,
+          "n_edges_init": 589,
+          "n_edges_final": 563,
+          "init_mask_sha": "d04fd9e21091c9f953511189fa47a5efaaaae894c3c9f0a3fca6bdf04d81d71b",
+          "edit_summary": {
+            "n_edits": 96,
+            "n_accepted": 32,
+            "prune_proposed": 48,
+            "prune_accepted": 29,
+            "grow_proposed": 48,
+            "grow_accepted": 3
+          },
+          "final_val_loss": 0.002162
+        },
+        "rgc01_frozen": {
+          "nmse": 1.3141,
+          "nmse_exact": 1.314101206960384,
+          "per_episode_mse": [
+            0.0001479395,
+            0.0001157042,
+            0.0001364472,
+            0.0001325256,
+            0.0001291686,
+            0.0001441445,
+            0.0001372489,
+            0.0001081025
+          ],
+          "fit_predict_seconds": 31.04,
+          "final_train_loss": 0.001496,
+          "epochs_total": 720,
+          "n_edges_init": 589,
+          "n_edges_final": 589,
+          "init_mask_sha": "d04fd9e21091c9f953511189fa47a5efaaaae894c3c9f0a3fca6bdf04d81d71b",
+          "edit_summary": {
+            "n_edits": 0,
+            "n_accepted": 0,
+            "prune_proposed": 0,
+            "prune_accepted": 0,
+            "grow_proposed": 0,
+            "grow_accepted": 0
+          }
+        }
+      },
+      "family_seconds": 122.9
+    },
+    "lorenz": {
+      "params": [
+        9.25073293089179,
+        25.79454578100838,
+        2.182009728094305
+      ],
+      "dt": 0.01,
+      "observed_dims": [
+        0,
+        1
+      ],
+      "models": {
+        "oracle": {
+          "nmse": 1.0434,
+          "per_episode_mse": [
+            9.51598e-05,
+            0.0001028085,
+            9.03449e-05,
+            0.0001126102,
+            0.0001031923,
+            0.0001007954,
+            0.0001088923,
+            0.0001208777
+          ]
+        },
+        "persistence": {
+          "nmse": 1342.9203,
+          "nmse_exact": 1342.9203344023078,
+          "per_episode_mse": [
+            0.0092278117,
+            0.214838508,
+            0.1903595575,
+            0.1709287781,
+            0.1906595871,
+            0.1210408934,
+            0.1709010649,
+            0.0063800667
+          ],
+          "fit_predict_seconds": 0.0
+        },
+        "linear_ar_16": {
+          "nmse": 3.8587,
+          "nmse_exact": 3.8586834447348144,
+          "per_episode_mse": [
+            0.0002786648,
+            0.0005408413,
+            0.0004119687,
+            0.0003956236,
+            0.0003848268,
+            0.000324791,
+            0.0003996745,
+            0.0003505562
+          ],
+          "fit_predict_seconds": 0.0
+        },
+        "gru_rnn_h64": {
+          "nmse": 3.536,
+          "nmse_exact": 3.5359894736474837,
+          "per_episode_mse": [
+            0.00022174,
+            0.0010376766,
+            0.0002566749,
+            0.0002573626,
+            0.0002714147,
+            0.0002286708,
+            0.0002485893,
+            0.0003066627
+          ],
+          "fit_predict_seconds": 63.87,
+          "final_train_loss": 7e-06
+        },
+        "rgc01_joint": {
+          "nmse": 3.7529,
+          "nmse_exact": 3.7528661080749988,
+          "per_episode_mse": [
+            0.0002109453,
+            0.0011158967,
+            0.0003238518,
+            0.0002660452,
+            0.0002759735,
+            0.0002548599,
+            0.0002622968,
+            0.0002924236
+          ],
+          "fit_predict_seconds": 33.09,
+          "final_train_loss": 7e-06,
+          "epochs_total": 720,
+          "n_edges_init": 589,
+          "n_edges_final": 566,
+          "init_mask_sha": "d04fd9e21091c9f953511189fa47a5efaaaae894c3c9f0a3fca6bdf04d81d71b",
+          "edit_summary": {
+            "n_edits": 96,
+            "n_accepted": 23,
+            "prune_proposed": 48,
+            "prune_accepted": 23,
+            "grow_proposed": 48,
+            "grow_accepted": 0
+          },
+          "final_val_loss": 1.1e-05
+        },
+        "rgc01_frozen": {
+          "nmse": 3.7008,
+          "nmse_exact": 3.700781016620641,
+          "per_episode_mse": [
+            0.0002125194,
+            0.0010726461,
+            0.0003250657,
+            0.0002648056,
+            0.0002753407,
+            0.0002552047,
+            0.0002617682,
+            0.0002932745
+          ],
+          "fit_predict_seconds": 32.84,
+          "final_train_loss": 7e-06,
+          "epochs_total": 720,
+          "n_edges_init": 589,
+          "n_edges_final": 589,
+          "init_mask_sha": "d04fd9e21091c9f953511189fa47a5efaaaae894c3c9f0a3fca6bdf04d81d71b",
+          "edit_summary": {
+            "n_edits": 0,
+            "n_accepted": 0,
+            "prune_proposed": 0,
+            "prune_accepted": 0,
+            "grow_proposed": 0,
+            "grow_accepted": 0
+          }
+        }
+      },
+      "family_seconds": 130.1
+    }
+  },
+  "total_seconds": 436.2
+}

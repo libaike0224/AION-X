@@ -1,0 +1,21 @@
+== 1/4 pytest ==
+   261 passed in 87.67s (0:01:27)
+== 2/4 experiment ==
+   C1 dev: STREAM_ABP2_EFP_GATE2_AUD3 P1=1.0000 P2=1.0000 P3=1.0000 P4=1.0000 (perfect 12/12/12/12 of 12) | inter=19.33 steps=20467
+   C1 holdout: STREAM_ABP2_EFP_GATE2_AUD3 P1=1.0000 P2=1.0000 P3=1.0000 P4=1.0000 (perfect 8/8/8/8 of 8) | inter=19.00 steps=20400
+   C2 dev: STREAM_ABP2_EFP_GATE2_AUD3 P1=1.0000 P2=1.0000 P3=1.0000 P4=1.0000 (perfect 12/12/12/12 of 12) | inter=9.00 steps=18400
+   C2 holdout: STREAM_ABP2_EFP_GATE2_AUD3 P1=1.0000 P2=1.0000 P3=1.0000 P4=1.0000 (perfect 8/8/8/8 of 8) | inter=9.50 steps=18500
+   C3 dev: STREAM_ABP2_EFP_GATE2_AUD3 P1=0.9887 P2=1.0000 P3=0.9775 (perfect 7/12/2 of 12) | inter=15.08 steps=14617
+   C3 holdout: STREAM_ABP2_EFP_GATE2_AUD3 P1=0.9797 P2=1.0000 P3=0.9799 (perfect 2/8/3 of 8) | inter=11.25 steps=13850
+== 3/4 reproducibility ==
+   {'101': True, '201': True, 'all_equal': True}
+== 4/4 checks ==
+[PASS] C1_pytest
+[PASS] C2_H19a_l1_bitwise
+[PASS] C3_H19b_c3_selfloop_lag2_removed
+[PASS] C4_H19c_c3_improves
+[PASS] C5_H19d_remaining_boundary
+[PASS] C6_mutation_audit
+[PASS] C7_reproducibility
+H19: H19a ✅ 支持（C1/C2 dev+holdout 主臂与 00.18 主臂逐阶段记录全同、全 F1=1.0；检查 216 项，违例 0）；H19b ✅ 支持（C3 自环 lag2 FP：P1 无自环 20/20，全阶段无自环 60/60；n_self_removed=64，n_self_added=0，max_abs_own_t=3.39）；H19c ✅ 支持（C3 pooled 主臂 0.9876 > 00.18 主臂 0.9606；步数 14233.3 ≤ 14800）；H19d ✅ 支持（C3 剩余边界：dev/holdout 均存在阶段 mean F1<0.99 且 perfect<分母；FN 全为 lag2 交叉边=True）
+工程判据: 全部通过 ✅

@@ -1,0 +1,19 @@
+== 1/4 pytest ==
+   153 passed in 27.69s
+== 2/4 experiment ==
+[seed 101] P16:F1=0.897(FP1,FN2) | P18:F1=0.897(FP1,FN2) | B2:F1=0.929(FP0,FN2) | P24:F1=0.897(FP1,FN2) | B8:F1=1.000(FP0,FN0) | POOL:F1=0.909(FP3,FN0) | P64:F1=0.938(FP2,FN0) | top2=[7, 6] | steps={'P16': 3200, 'P18': 3600, 'B2': 3600, 'P24': 4800, 'B8': 4800, 'POOL': 4800, 'P64': 12800}
+[seed 201] P16:F1=0.968(FP1,FN0) | P18:F1=1.000(FP0,FN0) | B2:F1=0.968(FP1,FN0) | P24:F1=0.968(FP1,FN0) | B8:F1=1.000(FP0,FN0) | POOL:F1=0.909(FP3,FN0) | P64:F1=0.938(FP2,FN0) | top2=[7, 6] | steps={'P16': 3200, 'P18': 3600, 'B2': 3600, 'P24': 4800, 'B8': 4800, 'POOL': 4800, 'P64': 12800}
+[seed 301] P16:F1=0.968(FP1,FN0) | P18:F1=0.933(FP1,FN1) | B2:F1=1.000(FP0,FN0) | P24:F1=0.968(FP1,FN0) | B8:F1=1.000(FP0,FN0) | POOL:F1=0.909(FP3,FN0) | P64:F1=0.938(FP2,FN0) | top2=[7, 6] | steps={'P16': 3200, 'P18': 3600, 'B2': 3600, 'P24': 4800, 'B8': 4800, 'POOL': 4800, 'P64': 12800}
+sensitivity rho=0.001: {'101': {'P16': 1.0, 'P24': 1.0, 'P64': 1.0}, '201': {'P16': 0.9375, 'P24': 0.9677, 'P64': 1.0}, '301': {'P16': 1.0, 'P24': 1.0, 'P64': 1.0}}
+== 3/4 reproducibility ==
+   bitwise_equal=True
+== 4/4 checks ==
+[PASS] C1_pytest
+[PASS] C2_fairness
+[PASS] C3_mechanism_real
+[PASS] C4_reproducibility
+[PASS] C5_no_leakage
+[PASS] C6_numeric_health
+[PASS] C7_authenticity
+H7: 支持 H7：等总步数下主动干预审计完胜追加被动数据（B8 完美、P24 不完美；4× 被动步数仍失败；干预数据当普通数据无益） | means: {'P16': 0.944, 'P18': 0.9433, 'B2': 0.9654, 'P24': 0.944, 'B8': 1.0, 'POOL': 0.9091, 'P64': 0.9375}
+工程验收: 全部通过 ✅

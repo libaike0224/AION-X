@@ -1,0 +1,18 @@
+== 1/4 pytest ==
+   183 passed in 34.69s
+== 2/4 experiment ==
+   canon: RCS_B2 P1=1.0000 P2=1.0000 P3=0.9302 | CTAA P1=1.0000 P2=1.0000 P3=1.0000 | inter=4.0 steps=12400
+   dev: RCS_B2 P1=0.9917 P2=0.9988 P3=0.9648 | CTAA P1=1.0000 P2=0.9988 P3=1.0000 | inter=4.0 steps=12400
+   holdout: RCS_B2 P1=1.0000 P2=0.9975 P3=0.9578 | CTAA P1=1.0000 P2=0.9975 P3=1.0000 | inter=4.0 steps=12400
+== 3/4 reproducibility ==
+   {'101': True, '201': True, 'all_equal': True}
+== 4/4 checks ==
+[PASS] C1_pytest
+[FAIL] C2_fairness
+[FAIL] C3_mechanism_real
+[PASS] C4_reproducibility
+[PASS] C5_no_leakage
+[PASS] C6_numeric_health
+[PASS] C7_authenticity
+H13: 部分支持 / H13 总体拒绝（如实负结果）：H13a(P1 dev 完美率 0.778 < 24/26)=❌、H13b(P2 被动路径)=✅、H13c(P3 新拓扑 G3 完美率 dev 0.333 / holdout 0.308，远低于 24/26、11/12)=❌；H13d(成本 −75% 干预)=✅、H13e(00.11 对齐)=✅
+工程判据: 存在未通过项（见报告 §6/§7）

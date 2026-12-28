@@ -1,0 +1,87 @@
+{
+  "milestone": "AX-MATH-00.6",
+  "generated_at": "2026-12-26 21:48:00 UTC+08:00",
+  "all_passed": true,
+  "duration_seconds": 130.6,
+  "manifest_sha256": "8e368be33cb2ec534d4679804e8ff524b27fbdaa08fb3014d5dcd672b86ae472",
+  "checks": {
+    "C1_pytest": {
+      "passed": true,
+      "detail": "118 passed / 0 failed"
+    },
+    "C2_fairness": {
+      "passed": true,
+      "detail": {
+        "param_counts": [
+          3526,
+          2246,
+          4294
+        ],
+        "ratio": 1.91
+      }
+    },
+    "C3_mechanism_real": {
+      "passed": true,
+      "detail": {
+        "struct_gate_init": 0.5,
+        "struct_gate_A": 0.17659606039524078,
+        "struct_gate_B": 0.12692496180534363,
+        "dense_gate_B": 1.0
+      }
+    },
+    "C4_reproducibility": {
+      "passed": true,
+      "detail": {
+        "nmse_B_final_bitwise_equal": true,
+        "retrain": 1.4570955344539025,
+        "bench": 1.4570955344539025
+      }
+    },
+    "C5_no_leakage": {
+      "passed": true,
+      "detail": "tests/unit/test_dce_cell.py::test_switch_learner_fit_signature_only_observation_arrays"
+    },
+    "C6_numeric_health": {
+      "passed": true,
+      "detail": {
+        "nonfinite": []
+      }
+    },
+    "C7_authenticity": {
+      "passed": true,
+      "detail": {
+        "manifest": "8e368be33cb2ec534d4679804e8ff524b27fbdaa08fb3014d5dcd672b86ae472",
+        "mutation": {
+          "caught": {
+            "M25": true,
+            "M26": true,
+            "M27": true
+          },
+          "mutations_total": 27,
+          "all_caught": true
+        }
+      }
+    }
+  },
+  "h3": {
+    "H3a_adapt_better": true,
+    "H3b_less_forgetting": false,
+    "H3c_selective_structure": false,
+    "supported": false,
+    "verdict": "不支持 H3（负结果，如实报告）",
+    "detail": {
+      "nmse_B_final": {
+        "gru_fixed": 1.5231,
+        "dce_dense": 1.6157,
+        "dce_struct": 1.4571
+      },
+      "forgetting": {
+        "gru_fixed": 8.27,
+        "dce_dense": 4.5631,
+        "dce_struct": 6.4994
+      },
+      "gate_B_frac_below_0.1": 0.36962890625,
+      "gate_B_frac_above_0.5": 0.0
+    }
+  }
+}

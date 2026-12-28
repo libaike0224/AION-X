@@ -1,0 +1,92 @@
+{
+  "milestone": "AX-MATH-00.5",
+  "generated_at": "2026-12-26 21:15:44 UTC+08:00",
+  "all_passed": true,
+  "duration_seconds": 245.3,
+  "manifest_sha256": "82053b0d0714154a1f20956d86e0b38fb955069414e927d16b51352a33d30b01",
+  "checks": {
+    "C1_pytest": {
+      "passed": true,
+      "detail": "107 passed / 0 failed"
+    },
+    "C2_00_4_reproduced": {
+      "passed": true,
+      "detail": {
+        "compared_fields": "map_accuracy, p_true_mean, n_reached_095, test_nmse_mean",
+        "diffs": []
+      }
+    },
+    "C3_robustness_search_done": {
+      "passed": true,
+      "detail": {
+        "seeds": [
+          "1",
+          "2",
+          "3"
+        ],
+        "deltas": {
+          "1": -0.0201,
+          "2": 0.0803,
+          "3": 0.0134
+        }
+      }
+    },
+    "C4_confound_check_done": {
+      "passed": true,
+      "detail": {
+        "passive": 0.0667,
+        "random": 0.8,
+        "active": 1.0,
+        "always_probe": 1.0,
+        "fixed_cycle_pm": 0.0
+      }
+    },
+    "C6_numeric_health": {
+      "passed": true,
+      "detail": {
+        "nonfinite": []
+      }
+    },
+    "C5_authenticity": {
+      "passed": true,
+      "detail": {
+        "manifest_sha256": "82053b0d0714154a1f20956d86e0b38fb955069414e927d16b51352a33d30b01",
+        "mutation": {
+          "caught": {
+            "M23": true,
+            "M24": true
+          },
+          "mutations_total": 24,
+          "all_caught": true
+        }
+      }
+    }
+  },
+  "decision": {
+    "P1": {
+      "G1_passed": false,
+      "G2": "未运行（G1 已不通过：00.3 H1 负结果）",
+      "robustness_deltas": {
+        "1": -0.0201,
+        "2": 0.0803,
+        "3": 0.0134
+      },
+      "robustness_verdict": "负结论稳健（3 seed 中 ≥2 个 joint 差于 frozen）",
+      "passed": false
+    },
+    "P2": {
+      "G1_passed": true,
+      "G2_passed": false,
+      "confound_check": {
+        "active_map_accuracy": 1.0,
+        "always_probe_map_accuracy": 1.0,
+        "active_p_true": 0.999,
+        "always_probe_p_true": 0.9971,
+        "fixed_cycle_pm_map_accuracy": 0.0,
+        "explained_by_fixed_strategy": true
+      },
+      "passed": false
+    },
+    "overall": "00.5 原理验收：没有候选通过（P1 G1 不通过；P2 G1 通过但 G2 被固定策略混淆）→ 不进入 M0-B，回到新计算原语重设计"
+  }
+}

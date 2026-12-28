@@ -1,0 +1,5 @@
+$ python -m pytest tests -q --tb=short
+[exit code 0]
+
+.....................................................                    [100%]
+53 passed in 1.60s

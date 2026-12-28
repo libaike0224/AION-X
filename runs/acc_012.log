@@ -1,0 +1,16 @@
+== 1/4 pytest ==
+   175 passed in 30.66s
+== 2/4 experiment ==
+   canon: RCS=1.0000 AC=0.9654 RAND=0.9580 BEST=1.0000  dev: RCS=0.9913 AC=0.9386 RAND=0.9358 BEST=0.9938  holdout: RCS=1.0000 AC=0.9532 RAND=0.9448 BEST=1.0000
+== 3/4 reproducibility ==
+   {'101': True, '201': True, 'all_equal': True}
+== 4/4 checks ==
+[PASS] C1_pytest
+[PASS] C2_fairness
+[PASS] C3_mechanism_real
+[PASS] C4_reproducibility
+[PASS] C5_no_leakage
+[PASS] C6_numeric_health
+[FAIL] C7_authenticity
+H12: 支持 H12：RCS-0.1 在 B=2 预算下显著优于 00.8 的残差自相关选题、可疑度选题与穷举随机，经典 3 种子全对，26 个开发种子均值 0.9913，12 个冻结前从未跑过的留出种子均值 1.0000
+工程验收: 存在失败 ❌

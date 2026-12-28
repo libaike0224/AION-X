@@ -1,0 +1,827 @@
+{
+  "milestone": "AX-MATH-00.14",
+  "generated_at": "2026-12-27 04:25:18 UTC+08:00",
+  "all_passed": false,
+  "duration_seconds": 77.6,
+  "manifest_sha256": "a88c740fa58a1390354731b58bfa198ba172f2ae48c8b9eaeff83f70f3db2dcd",
+  "checks": {
+    "C1_pytest": {
+      "passed": true,
+      "detail": "194 passed / 0 failed"
+    },
+    "C2_fairness": {
+      "passed": false,
+      "detail": {
+        "constants": true,
+        "budget_ok": true,
+        "budget_bad": [],
+        "expanded_set_exact_via_trace_ac": true,
+        "detections_same_across_arms": false,
+        "det_ctaa_vs_rcs_b2_diff_count": 2,
+        "det_ctaa_vs_rcs_b2_diff_detail": [
+          {
+            "group": "by_holdout",
+            "seed": "51001",
+            "phase": "P2",
+            "ctaa": 40,
+            "rcs_b2": 41,
+            "abp": 40,
+            "ctaa_p1_f1": 1.0,
+            "rcs_p1_f1": 0.9285714285714286,
+            "abp_p1_stage": "expanded"
+          },
+          {
+            "group": "by_holdout",
+            "seed": "54001",
+            "phase": "P2",
+            "ctaa": 44,
+            "rcs_b2": 45,
+            "abp": 45,
+            "ctaa_p1_f1": 1.0,
+            "rcs_p1_f1": 0.9090909090909091,
+            "abp_p1_stage": "round1"
+          }
+        ],
+        "det_diff_abp_rcs_same_p1_structure": 0,
+        "det_diff_abp_rcs_other_p1_structure": 1,
+        "det_same_structure_pairs": 80,
+        "total_switch_seed_phases": 82,
+        "budget": 2,
+        "dev_n": 26,
+        "holdout_n": 12
+      }
+    },
+    "C3_mechanism_real": {
+      "passed": false,
+      "detail": {
+        "H14a": false,
+        "H14a_clause1": false,
+        "H14a_clause2": true,
+        "H14a_clause3": true,
+        "H14b": false,
+        "H14b_clauses": {
+          "perfect_dev": false,
+          "perfect_holdout": false,
+          "mean_dev": true,
+          "mean_holdout": false,
+          "gain_dev": true,
+          "gain_holdout": true,
+          "expand_rate_dev": false,
+          "expand_rate_holdout": false
+        },
+        "H14c": true,
+        "H14c_detail": {
+          "dev": {
+            "mean_intervention": 7.8076923076923075,
+            "mean_total_steps": 13161.538461538461,
+            "ok": true
+          },
+          "holdout": {
+            "mean_intervention": 8.083333333333334,
+            "mean_total_steps": 13216.666666666666,
+            "ok": true
+          }
+        },
+        "H14d": false,
+        "H14d_clauses": {
+          "perfect_dev": false,
+          "perfect_holdout": true,
+          "gate_closed_rate": true,
+          "same_as_rcs_b2": true
+        },
+        "H14e": true,
+        "p3_diagnostics": {
+          "p3_fn_total": {
+            "dev": 0,
+            "holdout": 0
+          },
+          "p3_fp_total": {
+            "dev": 3,
+            "holdout": 6
+          },
+          "p3_fn_total_rcs": {
+            "dev": 24,
+            "holdout": 12
+          },
+          "p3_fp_total_rcs": {
+            "dev": 6,
+            "holdout": 6
+          },
+          "p3_failures": {
+            "dev": [
+              {
+                "seed": "40101",
+                "stage": "round1",
+                "picks_round1": [
+                  5,
+                  4
+                ],
+                "picks_expanded": [],
+                "fp": 1,
+                "fn": 0,
+                "f1": 0.967741935483871,
+                "oracle_abp_f1": 1.0,
+                "oracle_abp_stage": "expanded",
+                "rcs_b2_f1": 0.967741935483871
+              },
+              {
+                "seed": "40501",
+                "stage": "expanded",
+                "picks_round1": [
+                  5,
+                  3
+                ],
+                "picks_expanded": [
+                  0,
+                  1,
+                  2,
+                  4
+                ],
+                "fp": 1,
+                "fn": 0,
+                "f1": 0.967741935483871,
+                "oracle_abp_f1": 1.0,
+                "oracle_abp_stage": "expanded",
+                "rcs_b2_f1": 0.9333333333333333
+              },
+              {
+                "seed": "42401",
+                "stage": "round1",
+                "picks_round1": [
+                  5,
+                  4
+                ],
+                "picks_expanded": [],
+                "fp": 1,
+                "fn": 0,
+                "f1": 0.967741935483871,
+                "oracle_abp_f1": 0.967741935483871,
+                "oracle_abp_stage": "round1",
+                "rcs_b2_f1": 0.967741935483871
+              }
+            ],
+            "holdout": [
+              {
+                "seed": "52001",
+                "stage": "round1",
+                "picks_round1": [
+                  7,
+                  5
+                ],
+                "picks_expanded": [],
+                "fp": 3,
+                "fn": 0,
+                "f1": 0.9090909090909091,
+                "oracle_abp_f1": 0.967741935483871,
+                "oracle_abp_stage": "round1",
+                "rcs_b2_f1": 0.9090909090909091
+              },
+              {
+                "seed": "53001",
+                "stage": "round1",
+                "picks_round1": [
+                  5,
+                  4
+                ],
+                "picks_expanded": [],
+                "fp": 2,
+                "fn": 0,
+                "f1": 0.9375,
+                "oracle_abp_f1": 0.967741935483871,
+                "oracle_abp_stage": "round1",
+                "rcs_b2_f1": 0.9375
+              },
+              {
+                "seed": "55001",
+                "stage": "expanded",
+                "picks_round1": [
+                  5,
+                  3
+                ],
+                "picks_expanded": [
+                  0,
+                  1,
+                  2,
+                  4
+                ],
+                "fp": 1,
+                "fn": 0,
+                "f1": 0.967741935483871,
+                "oracle_abp_f1": 1.0,
+                "oracle_abp_stage": "expanded",
+                "rcs_b2_f1": 0.9333333333333333
+              }
+            ]
+          }
+        }
+      }
+    },
+    "C4_reproducibility": {
+      "passed": true,
+      "detail": {
+        "101": true,
+        "201": true,
+        "all_equal": true
+      }
+    },
+    "C5_no_leakage": {
+      "passed": true,
+      "detail": "tests/unit/test_adaptive_budget.py::test_signature_no_truth"
+    },
+    "C6_numeric_health": {
+      "passed": true,
+      "detail": {
+        "nonfinite": []
+      }
+    },
+    "C7_authenticity": {
+      "passed": true,
+      "detail": {
+        "manifest": "a88c740fa58a1390354731b58bfa198ba172f2ae48c8b9eaeff83f70f3db2dcd",
+        "mutation": {
+          "caught": {
+            "M57": true,
+            "M58": true,
+            "M59": true,
+            "M60": true,
+            "M61": true,
+            "M62": true
+          },
+          "mutations_total": 62,
+          "mutations_caught": 62,
+          "all_caught": true
+        }
+      }
+    }
+  },
+  "h14": {
+    "H14a_p1_cheap_and_equivalent": false,
+    "H14a_clause1_p1_f1_equal_to_rcs_b2": false,
+    "H14a_clause2_round1_accounting": true,
+    "H14a_clause3_expansion_rate_and_mean_inter": true,
+    "H14a_clause1_detail": {
+      "canon": [],
+      "dev": [],
+      "holdout": [
+        "51001"
+      ]
+    },
+    "H14b_p3_recovered": false,
+    "H14b_clauses": {
+      "perfect_dev": false,
+      "perfect_holdout": false,
+      "mean_dev": true,
+      "mean_holdout": false,
+      "gain_dev": true,
+      "gain_holdout": true,
+      "expand_rate_dev": false,
+      "expand_rate_holdout": false
+    },
+    "H14c_cost": true,
+    "H14c_detail": {
+      "dev": {
+        "mean_intervention": 7.8076923076923075,
+        "mean_total_steps": 13161.538461538461,
+        "ok": true
+      },
+      "holdout": {
+        "mean_intervention": 8.083333333333334,
+        "mean_total_steps": 13216.666666666666,
+        "ok": true
+      }
+    },
+    "H14d_p2_maintained": false,
+    "H14d_clauses": {
+      "perfect_dev": false,
+      "perfect_holdout": true,
+      "gate_closed_rate": true,
+      "same_as_rcs_b2": true
+    },
+    "H14e_matches_00_11_archive": true,
+    "H14e_detail": {
+      "101": {
+        "STREAM_f1_P1": true,
+        "STREAM_f1_P2": true,
+        "STREAM_f1_P3": true,
+        "ORACLE_f1_P1": true,
+        "ORACLE_f1_P2": true,
+        "ORACLE_f1_P3": true,
+        "total_steps": true,
+        "intervention_episodes": true,
+        "det_raw_P2": true,
+        "det_raw_P3": true
+      },
+      "201": {
+        "STREAM_f1_P1": true,
+        "STREAM_f1_P2": true,
+        "STREAM_f1_P3": true,
+        "ORACLE_f1_P1": true,
+        "ORACLE_f1_P2": true,
+        "ORACLE_f1_P3": true,
+        "total_steps": true,
+        "intervention_episodes": true,
+        "det_raw_P2": true,
+        "det_raw_P3": true
+      },
+      "301": {
+        "STREAM_f1_P1": true,
+        "STREAM_f1_P2": true,
+        "STREAM_f1_P3": true,
+        "ORACLE_f1_P1": true,
+        "ORACLE_f1_P2": true,
+        "ORACLE_f1_P3": true,
+        "total_steps": true,
+        "intervention_episodes": true,
+        "det_raw_P2": true,
+        "det_raw_P3": true
+      }
+    },
+    "supported": false,
+    "verdict": "按预注册字面 H14 总体拒绝（部分支持）：H14a ❌（P1 逐位等价 False，round1 账目 True，扩张率/干预均值 True）、H14b ❌（P3 完美 dev 23/26、holdout 9/12；均值 0.9963/0.9845；提升 +0.0358/+0.0351；扩张率 0.769/0.750）、H14c ✅（成本）、H14d ❌（P2 dev 完美 20/26）、H14e ✅（00.11 对齐）",
+    "p1_expansion_rate": {
+      "dev": 0.0,
+      "holdout": 0.08333333333333333
+    },
+    "p1_mean_intervention": {
+      "dev": 2.0,
+      "holdout": 2.4166666666666665
+    },
+    "p3_perfect_rate": {
+      "dev": 0.8846153846153846,
+      "holdout": 0.75
+    },
+    "p3_mean_f1": {
+      "dev": 0.9962779156327545,
+      "holdout": 0.9845277370478983
+    },
+    "p3_gain_vs_rcs_b2": {
+      "dev": 0.03583998500572483,
+      "holdout": 0.035092342461641834
+    },
+    "p3_expansion_rate": {
+      "dev": 0.7692307692307693,
+      "holdout": 0.75
+    },
+    "gate_closed_rate_p2": 1.0,
+    "fired_P2": {
+      "dev": 0,
+      "holdout": 0
+    },
+    "p2_diff_vs_rcs_b2": {
+      "dev": [],
+      "holdout": []
+    },
+    "means": {
+      "canon": {
+        "NO_ADAPT": {
+          "P1": 1.0,
+          "P2": 0.8000000000000002,
+          "P3": 0.8666666666666667
+        },
+        "ORACLE_CTAA": {
+          "P1": 1.0,
+          "P2": 1.0,
+          "P3": 1.0
+        },
+        "STREAM_CTAA": {
+          "P1": 1.0,
+          "P2": 1.0,
+          "P3": 1.0
+        },
+        "ORACLE_RCS_B2": {
+          "P1": 1.0,
+          "P2": 1.0,
+          "P3": 0.9317460317460317
+        },
+        "STREAM_RCS_B2": {
+          "P1": 1.0,
+          "P2": 1.0,
+          "P3": 0.9302134646962233
+        },
+        "ORACLE_ABP": {
+          "P1": 1.0,
+          "P2": 1.0,
+          "P3": 1.0
+        },
+        "STREAM_ABP": {
+          "P1": 1.0,
+          "P2": 1.0,
+          "P3": 1.0
+        }
+      },
+      "dev": {
+        "NO_ADAPT": {
+          "P1": 1.0,
+          "P2": 0.8000000000000002,
+          "P3": 0.8666666666666667
+        },
+        "ORACLE_CTAA": {
+          "P1": 1.0,
+          "P2": 0.9938740694789083,
+          "P3": 1.0
+        },
+        "STREAM_CTAA": {
+          "P1": 1.0,
+          "P2": 0.9903000225580871,
+          "P3": 1.0
+        },
+        "ORACLE_RCS_B2": {
+          "P1": 0.9951923076923077,
+          "P2": 0.9938740694789083,
+          "P3": 0.9454603609219849
+        },
+        "STREAM_RCS_B2": {
+          "P1": 0.9951923076923077,
+          "P2": 0.9903000225580871,
+          "P3": 0.9604379306270296
+        },
+        "ORACLE_ABP": {
+          "P1": 0.9951923076923077,
+          "P2": 0.9938740694789083,
+          "P3": 0.9950372208436726
+        },
+        "STREAM_ABP": {
+          "P1": 0.9951923076923077,
+          "P2": 0.9903000225580871,
+          "P3": 0.9962779156327545
+        }
+      },
+      "holdout": {
+        "NO_ADAPT": {
+          "P1": 1.0,
+          "P2": 0.8000000000000003,
+          "P3": 0.8666666666666668
+        },
+        "ORACLE_CTAA": {
+          "P1": 1.0,
+          "P2": 0.9973118279569894,
+          "P3": 1.0
+        },
+        "STREAM_CTAA": {
+          "P1": 1.0,
+          "P2": 0.9973118279569894,
+          "P3": 1.0
+        },
+        "ORACLE_RCS_B2": {
+          "P1": 0.9864718614718614,
+          "P2": 0.9973118279569894,
+          "P3": 0.9533674982785104
+        },
+        "STREAM_RCS_B2": {
+          "P1": 0.9864718614718614,
+          "P2": 0.9973118279569894,
+          "P3": 0.9494353945862565
+        },
+        "ORACLE_ABP": {
+          "P1": 0.9924242424242425,
+          "P2": 0.9973118279569894,
+          "P3": 0.9946236559139785
+        },
+        "STREAM_ABP": {
+          "P1": 0.9924242424242425,
+          "P2": 0.9973118279569894,
+          "P3": 0.9845277370478983
+        }
+      }
+    },
+    "perfect_rate": {
+      "dev": {
+        "NO_ADAPT": {
+          "P1": 26,
+          "P2": 0,
+          "P3": 0
+        },
+        "ORACLE_CTAA": {
+          "P1": 26,
+          "P2": 22,
+          "P3": 26
+        },
+        "STREAM_CTAA": {
+          "P1": 26,
+          "P2": 20,
+          "P3": 26
+        },
+        "ORACLE_RCS_B2": {
+          "P1": 24,
+          "P2": 22,
+          "P3": 3
+        },
+        "STREAM_RCS_B2": {
+          "P1": 24,
+          "P2": 20,
+          "P3": 4
+        },
+        "ORACLE_ABP": {
+          "P1": 24,
+          "P2": 22,
+          "P3": 22
+        },
+        "STREAM_ABP": {
+          "P1": 24,
+          "P2": 20,
+          "P3": 23
+        }
+      },
+      "holdout": {
+        "NO_ADAPT": {
+          "P1": 12,
+          "P2": 0,
+          "P3": 0
+        },
+        "ORACLE_CTAA": {
+          "P1": 12,
+          "P2": 11,
+          "P3": 12
+        },
+        "STREAM_CTAA": {
+          "P1": 12,
+          "P2": 11,
+          "P3": 12
+        },
+        "ORACLE_RCS_B2": {
+          "P1": 10,
+          "P2": 11,
+          "P3": 1
+        },
+        "STREAM_RCS_B2": {
+          "P1": 10,
+          "P2": 11,
+          "P3": 1
+        },
+        "ORACLE_ABP": {
+          "P1": 11,
+          "P2": 11,
+          "P3": 10
+        },
+        "STREAM_ABP": {
+          "P1": 11,
+          "P2": 11,
+          "P3": 9
+        }
+      }
+    },
+    "diffs": {
+      "dev": {
+        "ORACLE_CTAA": {
+          "P1": 0.0,
+          "P2": 0.0035740469208211945,
+          "P3": 0.0
+        },
+        "ORACLE_RCS_B2": {
+          "P1": -0.004807692307692291,
+          "P2": 0.0035740469208211945,
+          "P3": -0.05453963907801507
+        },
+        "STREAM_RCS_B2": {
+          "P1": -0.004807692307692291,
+          "P2": 0.0,
+          "P3": -0.039562069372970354
+        },
+        "ORACLE_ABP": {
+          "P1": -0.004807692307692291,
+          "P2": 0.0035740469208211945,
+          "P3": -0.004962779156327368
+        },
+        "STREAM_ABP": {
+          "P1": -0.004807692307692291,
+          "P2": 0.0,
+          "P3": -0.003722084367245526
+        }
+      },
+      "holdout": {
+        "ORACLE_CTAA": {
+          "P1": 0.0,
+          "P2": 0.0,
+          "P3": 0.0
+        },
+        "ORACLE_RCS_B2": {
+          "P1": -0.013528138528138611,
+          "P2": 0.0,
+          "P3": -0.04663250172148958
+        },
+        "STREAM_RCS_B2": {
+          "P1": -0.013528138528138611,
+          "P2": 0.0,
+          "P3": -0.050564605413743524
+        },
+        "ORACLE_ABP": {
+          "P1": -0.007575757575757458,
+          "P2": 0.0,
+          "P3": -0.005376344086021501
+        },
+        "STREAM_ABP": {
+          "P1": -0.007575757575757458,
+          "P2": 0.0,
+          "P3": -0.01547226295210169
+        }
+      }
+    },
+    "diagnostics": {
+      "p3_failures": {
+        "dev": [
+          {
+            "seed": "40101",
+            "stage": "round1",
+            "picks_round1": [
+              5,
+              4
+            ],
+            "picks_expanded": [],
+            "fp": 1,
+            "fn": 0,
+            "f1": 0.967741935483871,
+            "oracle_abp_f1": 1.0,
+            "oracle_abp_stage": "expanded",
+            "rcs_b2_f1": 0.967741935483871
+          },
+          {
+            "seed": "40501",
+            "stage": "expanded",
+            "picks_round1": [
+              5,
+              3
+            ],
+            "picks_expanded": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "fp": 1,
+            "fn": 0,
+            "f1": 0.967741935483871,
+            "oracle_abp_f1": 1.0,
+            "oracle_abp_stage": "expanded",
+            "rcs_b2_f1": 0.9333333333333333
+          },
+          {
+            "seed": "42401",
+            "stage": "round1",
+            "picks_round1": [
+              5,
+              4
+            ],
+            "picks_expanded": [],
+            "fp": 1,
+            "fn": 0,
+            "f1": 0.967741935483871,
+            "oracle_abp_f1": 0.967741935483871,
+            "oracle_abp_stage": "round1",
+            "rcs_b2_f1": 0.967741935483871
+          }
+        ],
+        "holdout": [
+          {
+            "seed": "52001",
+            "stage": "round1",
+            "picks_round1": [
+              7,
+              5
+            ],
+            "picks_expanded": [],
+            "fp": 3,
+            "fn": 0,
+            "f1": 0.9090909090909091,
+            "oracle_abp_f1": 0.967741935483871,
+            "oracle_abp_stage": "round1",
+            "rcs_b2_f1": 0.9090909090909091
+          },
+          {
+            "seed": "53001",
+            "stage": "round1",
+            "picks_round1": [
+              5,
+              4
+            ],
+            "picks_expanded": [],
+            "fp": 2,
+            "fn": 0,
+            "f1": 0.9375,
+            "oracle_abp_f1": 0.967741935483871,
+            "oracle_abp_stage": "round1",
+            "rcs_b2_f1": 0.9375
+          },
+          {
+            "seed": "55001",
+            "stage": "expanded",
+            "picks_round1": [
+              5,
+              3
+            ],
+            "picks_expanded": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "fp": 1,
+            "fn": 0,
+            "f1": 0.967741935483871,
+            "oracle_abp_f1": 1.0,
+            "oracle_abp_stage": "expanded",
+            "rcs_b2_f1": 0.9333333333333333
+          }
+        ]
+      },
+      "p1_failures": {
+        "dev": [
+          "40601",
+          "41101"
+        ],
+        "holdout": [
+          "54001"
+        ]
+      },
+      "p2_failures": {
+        "dev": [
+          {
+            "seed": "40401",
+            "abp": 0.967741935483871,
+            "rcs_b2": 0.967741935483871,
+            "ctaa": 0.967741935483871,
+            "oracle_ctaa": 1.0,
+            "oracle_abp": 1.0
+          },
+          {
+            "seed": "41001",
+            "abp": 0.967741935483871,
+            "rcs_b2": 0.967741935483871,
+            "ctaa": 0.967741935483871,
+            "oracle_ctaa": 1.0,
+            "oracle_abp": 1.0
+          },
+          {
+            "seed": "41601",
+            "abp": 0.967741935483871,
+            "rcs_b2": 0.967741935483871,
+            "ctaa": 0.967741935483871,
+            "oracle_ctaa": 1.0,
+            "oracle_abp": 1.0
+          },
+          {
+            "seed": "42001",
+            "abp": 0.967741935483871,
+            "rcs_b2": 0.967741935483871,
+            "ctaa": 0.967741935483871,
+            "oracle_ctaa": 0.967741935483871,
+            "oracle_abp": 0.967741935483871
+          },
+          {
+            "seed": "42101",
+            "abp": 0.9090909090909091,
+            "rcs_b2": 0.9090909090909091,
+            "ctaa": 0.9090909090909091,
+            "oracle_ctaa": 0.9375,
+            "oracle_abp": 0.9375
+          },
+          {
+            "seed": "42401",
+            "abp": 0.967741935483871,
+            "rcs_b2": 0.967741935483871,
+            "ctaa": 0.967741935483871,
+            "oracle_ctaa": 0.967741935483871,
+            "oracle_abp": 0.967741935483871
+          }
+        ],
+        "holdout": [
+          {
+            "seed": "56001",
+            "abp": 0.967741935483871,
+            "rcs_b2": 0.967741935483871,
+            "ctaa": 0.967741935483871,
+            "oracle_ctaa": 0.967741935483871,
+            "oracle_abp": 0.967741935483871
+          }
+        ]
+      },
+      "p3_fn_total": {
+        "dev": 0,
+        "holdout": 0
+      },
+      "p3_fp_total": {
+        "dev": 3,
+        "holdout": 6
+      },
+      "p3_fn_total_rcs": {
+        "dev": 24,
+        "holdout": 12
+      },
+      "p3_fp_total_rcs": {
+        "dev": 6,
+        "holdout": 6
+      },
+      "expansion_p1_seeds": {
+        "dev": [],
+        "holdout": [
+          "51001"
+        ]
+      }
+    }
+  },
+  "notes": [
+    "按预注册判据原样判定，未改阈值/判据",
+    "H14 总体拒绝（部分支持）：H14a 字面 ❌（holdout 51001 的 P1 扩张打破「与 RCS_B2 逐位相等」，该种子 ABP 1.0 优于 RCS_B2 0.9286）；H14b ❌（P3 完美 dev 23/26、holdout 9/12 < 24/26、11/12；holdout 均值 0.9845 < 0.995；扩张率 0.77/0.75 < 0.80；但 FN 归零、均值提升 +0.036/+0.035）；H14c ✅；H14d ❌（dev P2 完美 20/26，系三流式臂共有、4/7 连 ORACLE_ABP 相同的被动路径偶发伪边）；H14e ✅",
+    "C2 字面 ❌：STREAM_CTAA↔STREAM_RCS_B2 的 P2/P3 检测步在 2/82 个种子-相位上不一致（51001 P2、54001 P2，各差 1 条；因 RCS_B2 的 P1 不精确 FN=2 而 CTAA 精确）；其余 C2 子项与 C1/C4/C5/C6/C7 全部通过",
+    "C3 因 H14 未全项达标而为 ❌"
+  ]
+}

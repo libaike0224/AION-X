@@ -1,0 +1,300 @@
+{
+  "milestone": "AX-MATH-00.19",
+  "generated_at": "2026-12-27 19:33:31 UTC+08:00",
+  "all_passed": true,
+  "duration_seconds": 241.5,
+  "manifest_sha256": "107d2026791e09a367d33ecac45a807505016beb5c3c9c9b388b1348edee5376",
+  "checks": {
+    "C1_pytest": {
+      "passed": true,
+      "detail": "261 passed / 0 failed"
+    },
+    "C2_H19a_l1_bitwise": {
+      "passed": true,
+      "detail": {
+        "n_checks": 216,
+        "bad": []
+      }
+    },
+    "C3_H19b_c3_selfloop_lag2_removed": {
+      "passed": true,
+      "detail": {
+        "clauses": {
+          "p1_clean_ge_18_of_20": true,
+          "seedphase_clean_ge_54_of_60": true
+        },
+        "bad": [],
+        "p1_clean": 20,
+        "p1_n": 20,
+        "seedphase_clean": 60,
+        "seedphase_n": 60,
+        "selfloop_fp_counts": {},
+        "n_self_removed": 64,
+        "n_self_added": 0,
+        "max_abs_own_t": 3.3878479073896925
+      }
+    },
+    "C4_H19c_c3_improves": {
+      "passed": true,
+      "detail": {
+        "clauses": {
+          "c3_pooled_mean_f1_main_gt_prev": true,
+          "c3_pooled_steps_le_14800": true
+        },
+        "c3_main": 0.9876422475106686,
+        "c3_prev": 0.9606467423901636,
+        "c3_main_dev": 0.9887387387387389,
+        "c3_main_holdout": 0.9865457562825984,
+        "c3_prev_dev": 0.9629123556755136,
+        "c3_prev_holdout": 0.9583811291048133,
+        "c3_inter": 13.166666666666668,
+        "c3_steps": 14233.333333333332
+      }
+    },
+    "C5_H19d_remaining_boundary": {
+      "passed": true,
+      "detail": {
+        "clauses": {
+          "boundary_reproduced_in_both_groups": true,
+          "all_fn_edges_are_lag2_cross": true
+        },
+        "phases": {
+          "dev": [
+            {
+              "phase": "P1",
+              "mean_f1": 0.9887387387387387,
+              "perfect": 7,
+              "n": 12
+            },
+            {
+              "phase": "P3",
+              "mean_f1": 0.9774774774774778,
+              "perfect": 2,
+              "n": 12
+            }
+          ],
+          "holdout": [
+            {
+              "phase": "P1",
+              "mean_f1": 0.9797297297297298,
+              "perfect": 2,
+              "n": 8
+            },
+            {
+              "phase": "P3",
+              "mean_f1": 0.9799075391180654,
+              "perfect": 3,
+              "n": 8
+            }
+          ]
+        },
+        "fn_counts": {
+          "dev/P1/[1, 7, 4]": 5,
+          "dev/P3/[1, 6, 4]": 10,
+          "holdout/P3/[1, 6, 4]": 5,
+          "holdout/P1/[1, 7, 4]": 6
+        },
+        "fp_counts": {
+          "holdout/P3/[1, 4, 1]": 1
+        }
+      }
+    },
+    "C6_mutation_audit": {
+      "passed": true,
+      "detail": {
+        "manifest": "107d2026791e09a367d33ecac45a807505016beb5c3c9c9b388b1348edee5376",
+        "mutation": {
+          "caught": {
+            "M98": true,
+            "M99": true,
+            "M100": true,
+            "M101": true,
+            "M102": true,
+            "M103": true,
+            "M104": true,
+            "M105": true,
+            "M106": true,
+            "M107": true
+          },
+          "mutations_total": 107,
+          "mutations_caught": 107,
+          "all_caught": true,
+          "baseline_passed": true
+        }
+      }
+    },
+    "C7_reproducibility": {
+      "passed": true,
+      "detail": {
+        "101": true,
+        "201": true,
+        "all_equal": true
+      },
+      "clauses": {
+        "repro_c2_canon_101_201": true,
+        "report_has_h19d_boundary_and_negative": true,
+        "acceptance_all_passed_true": true
+      }
+    }
+  },
+  "h19": {
+    "H19a_l1_bitwise_no_regression": true,
+    "H19a_bad": [],
+    "H19a_n_checks": 216,
+    "H19b_c3_selfloop_lag2_removed": true,
+    "H19b_bad": [],
+    "H19b_clauses": {
+      "p1_clean_ge_18_of_20": true,
+      "seedphase_clean_ge_54_of_60": true
+    },
+    "H19b_p1_clean": 20,
+    "H19b_p1_n": 20,
+    "H19b_seedphase_clean": 60,
+    "H19b_seedphase_n": 60,
+    "H19b_selfloop_fp_counts": {},
+    "H19b_removed_total": 64,
+    "H19b_added_total": 0,
+    "H19b_max_abs_own_t": 3.3878479073896925,
+    "H19c_c3_improves_over_prev": true,
+    "H19c_clauses": {
+      "c3_pooled_mean_f1_main_gt_prev": true,
+      "c3_pooled_steps_le_14800": true
+    },
+    "H19c_detail": {
+      "c3_main": 0.9876422475106686,
+      "c3_prev": 0.9606467423901636,
+      "c3_main_dev": 0.9887387387387389,
+      "c3_main_holdout": 0.9865457562825984,
+      "c3_prev_dev": 0.9629123556755136,
+      "c3_prev_holdout": 0.9583811291048133,
+      "c3_inter": 13.166666666666668,
+      "c3_steps": 14233.333333333332
+    },
+    "H19d_remaining_boundary": true,
+    "H19d_clauses": {
+      "boundary_reproduced_in_both_groups": true,
+      "all_fn_edges_are_lag2_cross": true
+    },
+    "H19d_detail": {
+      "dev": [
+        {
+          "phase": "P1",
+          "mean_f1": 0.9887387387387387,
+          "perfect": 7,
+          "n": 12
+        },
+        {
+          "phase": "P3",
+          "mean_f1": 0.9774774774774778,
+          "perfect": 2,
+          "n": 12
+        }
+      ],
+      "holdout": [
+        {
+          "phase": "P1",
+          "mean_f1": 0.9797297297297298,
+          "perfect": 2,
+          "n": 8
+        },
+        {
+          "phase": "P3",
+          "mean_f1": 0.9799075391180654,
+          "perfect": 3,
+          "n": 8
+        }
+      ]
+    },
+    "H19d_fn_counts": {
+      "dev/P1/[1, 7, 4]": 5,
+      "dev/P3/[1, 6, 4]": 10,
+      "holdout/P3/[1, 6, 4]": 5,
+      "holdout/P1/[1, 7, 4]": 6
+    },
+    "H19d_fp_counts": {
+      "holdout/P3/[1, 4, 1]": 1
+    },
+    "verdict": "H19a ✅ 支持（C1/C2 dev+holdout 主臂与 00.18 主臂逐阶段记录全同、全 F1=1.0；检查 216 项，违例 0）；H19b ✅ 支持（C3 自环 lag2 FP：P1 无自环 20/20，全阶段无自环 60/60；n_self_removed=64，n_self_added=0，max_abs_own_t=3.39）；H19c ✅ 支持（C3 pooled 主臂 0.9876 > 00.18 主臂 0.9606；步数 14233.3 ≤ 14800）；H19d ✅ 支持（C3 剩余边界：dev/holdout 均存在阶段 mean F1<0.99 且 perfect<分母；FN 全为 lag2 交叉边=True）"
+  },
+  "edge_stats_c3": {
+    "dev": [
+      {
+        "phase": "P3",
+        "kind": "FN",
+        "edge": [
+          1,
+          6,
+          4
+        ],
+        "count": 10,
+        "of": 12
+      },
+      {
+        "phase": "P1",
+        "kind": "FN",
+        "edge": [
+          1,
+          7,
+          4
+        ],
+        "count": 5,
+        "of": 12
+      }
+    ],
+    "holdout": [
+      {
+        "phase": "P1",
+        "kind": "FN",
+        "edge": [
+          1,
+          7,
+          4
+        ],
+        "count": 6,
+        "of": 8
+      },
+      {
+        "phase": "P3",
+        "kind": "FN",
+        "edge": [
+          1,
+          6,
+          4
+        ],
+        "count": 5,
+        "of": 8
+      },
+      {
+        "phase": "P3",
+        "kind": "FP",
+        "edge": [
+          1,
+          4,
+          1
+        ],
+        "count": 1,
+        "of": 8
+      }
+    ]
+  },
+  "constants": {
+    "AUDIT_T": 3.9,
+    "AUDIT_THRESHOLD": 10.0,
+    "AC_THRESHOLD": 0.15,
+    "CC_THRESHOLD": 0.15,
+    "AC_TAU": 0.2,
+    "PRUNE_DELTA": 10.0
+  },
+  "hypotheses": {
+    "H19a": true,
+    "H19b": true,
+    "H19c": true,
+    "H19d": true
+  },
+  "notes": [
+    "按预注册判据原样判定，未改阈值/判据",
+    "研究假设：H19a ✅ 支持（C1/C2 dev+holdout 主臂与 00.18 主臂逐阶段记录全同、全 F1=1.0；检查 216 项，违例 0）；H19b ✅ 支持（C3 自环 lag2 FP：P1 无自环 20/20，全阶段无自环 60/60；n_self_removed=64，n_self_added=0，max_abs_own_t=3.39）；H19c ✅ 支持（C3 pooled 主臂 0.9876 > 00.18 主臂 0.9606；步数 14233.3 ≤ 14800）；H19d ✅ 支持（C3 剩余边界：dev/holdout 均存在阶段 mean F1<0.99 且 perfect<分母；FN 全为 lag2 交叉边=True）",
+    "协议 §6 公开披露：设计探索仅用 canon 101/201/301；dev 150001..151101、holdout 160001..167001 协议冻结前从未运行",
+    "C3 负结果（协议预注册 H19d 剩余边界）：真 lag2 交叉边漏检（P1 7←4、P3 6←4）—— 2SLS 功率边界（0.25 权重，|t| 常 3.0–3.9）+ round1 认证路径审计列覆盖不足（picks=[7,5] 时列 4 未被审），见报告 §7"
+  ]
+}

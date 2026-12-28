@@ -1,0 +1,165 @@
+{
+  "milestone": "AX-MATH-00.10",
+  "generated_at": "2026-12-27 00:43:01 UTC+08:00",
+  "all_passed": true,
+  "duration_seconds": 33.2,
+  "manifest_sha256": "4208a32284f258287bc21197e8f4c58c715008a17367f48f4da7338753ce5d8c",
+  "checks": {
+    "C1_pytest": {
+      "passed": true,
+      "detail": "163 passed / 0 failed"
+    },
+    "C2_fairness": {
+      "passed": true,
+      "detail": {
+        "equal_steps": true,
+        "constants": true,
+        "steps_per_phase": {
+          "P1": {
+            "PASSIVE": 4800,
+            "ALWAYS": 4800,
+            "TRIGGERED": 4800
+          },
+          "P2": {
+            "PASSIVE": 4800,
+            "ALWAYS": 4800,
+            "TRIGGERED": 4800
+          },
+          "P3": {
+            "PASSIVE": 4800,
+            "ALWAYS": 4800,
+            "TRIGGERED": 4800
+          }
+        },
+        "total_steps": {
+          "PASSIVE": 14400,
+          "ALWAYS": 14400,
+          "TRIGGERED": 14400
+        },
+        "intervention_episodes": {
+          "PASSIVE": 0,
+          "ALWAYS": 24,
+          "TRIGGERED": 16
+        },
+        "passive_episodes": {
+          "PASSIVE": 72,
+          "ALWAYS": 48,
+          "TRIGGERED": 56
+        }
+      }
+    },
+    "C3_mechanism_real": {
+      "passed": true,
+      "detail": {
+        "decisions": {
+          "101": [
+            true,
+            false,
+            true
+          ],
+          "201": [
+            true,
+            false,
+            true
+          ],
+          "301": [
+            true,
+            false,
+            true
+          ]
+        },
+        "ac_max": {
+          "101": [
+            0.363,
+            0.0262,
+            0.3687
+          ],
+          "201": [
+            0.3716,
+            0.0112,
+            0.3722
+          ],
+          "301": [
+            0.3741,
+            0.0367,
+            0.388
+          ]
+        },
+        "triggered_perfect": true,
+        "always_perfect": true,
+        "passive_broken_confounded": true,
+        "passive_p2_ok": true,
+        "audit_log_ok": true,
+        "p2_no_audit_log": true,
+        "cross_00_8": {
+          "P1_passive==00.8 passive": true,
+          "P1_always==00.8 audit_all": true,
+          "P1_max_ac==00.8 residual_autocorr max": true,
+          "all_ok": true,
+          "n_checks": 9
+        }
+      }
+    },
+    "C4_reproducibility": {
+      "passed": true,
+      "detail": {
+        "pipeline_bitwise_equal": true
+      }
+    },
+    "C5_no_leakage": {
+      "passed": true,
+      "detail": "tests/unit/test_change_audit.py::test_change_audit_signatures_do_not_accept_truth + test_switching_confounded.py::test_interventional_sampler_forces_node_and_reproducible"
+    },
+    "C6_numeric_health": {
+      "passed": true,
+      "detail": {
+        "nonfinite": []
+      }
+    },
+    "C7_authenticity": {
+      "passed": true,
+      "detail": {
+        "manifest": "4208a32284f258287bc21197e8f4c58c715008a17367f48f4da7338753ce5d8c",
+        "mutation": {
+          "caught": {
+            "M38": true,
+            "M39": true,
+            "M40": true,
+            "M41": true
+          },
+          "mutations_total": 41,
+          "all_caught": true
+        }
+      }
+    }
+  },
+  "h9": {
+    "H9a_passive_fails_confounded": true,
+    "H9b_trigger_accurate": true,
+    "H9b_decision_ok": true,
+    "H9b_ac_ok": true,
+    "H9c_triggered_matches_always_saves_budget": true,
+    "H9c_perfect_ok": true,
+    "H9c_budget_ok": true,
+    "H9d_clean_phase_passive_enough": true,
+    "supported": true,
+    "verdict": "支持 H9：残差自相关门在混杂重开时准确触发主动审计、在混杂关闭时省下干预预算，等总步数下达到全审计的完美结构（三种子、三阶段全对）",
+    "means_f1": {
+      "PASSIVE": {
+        "P1": 0.944,
+        "P2": 1.0,
+        "P3": 0.9225
+      },
+      "ALWAYS": {
+        "P1": 1.0,
+        "P2": 1.0,
+        "P3": 1.0
+      },
+      "TRIGGERED": {
+        "P1": 1.0,
+        "P2": 1.0,
+        "P3": 1.0
+      }
+    }
+  }
+}

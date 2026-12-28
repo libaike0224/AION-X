@@ -1,0 +1,9 @@
+{
+  "note": "探索性补测（非预注册判据）：同一 GRU 配置仅改 epochs=900",
+  "family": "pendulum",
+  "epochs_900": {
+    "nmse": 1.1973,
+    "final_train_loss": 0.001271,
+    "seconds": 43.5
+  }
+}

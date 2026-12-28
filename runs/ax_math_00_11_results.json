@@ -1,0 +1,771 @@
+{
+  "milestone": "AX-MATH-00.11",
+  "kind": "ocd_ctaa_stream_experiment",
+  "hyper": {
+    "noise_std": 0.1,
+    "t_ep": 200,
+    "n_window": 16,
+    "n_extra": 8,
+    "a_seeds": [
+      101,
+      201,
+      301
+    ],
+    "phase_offset": 1000,
+    "monitor_offset": 3000,
+    "n_monitor": 16,
+    "oracle_inter_base": 500,
+    "stream_inter_base": 1500,
+    "stream_pool": 48,
+    "dt_alpha": 0.02,
+    "dt_threshold": 0.8,
+    "ac_threshold": 0.15,
+    "audit_threshold": 10.0,
+    "phases": [
+      "P1",
+      "P2",
+      "P3"
+    ],
+    "arms": [
+      "ORACLE_CTAA",
+      "STREAM_CTAA",
+      "NO_ADAPT"
+    ],
+    "d": 8,
+    "lags": [
+      1
+    ]
+  },
+  "by_seed": {
+    "101": {
+      "arms": {
+        "ORACLE_CTAA": {
+          "P1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.36303387029184275
+          },
+          "P2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.026165055823568723
+          },
+          "P3": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.3686865074680592
+          }
+        },
+        "STREAM_CTAA": {
+          "P1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.36303387029184275
+          },
+          "P2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.023466807001356272
+          },
+          "P3": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.3560341919403175
+          }
+        },
+        "NO_ADAPT": {
+          "P1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": false,
+            "used": "none",
+            "n_intervention": 0,
+            "max_ac": 0.0
+          },
+          "P2": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8000000000000002,
+            "n_edges": 15,
+            "tp": 12,
+            "fp": 3,
+            "fn": 3,
+            "audit": false,
+            "used": "none",
+            "n_intervention": 0,
+            "max_ac": 0.0
+          },
+          "P3": {
+            "precision": 0.8666666666666667,
+            "recall": 0.8666666666666667,
+            "f1": 0.8666666666666667,
+            "n_edges": 15,
+            "tp": 13,
+            "fp": 2,
+            "fn": 2,
+            "audit": false,
+            "used": "none",
+            "n_intervention": 0,
+            "max_ac": 0.0
+          }
+        }
+      },
+      "stream": {
+        "detections": {
+          "P2": {
+            "detected": true,
+            "episode_index": 0,
+            "step_in_episode": 47,
+            "raw_steps": 47,
+            "trigger_z": -0.8098530564450616,
+            "max_steps_allowed": 9600
+          },
+          "P3": {
+            "detected": true,
+            "episode_index": 0,
+            "step_in_episode": 1,
+            "raw_steps": 1,
+            "trigger_z": 0.8751681918132165,
+            "max_steps_allowed": 9600
+          }
+        },
+        "adaptations": {
+          "P2": {
+            "start_episode": 1,
+            "fired": false,
+            "n_intervention": 0,
+            "max_ac": 0.023466807001356272,
+            "post_switch_steps": 5000,
+            "step_equivalents": 25,
+            "consumed_passive_stream_episodes": 25,
+            "exact_flow_detected_step": 47
+          },
+          "P3": {
+            "start_episode": 1,
+            "fired": true,
+            "n_intervention": 8,
+            "max_ac": 0.3560341919403175,
+            "post_switch_steps": 5000,
+            "step_equivalents": 25,
+            "consumed_passive_stream_episodes": 17,
+            "exact_flow_detected_step": 1
+          }
+        },
+        "monitor": {
+          "P1": {
+            "false_alarms": 0,
+            "max_abs_z": 0.46731505015886227,
+            "n_steps": 3200
+          },
+          "P2": {
+            "false_alarms": 0,
+            "max_abs_z": 0.14399703746244116,
+            "n_steps": 3200
+          },
+          "P3": {
+            "false_alarms": 0,
+            "max_abs_z": 0.42439154550576436,
+            "n_steps": 3200
+          }
+        },
+        "decisions": [
+          true,
+          false,
+          true
+        ],
+        "intervention_episodes": 16,
+        "post_switch_steps": {
+          "P2": 5000,
+          "P3": 5000
+        },
+        "s0_P1": 0.16058085638290237,
+        "total_steps": 14800,
+        "oracle_total_steps": 14400,
+        "overhead_steps": 400,
+        "passive_episodes": 58,
+        "budget_steps": {
+          "ORACLE_CTAA:P1": 4800,
+          "ORACLE_CTAA:P2": 4800,
+          "ORACLE_CTAA:P3": 4800,
+          "STREAM_CTAA:P1": 4800,
+          "STREAM_CTAA:P2": 5000,
+          "STREAM_CTAA:P3": 5000
+        },
+        "budget_episodes": {
+          "ORACLE_CTAA:P1": 24,
+          "ORACLE_CTAA:P2": 24,
+          "ORACLE_CTAA:P3": 24,
+          "STREAM_CTAA:P1": 24,
+          "STREAM_CTAA:P2": 25,
+          "STREAM_CTAA:P3": 25
+        }
+      },
+      "oracle": {
+        "decisions": [
+          true,
+          false,
+          true
+        ],
+        "ac": [
+          0.36303387029184275,
+          0.026165055823568723,
+          0.3686865074680592
+        ],
+        "intervention_episodes": 16,
+        "passive_episodes": 56,
+        "total_steps": 14400,
+        "budget_steps": {
+          "P1": 4800,
+          "P2": 4800,
+          "P3": 4800
+        },
+        "budget_episodes": {
+          "P1": 24,
+          "P2": 24,
+          "P3": 24
+        }
+      },
+      "finite": true
+    },
+    "201": {
+      "arms": {
+        "ORACLE_CTAA": {
+          "P1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.37156853705983955
+          },
+          "P2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.011232163281090887
+          },
+          "P3": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.3721842568577668
+          }
+        },
+        "STREAM_CTAA": {
+          "P1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.37156853705983955
+          },
+          "P2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.017697787823130695
+          },
+          "P3": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.3757010109863471
+          }
+        },
+        "NO_ADAPT": {
+          "P1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": false,
+            "used": "none",
+            "n_intervention": 0,
+            "max_ac": 0.0
+          },
+          "P2": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8000000000000002,
+            "n_edges": 15,
+            "tp": 12,
+            "fp": 3,
+            "fn": 3,
+            "audit": false,
+            "used": "none",
+            "n_intervention": 0,
+            "max_ac": 0.0
+          },
+          "P3": {
+            "precision": 0.8666666666666667,
+            "recall": 0.8666666666666667,
+            "f1": 0.8666666666666667,
+            "n_edges": 15,
+            "tp": 13,
+            "fp": 2,
+            "fn": 2,
+            "audit": false,
+            "used": "none",
+            "n_intervention": 0,
+            "max_ac": 0.0
+          }
+        }
+      },
+      "stream": {
+        "detections": {
+          "P2": {
+            "detected": true,
+            "episode_index": 0,
+            "step_in_episode": 52,
+            "raw_steps": 52,
+            "trigger_z": -0.807455628637218,
+            "max_steps_allowed": 9600
+          },
+          "P3": {
+            "detected": true,
+            "episode_index": 0,
+            "step_in_episode": 8,
+            "raw_steps": 8,
+            "trigger_z": 0.8602991312592418,
+            "max_steps_allowed": 9600
+          }
+        },
+        "adaptations": {
+          "P2": {
+            "start_episode": 1,
+            "fired": false,
+            "n_intervention": 0,
+            "max_ac": 0.017697787823130695,
+            "post_switch_steps": 5000,
+            "step_equivalents": 25,
+            "consumed_passive_stream_episodes": 25,
+            "exact_flow_detected_step": 52
+          },
+          "P3": {
+            "start_episode": 1,
+            "fired": true,
+            "n_intervention": 8,
+            "max_ac": 0.3757010109863471,
+            "post_switch_steps": 5000,
+            "step_equivalents": 25,
+            "consumed_passive_stream_episodes": 17,
+            "exact_flow_detected_step": 8
+          }
+        },
+        "monitor": {
+          "P1": {
+            "false_alarms": 0,
+            "max_abs_z": 0.44382080657904105,
+            "n_steps": 3200
+          },
+          "P2": {
+            "false_alarms": 0,
+            "max_abs_z": 0.16017425687759992,
+            "n_steps": 3200
+          },
+          "P3": {
+            "false_alarms": 0,
+            "max_abs_z": 0.3765670975955811,
+            "n_steps": 3200
+          }
+        },
+        "decisions": [
+          true,
+          false,
+          true
+        ],
+        "intervention_episodes": 16,
+        "post_switch_steps": {
+          "P2": 5000,
+          "P3": 5000
+        },
+        "s0_P1": 0.15693479582501216,
+        "total_steps": 14800,
+        "oracle_total_steps": 14400,
+        "overhead_steps": 400,
+        "passive_episodes": 58,
+        "budget_steps": {
+          "ORACLE_CTAA:P1": 4800,
+          "ORACLE_CTAA:P2": 4800,
+          "ORACLE_CTAA:P3": 4800,
+          "STREAM_CTAA:P1": 4800,
+          "STREAM_CTAA:P2": 5000,
+          "STREAM_CTAA:P3": 5000
+        },
+        "budget_episodes": {
+          "ORACLE_CTAA:P1": 24,
+          "ORACLE_CTAA:P2": 24,
+          "ORACLE_CTAA:P3": 24,
+          "STREAM_CTAA:P1": 24,
+          "STREAM_CTAA:P2": 25,
+          "STREAM_CTAA:P3": 25
+        }
+      },
+      "oracle": {
+        "decisions": [
+          true,
+          false,
+          true
+        ],
+        "ac": [
+          0.37156853705983955,
+          0.011232163281090887,
+          0.3721842568577668
+        ],
+        "intervention_episodes": 16,
+        "passive_episodes": 56,
+        "total_steps": 14400,
+        "budget_steps": {
+          "P1": 4800,
+          "P2": 4800,
+          "P3": 4800
+        },
+        "budget_episodes": {
+          "P1": 24,
+          "P2": 24,
+          "P3": 24
+        }
+      },
+      "finite": true
+    },
+    "301": {
+      "arms": {
+        "ORACLE_CTAA": {
+          "P1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.3740653477719486
+          },
+          "P2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.03670534342165548
+          },
+          "P3": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.38797592427096733
+          }
+        },
+        "STREAM_CTAA": {
+          "P1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.3740653477719486
+          },
+          "P2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.03199242058927996
+          },
+          "P3": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.38126379602468746
+          }
+        },
+        "NO_ADAPT": {
+          "P1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": false,
+            "used": "none",
+            "n_intervention": 0,
+            "max_ac": 0.0
+          },
+          "P2": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8000000000000002,
+            "n_edges": 15,
+            "tp": 12,
+            "fp": 3,
+            "fn": 3,
+            "audit": false,
+            "used": "none",
+            "n_intervention": 0,
+            "max_ac": 0.0
+          },
+          "P3": {
+            "precision": 0.8666666666666667,
+            "recall": 0.8666666666666667,
+            "f1": 0.8666666666666667,
+            "n_edges": 15,
+            "tp": 13,
+            "fp": 2,
+            "fn": 2,
+            "audit": false,
+            "used": "none",
+            "n_intervention": 0,
+            "max_ac": 0.0
+          }
+        }
+      },
+      "stream": {
+        "detections": {
+          "P2": {
+            "detected": true,
+            "episode_index": 0,
+            "step_in_episode": 25,
+            "raw_steps": 25,
+            "trigger_z": -0.8023417576968229,
+            "max_steps_allowed": 9600
+          },
+          "P3": {
+            "detected": true,
+            "episode_index": 0,
+            "step_in_episode": 3,
+            "raw_steps": 3,
+            "trigger_z": 0.8959846800168014,
+            "max_steps_allowed": 9600
+          }
+        },
+        "adaptations": {
+          "P2": {
+            "start_episode": 1,
+            "fired": false,
+            "n_intervention": 0,
+            "max_ac": 0.03199242058927996,
+            "post_switch_steps": 5000,
+            "step_equivalents": 25,
+            "consumed_passive_stream_episodes": 25,
+            "exact_flow_detected_step": 25
+          },
+          "P3": {
+            "start_episode": 1,
+            "fired": true,
+            "n_intervention": 8,
+            "max_ac": 0.38126379602468746,
+            "post_switch_steps": 5000,
+            "step_equivalents": 25,
+            "consumed_passive_stream_episodes": 17,
+            "exact_flow_detected_step": 3
+          }
+        },
+        "monitor": {
+          "P1": {
+            "false_alarms": 0,
+            "max_abs_z": 0.44475525218377443,
+            "n_steps": 3200
+          },
+          "P2": {
+            "false_alarms": 0,
+            "max_abs_z": 0.15866125790157576,
+            "n_steps": 3200
+          },
+          "P3": {
+            "false_alarms": 0,
+            "max_abs_z": 0.4458851951878926,
+            "n_steps": 3200
+          }
+        },
+        "decisions": [
+          true,
+          false,
+          true
+        ],
+        "intervention_episodes": 16,
+        "post_switch_steps": {
+          "P2": 5000,
+          "P3": 5000
+        },
+        "s0_P1": 0.1534482842775866,
+        "total_steps": 14800,
+        "oracle_total_steps": 14400,
+        "overhead_steps": 400,
+        "passive_episodes": 58,
+        "budget_steps": {
+          "ORACLE_CTAA:P1": 4800,
+          "ORACLE_CTAA:P2": 4800,
+          "ORACLE_CTAA:P3": 4800,
+          "STREAM_CTAA:P1": 4800,
+          "STREAM_CTAA:P2": 5000,
+          "STREAM_CTAA:P3": 5000
+        },
+        "budget_episodes": {
+          "ORACLE_CTAA:P1": 24,
+          "ORACLE_CTAA:P2": 24,
+          "ORACLE_CTAA:P3": 24,
+          "STREAM_CTAA:P1": 24,
+          "STREAM_CTAA:P2": 25,
+          "STREAM_CTAA:P3": 25
+        }
+      },
+      "oracle": {
+        "decisions": [
+          true,
+          false,
+          true
+        ],
+        "ac": [
+          0.3740653477719486,
+          0.03670534342165548,
+          0.38797592427096733
+        ],
+        "intervention_episodes": 16,
+        "passive_episodes": 56,
+        "total_steps": 14400,
+        "budget_steps": {
+          "P1": 4800,
+          "P2": 4800,
+          "P3": 4800
+        },
+        "budget_episodes": {
+          "P1": 24,
+          "P2": 24,
+          "P3": 24
+        }
+      },
+      "finite": true
+    }
+  },
+  "seconds": 23.7
+}

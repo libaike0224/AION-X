@@ -1,0 +1,18 @@
+== 1/4 pytest ==
+   205 passed in 32.89s
+== 2/4 experiment ==
+   canon: STREAM_ABP2_EFP P1=1.0000 P2=1.0000 P3=1.0000 (perfect 3/3/3 of 3) | inter=8.67 steps=13333
+   dev: STREAM_ABP2_EFP P1=1.0000 P2=1.0000 P3=1.0000 (perfect 26/26/26 of 26) | inter=9.92 steps=13585
+   holdout: STREAM_ABP2_EFP P1=1.0000 P2=1.0000 P3=1.0000 (perfect 12/12/12 of 12) | inter=8.92 steps=13383
+== 3/4 reproducibility ==
+   {'101': True, '201': True, 'all_equal': True}
+== 4/4 checks ==
+[PASS] C1_pytest
+[PASS] C2_fairness
+[PASS] C3_mechanism_real
+[PASS] C4_reproducibility
+[PASS] C5_no_leakage
+[PASS] C6_numeric_health
+[PASS] C7_authenticity
+H15: 支持 H15：ABP-0.2 + EFP-0.1 在三阶段全 100% 完美（dev 26/26×3、holdout 12/12×3），P1 保持便宜，P2 被动路径修好，成本仍显著低于全审计
+工程判据: 全部通过 ✅

@@ -1,0 +1,21 @@
+== 1/4 pytest ==
+   235 passed in 44.98s
+== 2/4 experiment ==
+   C1 dev: STREAM_ABP2_EFP_GATE2 P1=1.0000 P2=1.0000 P3=1.0000 P4=1.0000 (perfect 12/12/12/12 of 12) | inter=19.33 steps=20467
+   C1 holdout: STREAM_ABP2_EFP_GATE2 P1=1.0000 P2=1.0000 P3=1.0000 P4=1.0000 (perfect 8/8/8/8 of 8) | inter=19.75 steps=20550
+   C2 dev: STREAM_ABP2_EFP_GATE2 P1=1.0000 P2=1.0000 P3=1.0000 P4=1.0000 (perfect 12/12/12/12 of 12) | inter=9.42 steps=18483
+   C2 holdout: STREAM_ABP2_EFP_GATE2 P1=1.0000 P2=1.0000 P3=1.0000 P4=1.0000 (perfect 8/8/8/8 of 8) | inter=8.88 steps=18375
+   C3 dev: STREAM_ABP2_EFP_GATE2 P1=0.8909 P2=0.9979 P3=0.9372 (perfect 0/11/0 of 12) | inter=14.50 steps=14500
+   C3 holdout: STREAM_ABP2_EFP_GATE2 P1=0.8890 P2=1.0000 P3=0.9322 (perfect 0/8/0 of 8) | inter=14.25 steps=14450
+== 3/4 reproducibility ==
+   {'101': True, '201': True, 'all_equal': True}
+== 4/4 checks ==
+[PASS] C1_pytest
+[PASS] C2_H17a_gate_v2_c3
+[PASS] C3_H17b_l1_no_regression
+[PASS] C4_H17c_c3_improves
+[PASS] C5_H17d_second_boundary
+[PASS] C6_mutation_audit
+[PASS] C7_reproducibility
+H17: H17a ✅ 支持（C3 混杂相 P1/P3 开门、P2 关门；违例 0）；H17b ✅ 支持（C1/C2 dev+holdout 全阶段完美、pooled 步数 19468.8<20600.0）；H17c ✅ 支持（C3 pooled 主臂 0.9412 > v3 0.8958；干预 14.38；步数 14475.0<14800）；H17d ✅ 支持（C3 第二层边界：dev/holdout 均存在阶段 mean F1<0.99 且 perfect<分母）
+工程判据: 全部通过 ✅

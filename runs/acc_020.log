@@ -1,0 +1,27 @@
+== 1/4 pytest ==
+   276 passed in 110.55s (0:01:50)
+== 2/4 experiment ==
+   C1 dev: STREAM_ABP2_EFP_GATE2_AUD4 P1=1.0000 P2=1.0000 P3=1.0000 P4=1.0000 (perfect 12/12/12/12 of 12) | inter=19.58 steps=20517
+   C1 holdout: STREAM_ABP2_EFP_GATE2_AUD4 P1=1.0000 P2=1.0000 P3=1.0000 P4=1.0000 (perfect 8/8/8/8 of 8) | inter=18.50 steps=20300
+   C2 dev: STREAM_ABP2_EFP_GATE2_AUD4 P1=1.0000 P2=1.0000 P3=1.0000 P4=1.0000 (perfect 12/12/12/12 of 12) | inter=8.83 steps=18367
+   C2 holdout: STREAM_ABP2_EFP_GATE2_AUD4 P1=1.0000 P2=1.0000 P3=1.0000 P4=1.0000 (perfect 8/8/8/8 of 8) | inter=9.00 steps=18400
+   C3 dev: STREAM_ABP2_EFP_GATE2_AUD4 P1=0.9820 P2=0.9979 P3=0.9752 (perfect 4/11/1 of 12) | inter=15.17 steps=14633
+   C3 holdout: STREAM_ABP2_EFP_GATE2_AUD4 P1=0.9865 P2=1.0000 P3=0.9831 (perfect 4/8/3 of 8) | inter=15.62 steps=14725
+== 3/4 reproducibility ==
+   {'101': True, '201': True, 'all_equal': True}
+[PASS] C1_pytest
+[PASS] C2_H20a_l1_bitwise
+[PASS] C3_H20b_coverage_forced
+[PASS] C4_H20c_c3_improves
+[PASS] C5_H20d_remaining_boundary
+[PASS] C6_mutation_audit
+== 4/4 checks ==
+[PASS] C1_pytest
+[PASS] C2_H20a_l1_bitwise
+[PASS] C3_H20b_coverage_forced
+[PASS] C4_H20c_c3_improves
+[PASS] C5_H20d_remaining_boundary
+[PASS] C6_mutation_audit
+[PASS] C7_reproducibility
+H20: H20a ✅ H20b ✅ H20c ✅ H20d ✅ | pooled F1 0.9874 vs 0.9865 | steps 14679.2
+工程判据: 全部通过 ✅

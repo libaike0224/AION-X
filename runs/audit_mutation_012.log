@@ -1,0 +1,53 @@
+[baseline] rc=0 summary=175 passed in 31.83s
+[M01] caught=True | 3 failed, 172 passed in 32.26s | 时间切换判断差一步（>= 改成 >）
+[M02] caught=True | 1 failed, 174 passed in 31.52s | 切换时把状态重置回初值（破坏状态连续性）
+[M03] caught=True | 9 failed, 166 passed in 31.29s | 噪声 RNG 不再用种子初始化（破坏可重复性）
+[M04] caught=True | 6 failed, 169 passed in 34.38s | 把隐藏参数塞进 public_spec（泄漏）
+[M05] caught=True | 10 failed, 165 passed in 32.13s | 观测返回全部真实状态（破坏部分可观测）
+[M06] caught=True | 2 failed, 173 passed in 32.55s | do-干预被静默忽略
+[M07] caught=True | 5 failed, 170 passed in 31.66s | RK4 权重写错（k4 系数 1 改 2）
+[M08] caught=True | 7 failed, 168 passed in 31.77s | 阻尼振子恢复力符号写反（动力学错误）
+[M09] caught=True | 1 failed, 174 passed in 31.85s | 阈值切换的期望步数差一步（off-by-one）
+[M10] caught=True | 3 failed, 172 passed in 31.49s | 观测噪声不再注入
+[M11] caught=True | 1 failed, 174 passed in 31.75s | AR 滞后窗口错位一格（用未来/错位数据当特征）
+[M12] caught=True | 4 failed, 171 passed in 31.39s | persistence 偷看真值：P[1:] = Y[1:]（look-ahead 泄漏）
+[M13] caught=True | 2 failed, 173 passed in 31.48s | NMSE 被伪造缩小一半（虚报成绩）
+[M14] caught=True | 1 failed, 174 passed in 32.11s | GRU 忽略传入的 seed（写死 0）
+[M15] caught=True | 3 failed, 172 passed in 32.33s | 掩码不生效：_sync_mask 被架空，递归权重不受关系图约束
+[M16] caught=True | 2 failed, 173 passed in 31.84s | grow 不经验证门控：无条件接受
+[M17] caught=True | 2 failed, 173 passed in 32.04s | prune 不经验证门控：无条件接受
+[M18] caught=True | 2 failed, 173 passed in 31.85s | 回滚不恢复 mask：被拒编辑留在关系图里
+[M19] caught=True | 1 failed, 174 passed in 30.50s | 主动策略从不施加干预（choose_action 被绕过，等同 passive）
+[M20] caught=True | 4 failed, 171 passed in 32.10s | 似然更新符号写反（残差越大反而越可信）
+[M21] caught=True | 3 failed, 172 passed in 31.83s | 预测丢弃 do 覆盖语义（与 env.step 的 do 不一致）
+[M22] caught=True | 4 failed, 171 passed in 31.82s | MAP 取后验最小而不是最大
+[M23] caught=True | 1 failed, 174 passed in 32.31s | always_probe 退化成 passive（不干预）
+[M24] caught=True | 1 failed, 174 passed in 31.50s | fixed_cycle_pm 不再交替（恒定 −1.0）
+[M25] caught=True | 1 failed, 174 passed in 31.74s | 延迟环错位：ring = [h] + ring[1:]（丢旧状态，延迟支路失效）
+[M26] caught=True | 3 failed, 172 passed in 32.37s | 稀疏惩罚恒为 0（门控不再被压）
+[M27] caught=True | 1 failed, 174 passed in 32.67s | forward 里忽略门控：W = self.A（g 不参与计算）
+[M28] caught=True | 10 failed, 165 passed in 36.79s | BIC 去掉复杂度惩罚（k·log n → 0，纯噪声也会长出边）
+[M29] caught=True | 4 failed, 171 passed in 31.64s | 结构搜索只能加边、不能删边（反例检验失效）
+[M30] caught=True | 5 failed, 170 passed in 31.68s | 重估权重时忽略结构掩码（全连接权重泄漏进预测）
+[M31] caught=True | 9 failed, 166 passed in 31.15s | 干预审计不跳过目标==源（自环方程被 do 覆盖破坏后被错误清掉）
+[M32] caught=True | 8 failed, 167 passed in 33.03s | 审计判定恒为支持（ΔBIC 阈值被忽略，伪边删不掉）
+[M33] caught=True | 9 failed, 166 passed in 31.93s | 残差自相关退化成自相关（恒 1，节点排序失效）
+[M34] caught=True | 7 failed, 168 passed in 31.95s | 预算账本步数多算一步（len(ep) 当步数，+1）
+[M35] caught=True | 7 failed, 168 passed in 32.03s | 总步数只取第一条回合（忽略其余回合）
+[M36] caught=True | 6 failed, 169 passed in 32.57s | 账本把回合数当步数记账
+[M37] caught=True | 1 failed, 174 passed in 32.66s | P24 臂退化成只有 16 条被动回合（等预算对照失真）
+[M38] caught=True | 5 failed, 170 passed in 31.78s | 触发门判断写反（≥ 改成 <，该审的不审、不该审的乱审）
+[M39] caught=True | 3 failed, 172 passed in 31.57s | 触发门永不审计（audit 分支被禁用，退化成纯被动）
+[M40] caught=True | 6 failed, 169 passed in 29.52s | 触发后忽略审计结果（直接沿用被动临时结构）
+[M41] caught=True | 4 failed, 171 passed in 31.04s | P3 的混杂被关掉（ρ 设 0，切换流失去混杂重开）
+[M42] caught=True | 3 failed, 172 passed in 30.89s | 切换检测只用单侧上升（z > h，漏掉 P1→P2 下降型切换）
+[M43] caught=True | 3 failed, 172 passed in 30.93s | 检测统计量恒为 0（EWMA 比值被架空，切换永远检测不到）
+[M44] caught=True | 3 failed, 172 passed in 33.96s | EWMA 不再平滑（直接用当前一步损失，平稳期误报）
+[M45] caught=True | 1 failed, 174 passed in 32.12s | 流式切换步数账忘算检测所在回合（虚报 0 检测开销）
+[M46] caught=True | 3 failed, 172 passed in 31.81s | RCS 去掉覆盖项（只留风险项 → 漏边列永远选不到）
+[M47] caught=True | 3 failed, 172 passed in 31.72s | 覆盖项不再要求源节点干净（被混杂节点的空列也拿覆盖分，挤掉漏边列）
+[M48] caught=True | 1 failed, 174 passed in 34.88s | 风险项去掉混杂加权（1 + ac/AC_TAU 退化为 1）
+[M49] caught=True | 3 failed, 172 passed in 31.48s | 选题不排除已选节点（同一条列可被重复探测，预算作废）
+[M50] caught=True | 4 failed, 171 passed in 30.85s | 自环被当成交叉出边计入风险与覆盖（探测不到的自环占掉预算）
+
+写入: /home/user/Doubao/chats/38461958762286850/AION-X/runs/audit_mutation_report.md

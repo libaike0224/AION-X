@@ -1,0 +1,4737 @@
+{
+  "milestone": "AX-MATH-00.4",
+  "hyper": {
+    "dt": 0.2,
+    "noise_std": 0.02,
+    "steps": 30,
+    "steps_exploratory": 15,
+    "x0": [
+      0.15,
+      0.0
+    ],
+    "truths": [
+      [
+        1.1,
+        0.1
+      ],
+      [
+        1.4,
+        0.15
+      ],
+      [
+        1.7,
+        0.2
+      ],
+      [
+        1.3,
+        0.25
+      ],
+      [
+        1.9,
+        0.2
+      ]
+    ],
+    "seeds": [
+      1000,
+      1001,
+      1002
+    ],
+    "hypotheses": 143,
+    "action_space": "noop + do(x<-u) u in {-1,-0.5,0,0.5,1}"
+  },
+  "oracle_test_nmse": {
+    "(1.1, 0.1)": 1.8149,
+    "(1.4, 0.15)": 1.9667,
+    "(1.7, 0.2)": 1.8371,
+    "(1.3, 0.25)": 1.9106,
+    "(1.9, 0.2)": 2.2239
+  },
+  "strategies": {
+    "passive": {
+      "summary": {
+        "n_runs": 15,
+        "map_accuracy": 0.0667,
+        "p_true_mean": 0.0315,
+        "n_reached_095": 0,
+        "mean_steps_to_095": null,
+        "n_probes_mean": 0.0,
+        "test_nmse_mean": 2.3097
+      },
+      "runs": [
+        {
+          "truth": [
+            1.1,
+            0.1
+          ],
+          "seed": 1000,
+          "strategy": "passive",
+          "map_theta": [
+            1.1,
+            0.225
+          ],
+          "correct": false,
+          "p_true": 0.023118860970614476,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 0,
+          "actions": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "test_nmse": 2.2276
+        },
+        {
+          "truth": [
+            1.1,
+            0.1
+          ],
+          "seed": 1001,
+          "strategy": "passive",
+          "map_theta": [
+            1.1,
+            0.25
+          ],
+          "correct": false,
+          "p_true": 0.02021892715064301,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 0,
+          "actions": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "test_nmse": 2.4147
+        },
+        {
+          "truth": [
+            1.1,
+            0.1
+          ],
+          "seed": 1002,
+          "strategy": "passive",
+          "map_theta": [
+            1.0,
+            0.2
+          ],
+          "correct": false,
+          "p_true": 0.011632032557884777,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 0,
+          "actions": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "test_nmse": 2.4283
+        },
+        {
+          "truth": [
+            1.4,
+            0.15
+          ],
+          "seed": 1000,
+          "strategy": "passive",
+          "map_theta": [
+            1.4,
+            0.225
+          ],
+          "correct": false,
+          "p_true": 0.04311788966090114,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 0,
+          "actions": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "test_nmse": 2.0747
+        },
+        {
+          "truth": [
+            1.4,
+            0.15
+          ],
+          "seed": 1001,
+          "strategy": "passive",
+          "map_theta": [
+            1.5,
+            0.3
+          ],
+          "correct": false,
+          "p_true": 0.023453715351768146,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 0,
+          "actions": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "test_nmse": 2.6281
+        },
+        {
+          "truth": [
+            1.4,
+            0.15
+          ],
+          "seed": 1002,
+          "strategy": "passive",
+          "map_theta": [
+            1.3,
+            0.225
+          ],
+          "correct": false,
+          "p_true": 0.014482639229817622,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 0,
+          "actions": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "test_nmse": 2.3342
+        },
+        {
+          "truth": [
+            1.7,
+            0.2
+          ],
+          "seed": 1000,
+          "strategy": "passive",
+          "map_theta": [
+            1.7,
+            0.175
+          ],
+          "correct": false,
+          "p_true": 0.055671637957836896,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 0,
+          "actions": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "test_nmse": 1.8629
+        },
+        {
+          "truth": [
+            1.7,
+            0.2
+          ],
+          "seed": 1001,
+          "strategy": "passive",
+          "map_theta": [
+            1.8,
+            0.3
+          ],
+          "correct": false,
+          "p_true": 0.04546107798102202,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 0,
+          "actions": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "test_nmse": 2.2491
+        },
+        {
+          "truth": [
+            1.7,
+            0.2
+          ],
+          "seed": 1002,
+          "strategy": "passive",
+          "map_theta": [
+            1.6,
+            0.275
+          ],
+          "correct": false,
+          "p_true": 0.009875230260370705,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 0,
+          "actions": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "test_nmse": 2.3239
+        },
+        {
+          "truth": [
+            1.3,
+            0.25
+          ],
+          "seed": 1000,
+          "strategy": "passive",
+          "map_theta": [
+            1.3,
+            0.3
+          ],
+          "correct": false,
+          "p_true": 0.05858414138378181,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 0,
+          "actions": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "test_nmse": 1.9217
+        },
+        {
+          "truth": [
+            1.3,
+            0.25
+          ],
+          "seed": 1001,
+          "strategy": "passive",
+          "map_theta": [
+            1.3,
+            0.3
+          ],
+          "correct": false,
+          "p_true": 0.05513874545345058,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 0,
+          "actions": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "test_nmse": 1.9217
+        },
+        {
+          "truth": [
+            1.3,
+            0.25
+          ],
+          "seed": 1002,
+          "strategy": "passive",
+          "map_theta": [
+            1.2,
+            0.3
+          ],
+          "correct": false,
+          "p_true": 0.017625581872778132,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 0,
+          "actions": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "test_nmse": 2.0638
+        },
+        {
+          "truth": [
+            1.9,
+            0.2
+          ],
+          "seed": 1000,
+          "strategy": "passive",
+          "map_theta": [
+            1.8,
+            0.15
+          ],
+          "correct": false,
+          "p_true": 0.021681356421269865,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 0,
+          "actions": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "test_nmse": 2.5639
+        },
+        {
+          "truth": [
+            1.9,
+            0.2
+          ],
+          "seed": 1001,
+          "strategy": "passive",
+          "map_theta": [
+            1.9,
+            0.2
+          ],
+          "correct": true,
+          "p_true": 0.06679742500597459,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 0,
+          "actions": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "test_nmse": 2.2239
+        },
+        {
+          "truth": [
+            1.9,
+            0.2
+          ],
+          "seed": 1002,
+          "strategy": "passive",
+          "map_theta": [
+            1.7,
+            0.25
+          ],
+          "correct": false,
+          "p_true": 0.004996540552715574,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 0,
+          "actions": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "test_nmse": 3.407
+        }
+      ]
+    },
+    "random": {
+      "summary": {
+        "n_runs": 15,
+        "map_accuracy": 0.8,
+        "p_true_mean": 0.5104,
+        "n_reached_095": 0,
+        "mean_steps_to_095": null,
+        "n_probes_mean": 24.67,
+        "test_nmse_mean": 1.9512
+      },
+      "runs": [
+        {
+          "truth": [
+            1.1,
+            0.1
+          ],
+          "seed": 1000,
+          "strategy": "random",
+          "map_theta": [
+            1.1,
+            0.125
+          ],
+          "correct": false,
+          "p_true": 0.29365718380314343,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 23,
+          "actions": [
+            null,
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ]
+          ],
+          "test_nmse": 1.8241
+        },
+        {
+          "truth": [
+            1.1,
+            0.1
+          ],
+          "seed": 1001,
+          "strategy": "random",
+          "map_theta": [
+            1.1,
+            0.1
+          ],
+          "correct": true,
+          "p_true": 0.4233844305498737,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 27,
+          "actions": [
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -0.5
+            ]
+          ],
+          "test_nmse": 1.8149
+        },
+        {
+          "truth": [
+            1.1,
+            0.1
+          ],
+          "seed": 1002,
+          "strategy": "random",
+          "map_theta": [
+            1.1,
+            0.1
+          ],
+          "correct": true,
+          "p_true": 0.39047547154253237,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 24,
+          "actions": [
+            [
+              0,
+              0.5
+            ],
+            null,
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ]
+          ],
+          "test_nmse": 1.8149
+        },
+        {
+          "truth": [
+            1.4,
+            0.15
+          ],
+          "seed": 1000,
+          "strategy": "random",
+          "map_theta": [
+            1.4,
+            0.15
+          ],
+          "correct": true,
+          "p_true": 0.41601651370192255,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 23,
+          "actions": [
+            null,
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ]
+          ],
+          "test_nmse": 1.9667
+        },
+        {
+          "truth": [
+            1.4,
+            0.15
+          ],
+          "seed": 1001,
+          "strategy": "random",
+          "map_theta": [
+            1.4,
+            0.15
+          ],
+          "correct": true,
+          "p_true": 0.5280179447958431,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 27,
+          "actions": [
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -0.5
+            ]
+          ],
+          "test_nmse": 1.9667
+        },
+        {
+          "truth": [
+            1.4,
+            0.15
+          ],
+          "seed": 1002,
+          "strategy": "random",
+          "map_theta": [
+            1.4,
+            0.15
+          ],
+          "correct": true,
+          "p_true": 0.5755619158028891,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 24,
+          "actions": [
+            [
+              0,
+              0.5
+            ],
+            null,
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ]
+          ],
+          "test_nmse": 1.9667
+        },
+        {
+          "truth": [
+            1.7,
+            0.2
+          ],
+          "seed": 1000,
+          "strategy": "random",
+          "map_theta": [
+            1.7,
+            0.2
+          ],
+          "correct": true,
+          "p_true": 0.48695620715905946,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 23,
+          "actions": [
+            null,
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ]
+          ],
+          "test_nmse": 1.8371
+        },
+        {
+          "truth": [
+            1.7,
+            0.2
+          ],
+          "seed": 1001,
+          "strategy": "random",
+          "map_theta": [
+            1.7,
+            0.2
+          ],
+          "correct": true,
+          "p_true": 0.6213029232273501,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 27,
+          "actions": [
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -0.5
+            ]
+          ],
+          "test_nmse": 1.8371
+        },
+        {
+          "truth": [
+            1.7,
+            0.2
+          ],
+          "seed": 1002,
+          "strategy": "random",
+          "map_theta": [
+            1.7,
+            0.2
+          ],
+          "correct": true,
+          "p_true": 0.7269200313537139,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 24,
+          "actions": [
+            [
+              0,
+              0.5
+            ],
+            null,
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ]
+          ],
+          "test_nmse": 1.8371
+        },
+        {
+          "truth": [
+            1.3,
+            0.25
+          ],
+          "seed": 1000,
+          "strategy": "random",
+          "map_theta": [
+            1.3,
+            0.275
+          ],
+          "correct": false,
+          "p_true": 0.34544487994676915,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 23,
+          "actions": [
+            null,
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ]
+          ],
+          "test_nmse": 1.9101
+        },
+        {
+          "truth": [
+            1.3,
+            0.25
+          ],
+          "seed": 1001,
+          "strategy": "random",
+          "map_theta": [
+            1.3,
+            0.275
+          ],
+          "correct": false,
+          "p_true": 0.3422381626995925,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 27,
+          "actions": [
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -0.5
+            ]
+          ],
+          "test_nmse": 1.9101
+        },
+        {
+          "truth": [
+            1.3,
+            0.25
+          ],
+          "seed": 1002,
+          "strategy": "random",
+          "map_theta": [
+            1.3,
+            0.25
+          ],
+          "correct": true,
+          "p_true": 0.48062032669005794,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 24,
+          "actions": [
+            [
+              0,
+              0.5
+            ],
+            null,
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ]
+          ],
+          "test_nmse": 1.9106
+        },
+        {
+          "truth": [
+            1.9,
+            0.2
+          ],
+          "seed": 1000,
+          "strategy": "random",
+          "map_theta": [
+            1.9,
+            0.2
+          ],
+          "correct": true,
+          "p_true": 0.5014850203524249,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 23,
+          "actions": [
+            null,
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ]
+          ],
+          "test_nmse": 2.2239
+        },
+        {
+          "truth": [
+            1.9,
+            0.2
+          ],
+          "seed": 1001,
+          "strategy": "random",
+          "map_theta": [
+            1.9,
+            0.2
+          ],
+          "correct": true,
+          "p_true": 0.7176289808117842,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 27,
+          "actions": [
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -0.5
+            ]
+          ],
+          "test_nmse": 2.2239
+        },
+        {
+          "truth": [
+            1.9,
+            0.2
+          ],
+          "seed": 1002,
+          "strategy": "random",
+          "map_theta": [
+            1.9,
+            0.2
+          ],
+          "correct": true,
+          "p_true": 0.8066022631438456,
+          "reached_095": false,
+          "steps_to_095": null,
+          "n_probes": 24,
+          "actions": [
+            [
+              0,
+              0.5
+            ],
+            null,
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              0.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            null,
+            [
+              0,
+              0.5
+            ],
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ]
+          ],
+          "test_nmse": 2.2239
+        }
+      ]
+    },
+    "active": {
+      "summary": {
+        "n_runs": 15,
+        "map_accuracy": 1.0,
+        "p_true_mean": 0.999,
+        "n_reached_095": 15,
+        "mean_steps_to_095": 18.73,
+        "n_probes_mean": 28.0,
+        "test_nmse_mean": 1.9506
+      },
+      "runs": [
+        {
+          "truth": [
+            1.1,
+            0.1
+          ],
+          "seed": 1000,
+          "strategy": "active",
+          "map_theta": [
+            1.1,
+            0.1
+          ],
+          "correct": true,
+          "p_true": 0.9989181170985992,
+          "reached_095": true,
+          "steps_to_095": 24,
+          "n_probes": 28,
+          "actions": [
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ]
+          ],
+          "test_nmse": 1.8149
+        },
+        {
+          "truth": [
+            1.1,
+            0.1
+          ],
+          "seed": 1001,
+          "strategy": "active",
+          "map_theta": [
+            1.1,
+            0.1
+          ],
+          "correct": true,
+          "p_true": 0.9995423031469591,
+          "reached_095": true,
+          "steps_to_095": 18,
+          "n_probes": 29,
+          "actions": [
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null
+          ],
+          "test_nmse": 1.8149
+        },
+        {
+          "truth": [
+            1.1,
+            0.1
+          ],
+          "seed": 1002,
+          "strategy": "active",
+          "map_theta": [
+            1.1,
+            0.1
+          ],
+          "correct": true,
+          "p_true": 0.9991919724926834,
+          "reached_095": true,
+          "steps_to_095": 24,
+          "n_probes": 25,
+          "actions": [
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ]
+          ],
+          "test_nmse": 1.8149
+        },
+        {
+          "truth": [
+            1.4,
+            0.15
+          ],
+          "seed": 1000,
+          "strategy": "active",
+          "map_theta": [
+            1.4,
+            0.15
+          ],
+          "correct": true,
+          "p_true": 0.9999724697908781,
+          "reached_095": true,
+          "steps_to_095": 21,
+          "n_probes": 28,
+          "actions": [
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ]
+          ],
+          "test_nmse": 1.9667
+        },
+        {
+          "truth": [
+            1.4,
+            0.15
+          ],
+          "seed": 1001,
+          "strategy": "active",
+          "map_theta": [
+            1.4,
+            0.15
+          ],
+          "correct": true,
+          "p_true": 0.9999993438860643,
+          "reached_095": true,
+          "steps_to_095": 15,
+          "n_probes": 29,
+          "actions": [
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null
+          ],
+          "test_nmse": 1.9667
+        },
+        {
+          "truth": [
+            1.4,
+            0.15
+          ],
+          "seed": 1002,
+          "strategy": "active",
+          "map_theta": [
+            1.4,
+            0.15
+          ],
+          "correct": true,
+          "p_true": 0.999999812766482,
+          "reached_095": true,
+          "steps_to_095": 19,
+          "n_probes": 29,
+          "actions": [
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ]
+          ],
+          "test_nmse": 1.9667
+        },
+        {
+          "truth": [
+            1.7,
+            0.2
+          ],
+          "seed": 1000,
+          "strategy": "active",
+          "map_theta": [
+            1.7,
+            0.2
+          ],
+          "correct": true,
+          "p_true": 0.9999999408541507,
+          "reached_095": true,
+          "steps_to_095": 18,
+          "n_probes": 26,
+          "actions": [
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            null,
+            null,
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ]
+          ],
+          "test_nmse": 1.8371
+        },
+        {
+          "truth": [
+            1.7,
+            0.2
+          ],
+          "seed": 1001,
+          "strategy": "active",
+          "map_theta": [
+            1.7,
+            0.2
+          ],
+          "correct": true,
+          "p_true": 0.999999959594921,
+          "reached_095": true,
+          "steps_to_095": 13,
+          "n_probes": 29,
+          "actions": [
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ]
+          ],
+          "test_nmse": 1.8371
+        },
+        {
+          "truth": [
+            1.7,
+            0.2
+          ],
+          "seed": 1002,
+          "strategy": "active",
+          "map_theta": [
+            1.7,
+            0.2
+          ],
+          "correct": true,
+          "p_true": 0.9999999990412325,
+          "reached_095": true,
+          "steps_to_095": 19,
+          "n_probes": 29,
+          "actions": [
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ]
+          ],
+          "test_nmse": 1.8371
+        },
+        {
+          "truth": [
+            1.3,
+            0.25
+          ],
+          "seed": 1000,
+          "strategy": "active",
+          "map_theta": [
+            1.3,
+            0.25
+          ],
+          "correct": true,
+          "p_true": 0.9906510172975923,
+          "reached_095": true,
+          "steps_to_095": 25,
+          "n_probes": 28,
+          "actions": [
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ]
+          ],
+          "test_nmse": 1.9106
+        },
+        {
+          "truth": [
+            1.3,
+            0.25
+          ],
+          "seed": 1001,
+          "strategy": "active",
+          "map_theta": [
+            1.3,
+            0.25
+          ],
+          "correct": true,
+          "p_true": 0.9973015292098191,
+          "reached_095": true,
+          "steps_to_095": 21,
+          "n_probes": 27,
+          "actions": [
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            null,
+            null,
+            null,
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ]
+          ],
+          "test_nmse": 1.9106
+        },
+        {
+          "truth": [
+            1.3,
+            0.25
+          ],
+          "seed": 1002,
+          "strategy": "active",
+          "map_theta": [
+            1.3,
+            0.25
+          ],
+          "correct": true,
+          "p_true": 0.9993130751665311,
+          "reached_095": true,
+          "steps_to_095": 24,
+          "n_probes": 29,
+          "actions": [
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ]
+          ],
+          "test_nmse": 1.9106
+        },
+        {
+          "truth": [
+            1.9,
+            0.2
+          ],
+          "seed": 1000,
+          "strategy": "active",
+          "map_theta": [
+            1.9,
+            0.2
+          ],
+          "correct": true,
+          "p_true": 0.9999999942082873,
+          "reached_095": true,
+          "steps_to_095": 12,
+          "n_probes": 29,
+          "actions": [
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ]
+          ],
+          "test_nmse": 2.2239
+        },
+        {
+          "truth": [
+            1.9,
+            0.2
+          ],
+          "seed": 1001,
+          "strategy": "active",
+          "map_theta": [
+            1.9,
+            0.2
+          ],
+          "correct": true,
+          "p_true": 0.9999999998657474,
+          "reached_095": true,
+          "steps_to_095": 12,
+          "n_probes": 29,
+          "actions": [
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ]
+          ],
+          "test_nmse": 2.2239
+        },
+        {
+          "truth": [
+            1.9,
+            0.2
+          ],
+          "seed": 1002,
+          "strategy": "active",
+          "map_theta": [
+            1.9,
+            0.2
+          ],
+          "correct": true,
+          "p_true": 0.999999999999984,
+          "reached_095": true,
+          "steps_to_095": 16,
+          "n_probes": 26,
+          "actions": [
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              -1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ],
+            [
+              0,
+              1.0
+            ]
+          ],
+          "test_nmse": 2.2239
+        }
+      ]
+    }
+  },
+  "exploratory_B15": {
+    "passive": {
+      "n_runs": 15,
+      "map_accuracy": 0.0667,
+      "p_true_mean": 0.0278,
+      "n_reached_095": 0,
+      "mean_steps_to_095": null,
+      "n_probes_mean": 0.0
+    },
+    "random": {
+      "n_runs": 15,
+      "map_accuracy": 0.0667,
+      "p_true_mean": 0.2615,
+      "n_reached_095": 0,
+      "mean_steps_to_095": null,
+      "n_probes_mean": 12.67
+    },
+    "active": {
+      "n_runs": 15,
+      "map_accuracy": 0.5333,
+      "p_true_mean": 0.6071,
+      "n_reached_095": 4,
+      "mean_steps_to_095": 13.0,
+      "n_probes_mean": 13.2
+    }
+  },
+  "total_seconds": 50.2
+}

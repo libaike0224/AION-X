@@ -1,0 +1,359 @@
+{
+  "milestone": "AX-MATH-00.18",
+  "generated_at": "2026-12-27 10:23:46 UTC+08:00",
+  "all_passed": true,
+  "duration_seconds": 138.1,
+  "manifest_sha256": "feec039d2d03c84d3bf9368bc3b8db97f5a935dfcdeb84534f65e03b80207fa2",
+  "checks": {
+    "C1_pytest": {
+      "passed": true,
+      "detail": "248 passed / 0 failed"
+    },
+    "C2_H18a_l1_bitwise": {
+      "passed": true,
+      "detail": {
+        "n_checks": 216,
+        "bad": []
+      }
+    },
+    "C3_H18b_c3_p1_lag2_fp_removed": {
+      "passed": true,
+      "detail": {
+        "n_seeds": 20,
+        "bad": [],
+        "fp_counts": {
+          "[1, 6, 6]": 15,
+          "[1, 7, 7]": 14
+        },
+        "confounded_fp_counts": {}
+      }
+    },
+    "C4_H18c_c3_improves": {
+      "passed": true,
+      "detail": {
+        "clauses": {
+          "c3_pooled_mean_f1_main_gt_prev": true,
+          "c3_pooled_steps_le_14800": true
+        },
+        "c3_main": 0.9618496026390764,
+        "c3_prev": 0.9415337482490885,
+        "c3_main_dev": 0.961379142300195,
+        "c3_main_holdout": 0.9623200629779577,
+        "c3_prev_dev": 0.9407371749156089,
+        "c3_prev_holdout": 0.9423303215825681,
+        "c3_inter": 13.958333333333332,
+        "c3_steps": 14391.666666666668
+      }
+    },
+    "C5_H18d_remaining_boundary": {
+      "passed": true,
+      "detail": {
+        "dev": [
+          {
+            "phase": "P1",
+            "mean_f1": 0.9464574898785426,
+            "perfect": 0,
+            "n": 12
+          },
+          {
+            "phase": "P3",
+            "mean_f1": 0.9398166891587945,
+            "perfect": 0,
+            "n": 12
+          }
+        ],
+        "holdout": [
+          {
+            "phase": "P1",
+            "mean_f1": 0.9449983130904184,
+            "perfect": 0,
+            "n": 8
+          },
+          {
+            "phase": "P3",
+            "mean_f1": 0.9419618758434548,
+            "perfect": 0,
+            "n": 8
+          }
+        ]
+      }
+    },
+    "C6_mutation_audit": {
+      "passed": true,
+      "detail": {
+        "manifest": "feec039d2d03c84d3bf9368bc3b8db97f5a935dfcdeb84534f65e03b80207fa2",
+        "mutation": {
+          "caught": {
+            "M87": true,
+            "M88": true,
+            "M89": true,
+            "M90": true,
+            "M91": true,
+            "M92": true,
+            "M93": true,
+            "M94": true,
+            "M95": true,
+            "M96": true,
+            "M97": true
+          },
+          "mutations_total": 97,
+          "mutations_caught": 97,
+          "all_caught": true,
+          "baseline_passed": true
+        }
+      }
+    },
+    "C7_reproducibility": {
+      "passed": true,
+      "detail": {
+        "101": true,
+        "201": true,
+        "all_equal": true
+      },
+      "clauses": {
+        "repro_c2_canon_101_201": true,
+        "report_has_h18d_boundary_and_negative": true,
+        "acceptance_all_passed_true": true
+      }
+    }
+  },
+  "h18": {
+    "H18a_l1_bitwise_no_regression": true,
+    "H18a_bad": [],
+    "H18a_n_checks": 216,
+    "H18b_c3_p1_confounded_lag2_removed": true,
+    "H18b_bad": [],
+    "H18b_n_seeds": 20,
+    "H18b_p1_fp_counts": {
+      "[1, 6, 6]": 15,
+      "[1, 7, 7]": 14
+    },
+    "H18b_p1_confounded_fp_counts": {},
+    "H18c_c3_improves_over_prev": true,
+    "H18c_clauses": {
+      "c3_pooled_mean_f1_main_gt_prev": true,
+      "c3_pooled_steps_le_14800": true
+    },
+    "H18c_detail": {
+      "c3_main": 0.9618496026390764,
+      "c3_prev": 0.9415337482490885,
+      "c3_main_dev": 0.961379142300195,
+      "c3_main_holdout": 0.9623200629779577,
+      "c3_prev_dev": 0.9407371749156089,
+      "c3_prev_holdout": 0.9423303215825681,
+      "c3_inter": 13.958333333333332,
+      "c3_steps": 14391.666666666668
+    },
+    "H18d_remaining_boundary": true,
+    "H18d_detail": {
+      "dev": [
+        {
+          "phase": "P1",
+          "mean_f1": 0.9464574898785426,
+          "perfect": 0,
+          "n": 12
+        },
+        {
+          "phase": "P3",
+          "mean_f1": 0.9398166891587945,
+          "perfect": 0,
+          "n": 12
+        }
+      ],
+      "holdout": [
+        {
+          "phase": "P1",
+          "mean_f1": 0.9449983130904184,
+          "perfect": 0,
+          "n": 8
+        },
+        {
+          "phase": "P3",
+          "mean_f1": 0.9419618758434548,
+          "perfect": 0,
+          "n": 8
+        }
+      ]
+    },
+    "verdict": "H18a ✅ 支持（C1/C2 dev+holdout 主臂与 00.17 主臂逐阶段记录全同、全 F1=1.0；检查 216 项，违例 0）；H18b ✅ 支持（C3 P1 dev+holdout 20 种子 FP 仅自环 6←6/7←7，伪 6←5/7←5 出现 0 次）；H18c ✅ 支持（C3 pooled 主臂 0.9618 > 00.17 主臂 0.9415；步数 14391.7 ≤ 14800）；H18d ✅ 支持（C3 剩余边界：dev/holdout 均存在阶段 mean F1<0.99 且 perfect<分母）"
+  },
+  "edge_stats_c3": {
+    "dev": [
+      {
+        "phase": "P1",
+        "kind": "FP",
+        "edge": [
+          1,
+          6,
+          6
+        ],
+        "count": 10,
+        "of": 12
+      },
+      {
+        "phase": "P3",
+        "kind": "FN",
+        "edge": [
+          1,
+          6,
+          4
+        ],
+        "count": 10,
+        "of": 12
+      },
+      {
+        "phase": "P3",
+        "kind": "FP",
+        "edge": [
+          1,
+          6,
+          6
+        ],
+        "count": 10,
+        "of": 12
+      },
+      {
+        "phase": "P1",
+        "kind": "FP",
+        "edge": [
+          1,
+          7,
+          7
+        ],
+        "count": 8,
+        "of": 12
+      },
+      {
+        "phase": "P1",
+        "kind": "FN",
+        "edge": [
+          1,
+          7,
+          4
+        ],
+        "count": 7,
+        "of": 12
+      },
+      {
+        "phase": "P3",
+        "kind": "FP",
+        "edge": [
+          1,
+          7,
+          7
+        ],
+        "count": 7,
+        "of": 12
+      },
+      {
+        "phase": "P2",
+        "kind": "FP",
+        "edge": [
+          1,
+          1,
+          1
+        ],
+        "count": 1,
+        "of": 12
+      },
+      {
+        "phase": "P3",
+        "kind": "FP",
+        "edge": [
+          1,
+          5,
+          5
+        ],
+        "count": 1,
+        "of": 12
+      }
+    ],
+    "holdout": [
+      {
+        "phase": "P3",
+        "kind": "FP",
+        "edge": [
+          1,
+          7,
+          7
+        ],
+        "count": 7,
+        "of": 8
+      },
+      {
+        "phase": "P1",
+        "kind": "FN",
+        "edge": [
+          1,
+          7,
+          4
+        ],
+        "count": 6,
+        "of": 8
+      },
+      {
+        "phase": "P1",
+        "kind": "FP",
+        "edge": [
+          1,
+          7,
+          7
+        ],
+        "count": 6,
+        "of": 8
+      },
+      {
+        "phase": "P3",
+        "kind": "FN",
+        "edge": [
+          1,
+          6,
+          4
+        ],
+        "count": 6,
+        "of": 8
+      },
+      {
+        "phase": "P1",
+        "kind": "FP",
+        "edge": [
+          1,
+          6,
+          6
+        ],
+        "count": 5,
+        "of": 8
+      },
+      {
+        "phase": "P3",
+        "kind": "FP",
+        "edge": [
+          1,
+          6,
+          6
+        ],
+        "count": 5,
+        "of": 8
+      }
+    ]
+  },
+  "constants": {
+    "AUDIT_T": 3.9,
+    "AUDIT_THRESHOLD": 10.0,
+    "AC_THRESHOLD": 0.15,
+    "CC_THRESHOLD": 0.15,
+    "AC_TAU": 0.2
+  },
+  "hypotheses": {
+    "H18a": true,
+    "H18b": true,
+    "H18c": true,
+    "H18d": true
+  },
+  "notes": [
+    "按预注册判据原样判定，未改阈值/判据",
+    "研究假设：H18a ✅ 支持（C1/C2 dev+holdout 主臂与 00.17 主臂逐阶段记录全同、全 F1=1.0；检查 216 项，违例 0）；H18b ✅ 支持（C3 P1 dev+holdout 20 种子 FP 仅自环 6←6/7←7，伪 6←5/7←5 出现 0 次）；H18c ✅ 支持（C3 pooled 主臂 0.9618 > 00.17 主臂 0.9415；步数 14391.7 ≤ 14800）；H18d ✅ 支持（C3 剩余边界：dev/holdout 均存在阶段 mean F1<0.99 且 perfect<分母）",
+    "协议 §6 公开披露：设计探索仅用 canon 101/201/301；dev 130001..131101、holdout 140001..147001 协议冻结前从未运行",
+    "C3 负结果（协议预注册 H18d 剩余边界）：被动 lag2 自环 6←6/7←7（审计无 self 通道）+ 真 lag2 边漏检 7←4（P1）/6←4（P3）（功率边界与审计列覆盖），见报告 §7"
+  ]
+}

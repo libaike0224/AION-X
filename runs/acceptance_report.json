@@ -1,0 +1,120 @@
+{
+  "milestone": "AX-MATH-00.1",
+  "generated_at": "2026-12-26 12:12:23 UTC+08:00",
+  "all_passed": true,
+  "duration_seconds": 3.950046,
+  "python": "3.12.11",
+  "numpy": "1.26.4",
+  "platform": "Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35",
+  "manifest_sha256": "e4f1100b6d0220fcf92248e1bf75f396a8b14fcff5788dec0a37e6b63e9a315a",
+  "checks": {
+    "unit_and_system_tests": {
+      "passed": true,
+      "returncode": 0,
+      "n_passed": 53,
+      "n_failed": 0,
+      "summary": "53 passed in 1.60s",
+      "raw_log": "runs/pytest_last_run.txt"
+    },
+    "switching": {
+      "passed": true,
+      "time_switch_at_step": 100,
+      "params_switched": true,
+      "state_jump_norm": 0.008942331588978896,
+      "post_switch_dynamics_exact": true,
+      "threshold_switch_expected_step": 57,
+      "threshold_switch_exact": true
+    },
+    "integrator_convergence": {
+      "passed": true,
+      "table": [
+        {
+          "dt": 0.04,
+          "abs_error": 2.39766301817743e-07
+        },
+        {
+          "dt": 0.02,
+          "abs_error": 1.4867427684350824e-08
+        },
+        {
+          "dt": 0.01,
+          "abs_error": 9.255032321208282e-10
+        },
+        {
+          "dt": 0.005,
+          "abs_error": 5.7727365614208373e-11
+        }
+      ],
+      "estimated_order": [
+        4.0114019445286075,
+        4.005773219784017,
+        4.002910733770771
+      ]
+    },
+    "energy_stability": {
+      "passed": true,
+      "oscillator_energy_monotone": true,
+      "pendulum_energy_drift": 6.962455056935823e-10
+    },
+    "reproducibility": {
+      "passed": true,
+      "detail": {
+        "oscillator": {
+          "same_seed_equal": true,
+          "different_seed_differs": true,
+          "sha256": "f34358a2d4bb013a..."
+        },
+        "lorenz": {
+          "same_seed_equal": true,
+          "different_seed_differs": true,
+          "sha256": "6e8e7b75409263bc..."
+        },
+        "pendulum": {
+          "same_seed_equal": true,
+          "different_seed_differs": true,
+          "sha256": "f0443435f2540d4d..."
+        },
+        "switching_reproducible": true
+      }
+    },
+    "leakage": {
+      "passed": true,
+      "detail": {
+        "oscillator": {
+          "obs_fields_ok": true,
+          "spec_keys_ok": true,
+          "hidden_values_absent": true,
+          "obs_dim_ok": true,
+          "view_slots_ok": true
+        },
+        "lorenz": {
+          "obs_fields_ok": true,
+          "spec_keys_ok": true,
+          "hidden_values_absent": true,
+          "obs_dim_ok": true,
+          "view_slots_ok": true
+        },
+        "pendulum": {
+          "obs_fields_ok": true,
+          "spec_keys_ok": true,
+          "hidden_values_absent": true,
+          "obs_dim_ok": true,
+          "view_slots_ok": true
+        }
+      }
+    },
+    "long_run": {
+      "passed": true,
+      "detail": {
+        "oscillator_20000_steps_finite": true,
+        "lorenz_10000_steps_max_abs_state": 45.42542486442064,
+        "pendulum_20000_steps_ok": true
+      }
+    },
+    "lorenz_bounded": {
+      "passed": true,
+      "finite": true,
+      "max_abs_state": 45.42542486442064
+    }
+  }
+}

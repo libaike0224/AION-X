@@ -1,0 +1,195 @@
+{
+  "milestone": "AX-MATH-00.11",
+  "generated_at": "2026-12-27 01:20:01 UTC+08:00",
+  "all_passed": true,
+  "duration_seconds": 23.7,
+  "manifest_sha256": "94be34de0c3f28e27c746e91e6732a47c9814720000309e7babb8d5bb9191827",
+  "checks": {
+    "C1_pytest": {
+      "passed": true,
+      "detail": "169 passed / 0 failed"
+    },
+    "C2_fairness": {
+      "passed": true,
+      "detail": {
+        "constants": true,
+        "ledger_ok": true,
+        "oracle_total": 14400,
+        "stream_total": 14800,
+        "stream_steps": {
+          "ORACLE_CTAA:P1": 4800,
+          "ORACLE_CTAA:P2": 4800,
+          "ORACLE_CTAA:P3": 4800,
+          "STREAM_CTAA:P1": 4800,
+          "STREAM_CTAA:P2": 5000,
+          "STREAM_CTAA:P3": 5000
+        },
+        "stream_episodes": {
+          "ORACLE_CTAA:P1": 24,
+          "ORACLE_CTAA:P2": 24,
+          "ORACLE_CTAA:P3": 24,
+          "STREAM_CTAA:P1": 24,
+          "STREAM_CTAA:P2": 25,
+          "STREAM_CTAA:P3": 25
+        }
+      }
+    },
+    "C3_mechanism_real": {
+      "passed": true,
+      "detail": {
+        "detections": {
+          "101": {
+            "P2": 47,
+            "P3": 1
+          },
+          "201": {
+            "P2": 52,
+            "P3": 8
+          },
+          "301": {
+            "P2": 25,
+            "P3": 3
+          }
+        },
+        "monitor": {
+          "101": {
+            "P1": {
+              "alarms": 0,
+              "max_abs_z": 0.4673
+            },
+            "P2": {
+              "alarms": 0,
+              "max_abs_z": 0.144
+            },
+            "P3": {
+              "alarms": 0,
+              "max_abs_z": 0.4244
+            }
+          },
+          "201": {
+            "P1": {
+              "alarms": 0,
+              "max_abs_z": 0.4438
+            },
+            "P2": {
+              "alarms": 0,
+              "max_abs_z": 0.1602
+            },
+            "P3": {
+              "alarms": 0,
+              "max_abs_z": 0.3766
+            }
+          },
+          "301": {
+            "P1": {
+              "alarms": 0,
+              "max_abs_z": 0.4448
+            },
+            "P2": {
+              "alarms": 0,
+              "max_abs_z": 0.1587
+            },
+            "P3": {
+              "alarms": 0,
+              "max_abs_z": 0.4459
+            }
+          }
+        },
+        "decisions": {
+          "101": [
+            true,
+            false,
+            true
+          ],
+          "201": [
+            true,
+            false,
+            true
+          ],
+          "301": [
+            true,
+            false,
+            true
+          ]
+        },
+        "stream_perfect": true,
+        "oracle_perfect": true,
+        "noadapt_fails": true,
+        "gap_ok": true,
+        "gaps_stream_minus_noadapt": {
+          "P1": 0.0,
+          "P2": 0.2,
+          "P3": 0.1333
+        },
+        "cross_00_10": {
+          "ORACLE==00.10 TRIGGERED (3 seeds × 3 phases)": true,
+          "all_ok": true,
+          "n_checks": 9
+        }
+      }
+    },
+    "C4_reproducibility": {
+      "passed": true,
+      "detail": {
+        "pipeline_bitwise_equal": true
+      }
+    },
+    "C5_no_leakage": {
+      "passed": true,
+      "detail": "tests/unit/test_online_change.py::test_detector_constants_and_signature"
+    },
+    "C6_numeric_health": {
+      "passed": true,
+      "detail": {
+        "nonfinite": []
+      }
+    },
+    "C7_authenticity": {
+      "passed": true,
+      "detail": {
+        "manifest": "94be34de0c3f28e27c746e91e6732a47c9814720000309e7babb8d5bb9191827",
+        "mutation": {
+          "caught": {
+            "M42": true,
+            "M43": true,
+            "M44": true,
+            "M45": true
+          },
+          "mutations_total": 45,
+          "all_caught": true
+        }
+      }
+    }
+  },
+  "h11": {
+    "H11a_detector_accurate_no_false_alarm": true,
+    "H11b_stream_recovers_structure": true,
+    "H11c_stream_cost_bounded": true,
+    "H11d_ablation_no_adapt_fails": true,
+    "H11e_oracle_matches_00_10": true,
+    "supported": true,
+    "verdict": "支持 H11：在线检测器在两次切换上无先验地准确报警、平稳流零误报，流式闭环在等干预预算下三阶段精确恢复，代价仅 +1 条回合/切换",
+    "means_f1": {
+      "ORACLE_CTAA": {
+        "P1": 1.0,
+        "P2": 1.0,
+        "P3": 1.0
+      },
+      "STREAM_CTAA": {
+        "P1": 1.0,
+        "P2": 1.0,
+        "P3": 1.0
+      },
+      "NO_ADAPT": {
+        "P1": 1.0,
+        "P2": 0.8,
+        "P3": 0.8667
+      }
+    },
+    "gaps_stream_minus_noadapt": {
+      "P1": 0.0,
+      "P2": 0.2,
+      "P3": 0.1333
+    }
+  }
+}

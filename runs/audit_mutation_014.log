@@ -1,0 +1,65 @@
+[baseline] rc=0 summary=194 passed in 37.82s
+[M01] caught=True | 3 failed, 191 passed in 74.37s (0:01:14) | 时间切换判断差一步（>= 改成 >）
+[M02] caught=True | 1 failed, 193 passed in 64.84s (0:01:04) | 切换时把状态重置回初值（破坏状态连续性）
+[M03] caught=True | 9 failed, 185 passed in 28.52s | 噪声 RNG 不再用种子初始化（破坏可重复性）
+[M04] caught=True | 6 failed, 188 passed in 36.07s | 把隐藏参数塞进 public_spec（泄漏）
+[M05] caught=True | 10 failed, 184 passed in 80.34s (0:01:20) | 观测返回全部真实状态（破坏部分可观测）
+[M06] caught=True | 2 failed, 192 passed in 57.51s | do-干预被静默忽略
+[M07] caught=True | 5 failed, 189 passed in 28.69s | RK4 权重写错（k4 系数 1 改 2）
+[M08] caught=True | 7 failed, 187 passed in 28.34s | 阻尼振子恢复力符号写反（动力学错误）
+[M09] caught=True | 1 failed, 193 passed in 28.42s | 阈值切换的期望步数差一步（off-by-one）
+[M10] caught=True | 3 failed, 191 passed in 28.27s | 观测噪声不再注入
+[M11] caught=True | 1 failed, 193 passed in 28.17s | AR 滞后窗口错位一格（用未来/错位数据当特征）
+[M12] caught=True | 4 failed, 190 passed in 28.53s | persistence 偷看真值：P[1:] = Y[1:]（look-ahead 泄漏）
+[M13] caught=True | 2 failed, 192 passed in 28.50s | NMSE 被伪造缩小一半（虚报成绩）
+[M14] caught=True | 1 failed, 193 passed in 28.56s | GRU 忽略传入的 seed（写死 0）
+[M15] caught=True | 3 failed, 191 passed in 28.55s | 掩码不生效：_sync_mask 被架空，递归权重不受关系图约束
+[M16] caught=True | 2 failed, 192 passed in 28.41s | grow 不经验证门控：无条件接受
+[M17] caught=True | 2 failed, 192 passed in 28.86s | prune 不经验证门控：无条件接受
+[M18] caught=True | 2 failed, 192 passed in 28.79s | 回滚不恢复 mask：被拒编辑留在关系图里
+[M19] caught=True | 1 failed, 193 passed in 26.79s | 主动策略从不施加干预（choose_action 被绕过，等同 passive）
+[M20] caught=True | 4 failed, 190 passed in 27.83s | 似然更新符号写反（残差越大反而越可信）
+[M21] caught=True | 3 failed, 191 passed in 28.91s | 预测丢弃 do 覆盖语义（与 env.step 的 do 不一致）
+[M22] caught=True | 4 failed, 190 passed in 28.53s | MAP 取后验最小而不是最大
+[M23] caught=True | 1 failed, 193 passed in 28.56s | always_probe 退化成 passive（不干预）
+[M24] caught=True | 1 failed, 193 passed in 28.43s | fixed_cycle_pm 不再交替（恒定 −1.0）
+[M25] caught=True | 1 failed, 193 passed in 28.27s | 延迟环错位：ring = [h] + ring[1:]（丢旧状态，延迟支路失效）
+[M26] caught=True | 3 failed, 191 passed in 28.39s | 稀疏惩罚恒为 0（门控不再被压）
+[M27] caught=True | 1 failed, 193 passed in 28.35s | forward 里忽略门控：W = self.A（g 不参与计算）
+[M28] caught=True | 19 failed, 175 passed in 33.40s | BIC 去掉复杂度惩罚（k·log n → 0，纯噪声也会长出边）
+[M29] caught=True | 12 failed, 182 passed in 27.92s | 结构搜索只能加边、不能删边（反例检验失效）
+[M30] caught=True | 5 failed, 189 passed in 28.40s | 重估权重时忽略结构掩码（全连接权重泄漏进预测）
+[M31] caught=True | 16 failed, 178 passed in 28.10s | 干预审计不跳过目标==源（自环方程被 do 覆盖破坏后被错误清掉）
+[M32] caught=True | 17 failed, 177 passed in 29.49s | 审计判定恒为支持（ΔBIC 阈值被忽略，伪边删不掉）
+[M33] caught=True | 20 failed, 174 passed in 28.23s | 残差自相关退化成自相关（恒 1，节点排序失效）
+[M34] caught=True | 10 failed, 184 passed in 28.48s | 预算账本步数多算一步（len(ep) 当步数，+1）
+[M35] caught=True | 10 failed, 184 passed in 28.37s | 总步数只取第一条回合（忽略其余回合）
+[M36] caught=True | 9 failed, 185 passed in 28.84s | 账本把回合数当步数记账
+[M37] caught=True | 1 failed, 193 passed in 28.32s | P24 臂退化成只有 16 条被动回合（等预算对照失真）
+[M38] caught=True | 19 failed, 175 passed in 28.67s | 触发门判断写反（≥ 改成 <，该审的不审、不该审的乱审）
+[M39] caught=True | 5 failed, 189 passed in 28.70s | 触发门永不审计（audit 分支被禁用，退化成纯被动）
+[M40] caught=True | 9 failed, 179 passed, 6 errors in 20.45s | 触发后忽略审计结果（直接沿用被动临时结构）
+[M41] caught=True | 7 failed, 181 passed, 6 errors in 23.14s | P3 的混杂被关掉（ρ 设 0，切换流失去混杂重开）
+[M42] caught=True | 5 failed, 183 passed, 6 errors in 23.43s | 切换检测只用单侧上升（z > h，漏掉 P1→P2 下降型切换）
+[M43] caught=True | 5 failed, 183 passed, 6 errors in 23.01s | 检测统计量恒为 0（EWMA 比值被架空，切换永远检测不到）
+[M44] caught=True | 3 failed, 191 passed in 39.09s | EWMA 不再平滑（直接用当前一步损失，平稳期误报）
+[M45] caught=True | 1 failed, 193 passed in 28.38s | 流式切换步数账忘算检测所在回合（虚报 0 检测开销）
+[M46] caught=True | 12 failed, 182 passed in 28.19s | RCS 去掉覆盖项（只留风险项 → 漏边列永远选不到）
+[M47] caught=True | 9 failed, 185 passed in 28.16s | 覆盖项不再要求源节点干净（被混杂节点的空列也拿覆盖分，挤掉漏边列）
+[M48] caught=True | 5 failed, 189 passed in 28.64s | 风险项去掉混杂加权（1 + ac/AC_TAU 退化为 1）
+[M49] caught=True | 11 failed, 183 passed in 28.28s | 选题不排除已选节点（同一条列可被重复探测，预算作废）
+[M50] caught=True | 13 failed, 181 passed in 28.56s | 自环被当成交叉出边计入风险与覆盖（探测不到的自环占掉预算）
+[M51] caught=True | 3 failed, 191 passed in 28.68s | RCS 选题方向反了：选最低分而不是最高分的源列（预算 2 选到无信息列）
+[M52] caught=True | 9 failed, 185 passed in 28.23s | 残差自相关门取反（门开走被动分支、门关走干预分支）
+[M53] caught=True | 2 failed, 192 passed in 28.47s | 门关时忽略追加的 8 条被动回合（只拟合 16 条窗口）
+[M54] caught=True | 6 failed, 188 passed in 28.61s | 门开后无视 picks，仍然把全部 D 个源列都审计（预算名存实亡）
+[M55] caught=True | 6 failed, 188 passed in 29.07s | n_intervention 记账谎报成全量节点数（成本账本失真）
+[M56] caught=True | 4 failed, 190 passed in 28.47s | 全节点审计对照臂退化：只看前 2 列（预算 D 的等价性破坏）
+[M57] caught=True | 5 failed, 189 passed in 28.50s | ABP 停止判据恒真：第一轮之后永远不复核、不扩张（退化成 00.13 的固定 B=2，G3 缺边不恢复）
+[M58] caught=True | 5 failed, 189 passed in 28.67s | ABP 停止判据恒假：认证通过也一律扩张（H8 上多花钱、退化成全干净列审计）
+[M59] caught=True | 4 failed, 190 passed in 28.48s | 扩张集合不再过滤干净源列（把被潜变量混杂的 6/7 列也补审，预算与'只审干净列'语义被破坏）
+[M60] caught=True | 4 failed, 190 passed in 28.11s | 扩张轮审计结果不合并回结构（S_final 停留在第一轮 S1，扩张白花钱）
+[M61] caught=True | 4 failed, 190 passed in 28.22s | 扩张轮的补审列不计入 picks/账本（n_intervention 只报第一轮 2 条，成本失真）
+[M62] caught=True | 5 failed, 189 passed in 28.45s | 停止判据只看第一个混杂目标（其余 T_high 目标没有干净父边也算认证通过 → 提前停）
+
+写入: /home/user/Doubao/chats/38461958762286850/AION-X/runs/audit_mutation_report.md

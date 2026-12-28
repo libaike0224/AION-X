@@ -1,0 +1,44 @@
+[baseline] rc=0 summary=163 passed in 30.32s
+[M01] caught=True | 3 failed, 160 passed in 31.17s | 时间切换判断差一步（>= 改成 >）
+[M02] caught=True | 1 failed, 162 passed in 30.92s | 切换时把状态重置回初值（破坏状态连续性）
+[M03] caught=True | 9 failed, 154 passed in 30.19s | 噪声 RNG 不再用种子初始化（破坏可重复性）
+[M04] caught=True | 6 failed, 157 passed in 30.26s | 把隐藏参数塞进 public_spec（泄漏）
+[M05] caught=True | 10 failed, 153 passed in 30.84s | 观测返回全部真实状态（破坏部分可观测）
+[M06] caught=True | 2 failed, 161 passed in 30.90s | do-干预被静默忽略
+[M07] caught=True | 5 failed, 158 passed in 30.35s | RK4 权重写错（k4 系数 1 改 2）
+[M08] caught=True | 7 failed, 156 passed in 30.45s | 阻尼振子恢复力符号写反（动力学错误）
+[M09] caught=True | 1 failed, 162 passed in 30.55s | 阈值切换的期望步数差一步（off-by-one）
+[M10] caught=True | 3 failed, 160 passed in 30.17s | 观测噪声不再注入
+[M11] caught=True | 1 failed, 162 passed in 30.38s | AR 滞后窗口错位一格（用未来/错位数据当特征）
+[M12] caught=True | 4 failed, 159 passed in 30.18s | persistence 偷看真值：P[1:] = Y[1:]（look-ahead 泄漏）
+[M13] caught=True | 2 failed, 161 passed in 30.79s | NMSE 被伪造缩小一半（虚报成绩）
+[M14] caught=True | 1 failed, 162 passed in 30.51s | GRU 忽略传入的 seed（写死 0）
+[M15] caught=True | 3 failed, 160 passed in 30.63s | 掩码不生效：_sync_mask 被架空，递归权重不受关系图约束
+[M16] caught=True | 2 failed, 161 passed in 30.65s | grow 不经验证门控：无条件接受
+[M17] caught=True | 2 failed, 161 passed in 30.22s | prune 不经验证门控：无条件接受
+[M18] caught=True | 2 failed, 161 passed in 30.87s | 回滚不恢复 mask：被拒编辑留在关系图里
+[M19] caught=True | 1 failed, 162 passed in 28.79s | 主动策略从不施加干预（choose_action 被绕过，等同 passive）
+[M20] caught=True | 4 failed, 159 passed in 30.65s | 似然更新符号写反（残差越大反而越可信）
+[M21] caught=True | 3 failed, 160 passed in 30.14s | 预测丢弃 do 覆盖语义（与 env.step 的 do 不一致）
+[M22] caught=True | 4 failed, 159 passed in 30.82s | MAP 取后验最小而不是最大
+[M23] caught=True | 1 failed, 162 passed in 30.84s | always_probe 退化成 passive（不干预）
+[M24] caught=True | 1 failed, 162 passed in 30.50s | fixed_cycle_pm 不再交替（恒定 −1.0）
+[M25] caught=True | 1 failed, 162 passed in 30.33s | 延迟环错位：ring = [h] + ring[1:]（丢旧状态，延迟支路失效）
+[M26] caught=True | 3 failed, 160 passed in 30.31s | 稀疏惩罚恒为 0（门控不再被压）
+[M27] caught=True | 1 failed, 162 passed in 31.65s | forward 里忽略门控：W = self.A（g 不参与计算）
+[M28] caught=True | 7 failed, 156 passed in 33.82s | BIC 去掉复杂度惩罚（k·log n → 0，纯噪声也会长出边）
+[M29] caught=True | 3 failed, 160 passed in 31.40s | 结构搜索只能加边、不能删边（反例检验失效）
+[M30] caught=True | 5 failed, 158 passed in 31.12s | 重估权重时忽略结构掩码（全连接权重泄漏进预测）
+[M31] caught=True | 6 failed, 157 passed in 30.88s | 干预审计不跳过目标==源（自环方程被 do 覆盖破坏后被错误清掉）
+[M32] caught=True | 5 failed, 158 passed in 31.70s | 审计判定恒为支持（ΔBIC 阈值被忽略，伪边删不掉）
+[M33] caught=True | 6 failed, 157 passed in 30.37s | 残差自相关退化成自相关（恒 1，节点排序失效）
+[M34] caught=True | 6 failed, 157 passed in 30.03s | 预算账本步数多算一步（len(ep) 当步数，+1）
+[M35] caught=True | 6 failed, 157 passed in 30.78s | 总步数只取第一条回合（忽略其余回合）
+[M36] caught=True | 5 failed, 158 passed in 30.70s | 账本把回合数当步数记账
+[M37] caught=True | 1 failed, 162 passed in 30.73s | P24 臂退化成只有 16 条被动回合（等预算对照失真）
+[M38] caught=True | 4 failed, 159 passed in 30.45s | 触发门判断写反（≥ 改成 <，该审的不审、不该审的乱审）
+[M39] caught=True | 2 failed, 161 passed in 30.71s | 触发门永不审计（audit 分支被禁用，退化成纯被动）
+[M40] caught=True | 4 failed, 159 passed in 30.87s | 触发后忽略审计结果（直接沿用被动临时结构）
+[M41] caught=True | 2 failed, 161 passed in 30.89s | P3 的混杂被关掉（ρ 设 0，切换流失去混杂重开）
+
+写入: /home/user/Doubao/chats/38461958762286850/AION-X/runs/audit_mutation_report.md

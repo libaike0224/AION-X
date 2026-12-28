@@ -1,0 +1,77 @@
+===== C1 (双混杂对 + D=12 + 4 阶段（混杂 开/关/开/关）) =====
+  -- canon (n=3) --
+    NO_ADAPT          P1: 1.0000 (perfect 3/3) | P2: 0.8261 (perfect 0/3) | P3: 0.8696 (perfect 0/3) | P4: 0.9130 (perfect 0/3) | inter=0.0 steps=0
+    STREAM_CTAA       P1: 1.0000 (perfect 3/3) | P2: 1.0000 (perfect 3/3) | P3: 1.0000 (perfect 3/3) | P4: 0.9790 (perfect 1/3) | inter=24.0 steps=21400
+    STREAM_ABP2_EFP_GATE2 P1: 1.0000 (perfect 3/3) | P2: 1.0000 (perfect 3/3) | P3: 1.0000 (perfect 3/3) | P4: 1.0000 (perfect 3/3) | inter=19.0 steps=20400
+    STREAM_ABP2_EFP_GATE2_AUD2 P1: 1.0000 (perfect 3/3) | P2: 1.0000 (perfect 3/3) | P3: 1.0000 (perfect 3/3) | P4: 1.0000 (perfect 3/3) | inter=19.0 steps=20400
+    STREAM_ABP2_EFP_GATE2_AUD3 P1: 1.0000 (perfect 3/3) | P2: 1.0000 (perfect 3/3) | P3: 1.0000 (perfect 3/3) | P4: 1.0000 (perfect 3/3) | inter=19.0 steps=20400
+    STREAM_ABP2_EFP_GATE2_AUD4 P1: 1.0000 (perfect 3/3) | P2: 1.0000 (perfect 3/3) | P3: 1.0000 (perfect 3/3) | P4: 1.0000 (perfect 3/3) | inter=19.0 steps=20400
+    STREAM_ABP2_EFP_GATE2_AUD4 stage: {'P1': {'round1': 0, 'passive': 0, 'expanded': 3, 'none': 0}, 'P2': {'round1': 0, 'passive': 3, 'expanded': 0, 'none': 0}, 'P3': {'round1': 0, 'passive': 0, 'expanded': 3, 'none': 0}, 'P4': {'round1': 0, 'passive': 3, 'expanded': 0, 'none': 0}} inter/phase {'P1': 9.33, 'P2': 0.0, 'P3': 9.67, 'P4': 0.0} max_s {'P1': 0.983, 'P2': 0.043, 'P3': 0.98, 'P4': 0.047} gate_open {'P1': 3, 'P2': 0, 'P3': 3, 'P4': 0}
+  -- dev (n=12) --
+    NO_ADAPT          P1: 1.0000 (perfect 12/12) | P2: 0.8261 (perfect 0/12) | P3: 0.8696 (perfect 0/12) | P4: 0.9130 (perfect 0/12) | inter=0.0 steps=0
+    STREAM_CTAA       P1: 1.0000 (perfect 12/12) | P2: 0.9930 (perfect 9/12) | P3: 1.0000 (perfect 12/12) | P4: 0.9859 (perfect 5/12) | inter=24.0 steps=21400
+    STREAM_ABP2_EFP_GATE2 P1: 1.0000 (perfect 12/12) | P2: 1.0000 (perfect 12/12) | P3: 1.0000 (perfect 12/12) | P4: 1.0000 (perfect 12/12) | inter=19.6 steps=20517
+    STREAM_ABP2_EFP_GATE2_AUD2 P1: 1.0000 (perfect 12/12) | P2: 1.0000 (perfect 12/12) | P3: 1.0000 (perfect 12/12) | P4: 1.0000 (perfect 12/12) | inter=19.6 steps=20517
+    STREAM_ABP2_EFP_GATE2_AUD3 P1: 1.0000 (perfect 12/12) | P2: 1.0000 (perfect 12/12) | P3: 1.0000 (perfect 12/12) | P4: 1.0000 (perfect 12/12) | inter=19.6 steps=20517
+    STREAM_ABP2_EFP_GATE2_AUD4 P1: 1.0000 (perfect 12/12) | P2: 1.0000 (perfect 12/12) | P3: 1.0000 (perfect 12/12) | P4: 1.0000 (perfect 12/12) | inter=19.6 steps=20517
+    STREAM_ABP2_EFP_GATE2_AUD4 stage: {'P1': {'round1': 0, 'passive': 0, 'expanded': 12, 'none': 0}, 'P2': {'round1': 0, 'passive': 12, 'expanded': 0, 'none': 0}, 'P3': {'round1': 0, 'passive': 0, 'expanded': 12, 'none': 0}, 'P4': {'round1': 0, 'passive': 12, 'expanded': 0, 'none': 0}} inter/phase {'P1': 9.75, 'P2': 0.0, 'P3': 9.83, 'P4': 0.0} max_s {'P1': 0.983, 'P2': 0.045, 'P3': 0.982, 'P4': 0.048} gate_open {'P1': 12, 'P2': 0, 'P3': 12, 'P4': 0}
+  -- holdout (n=8) --
+    NO_ADAPT          P1: 1.0000 (perfect 8/8) | P2: 0.8261 (perfect 0/8) | P3: 0.8696 (perfect 0/8) | P4: 0.9130 (perfect 0/8) | inter=0.0 steps=0
+    STREAM_CTAA       P1: 1.0000 (perfect 8/8) | P2: 0.9948 (perfect 7/8) | P3: 1.0000 (perfect 8/8) | P4: 0.9947 (perfect 6/8) | inter=24.0 steps=21400
+    STREAM_ABP2_EFP_GATE2 P1: 1.0000 (perfect 8/8) | P2: 1.0000 (perfect 8/8) | P3: 1.0000 (perfect 8/8) | P4: 1.0000 (perfect 8/8) | inter=18.5 steps=20300
+    STREAM_ABP2_EFP_GATE2_AUD2 P1: 1.0000 (perfect 8/8) | P2: 1.0000 (perfect 8/8) | P3: 1.0000 (perfect 8/8) | P4: 1.0000 (perfect 8/8) | inter=18.5 steps=20300
+    STREAM_ABP2_EFP_GATE2_AUD3 P1: 1.0000 (perfect 8/8) | P2: 1.0000 (perfect 8/8) | P3: 1.0000 (perfect 8/8) | P4: 1.0000 (perfect 8/8) | inter=18.5 steps=20300
+    STREAM_ABP2_EFP_GATE2_AUD4 P1: 1.0000 (perfect 8/8) | P2: 1.0000 (perfect 8/8) | P3: 1.0000 (perfect 8/8) | P4: 1.0000 (perfect 8/8) | inter=18.5 steps=20300
+    STREAM_ABP2_EFP_GATE2_AUD4 stage: {'P1': {'round1': 1, 'passive': 0, 'expanded': 7, 'none': 0}, 'P2': {'round1': 0, 'passive': 8, 'expanded': 0, 'none': 0}, 'P3': {'round1': 0, 'passive': 0, 'expanded': 8, 'none': 0}, 'P4': {'round1': 0, 'passive': 8, 'expanded': 0, 'none': 0}} inter/phase {'P1': 8.62, 'P2': 0.0, 'P3': 9.88, 'P4': 0.0} max_s {'P1': 0.982, 'P2': 0.048, 'P3': 0.981, 'P4': 0.045} gate_open {'P1': 8, 'P2': 0, 'P3': 8, 'P4': 0}
+===== C2 (循环切换 + D=8 + 4 阶段（P4 回到 P1 的 G1 结构，混杂关闭）) =====
+  -- canon (n=3) --
+    NO_ADAPT          P1: 1.0000 (perfect 3/3) | P2: 0.8000 (perfect 0/3) | P3: 0.8667 (perfect 0/3) | P4: 1.0000 (perfect 3/3) | inter=0.0 steps=0
+    STREAM_CTAA       P1: 1.0000 (perfect 3/3) | P2: 1.0000 (perfect 3/3) | P3: 1.0000 (perfect 3/3) | P4: 1.0000 (perfect 3/3) | inter=16.0 steps=19800
+    STREAM_ABP2_EFP_GATE2 P1: 1.0000 (perfect 3/3) | P2: 1.0000 (perfect 3/3) | P3: 1.0000 (perfect 3/3) | P4: 1.0000 (perfect 3/3) | inter=9.0 steps=18400
+    STREAM_ABP2_EFP_GATE2_AUD2 P1: 1.0000 (perfect 3/3) | P2: 1.0000 (perfect 3/3) | P3: 1.0000 (perfect 3/3) | P4: 1.0000 (perfect 3/3) | inter=9.0 steps=18400
+    STREAM_ABP2_EFP_GATE2_AUD3 P1: 1.0000 (perfect 3/3) | P2: 1.0000 (perfect 3/3) | P3: 1.0000 (perfect 3/3) | P4: 1.0000 (perfect 3/3) | inter=9.0 steps=18400
+    STREAM_ABP2_EFP_GATE2_AUD4 P1: 1.0000 (perfect 3/3) | P2: 1.0000 (perfect 3/3) | P3: 1.0000 (perfect 3/3) | P4: 1.0000 (perfect 3/3) | inter=9.0 steps=18400
+    STREAM_ABP2_EFP_GATE2_AUD4 stage: {'P1': {'round1': 3, 'passive': 0, 'expanded': 0, 'none': 0}, 'P2': {'round1': 0, 'passive': 3, 'expanded': 0, 'none': 0}, 'P3': {'round1': 0, 'passive': 0, 'expanded': 3, 'none': 0}, 'P4': {'round1': 0, 'passive': 3, 'expanded': 0, 'none': 0}} inter/phase {'P1': 2.0, 'P2': 0.0, 'P3': 7.0, 'P4': 0.0} max_s {'P1': 0.983, 'P2': 0.038, 'P3': 0.981, 'P4': 0.039} gate_open {'P1': 3, 'P2': 0, 'P3': 3, 'P4': 0}
+  -- dev (n=12) --
+    NO_ADAPT          P1: 1.0000 (perfect 12/12) | P2: 0.8000 (perfect 0/12) | P3: 0.8667 (perfect 0/12) | P4: 1.0000 (perfect 12/12) | inter=0.0 steps=0
+    STREAM_CTAA       P1: 1.0000 (perfect 12/12) | P2: 0.9973 (perfect 11/12) | P3: 1.0000 (perfect 12/12) | P4: 0.9973 (perfect 11/12) | inter=16.0 steps=19800
+    STREAM_ABP2_EFP_GATE2 P1: 1.0000 (perfect 12/12) | P2: 1.0000 (perfect 12/12) | P3: 1.0000 (perfect 12/12) | P4: 1.0000 (perfect 12/12) | inter=8.8 steps=18367
+    STREAM_ABP2_EFP_GATE2_AUD2 P1: 1.0000 (perfect 12/12) | P2: 1.0000 (perfect 12/12) | P3: 1.0000 (perfect 12/12) | P4: 1.0000 (perfect 12/12) | inter=8.8 steps=18367
+    STREAM_ABP2_EFP_GATE2_AUD3 P1: 1.0000 (perfect 12/12) | P2: 1.0000 (perfect 12/12) | P3: 1.0000 (perfect 12/12) | P4: 1.0000 (perfect 12/12) | inter=8.8 steps=18367
+    STREAM_ABP2_EFP_GATE2_AUD4 P1: 1.0000 (perfect 12/12) | P2: 1.0000 (perfect 12/12) | P3: 1.0000 (perfect 12/12) | P4: 1.0000 (perfect 12/12) | inter=8.8 steps=18367
+    STREAM_ABP2_EFP_GATE2_AUD4 stage: {'P1': {'round1': 12, 'passive': 0, 'expanded': 0, 'none': 0}, 'P2': {'round1': 0, 'passive': 12, 'expanded': 0, 'none': 0}, 'P3': {'round1': 0, 'passive': 0, 'expanded': 12, 'none': 0}, 'P4': {'round1': 0, 'passive': 12, 'expanded': 0, 'none': 0}} inter/phase {'P1': 2.0, 'P2': 0.0, 'P3': 6.83, 'P4': 0.0} max_s {'P1': 0.982, 'P2': 0.039, 'P3': 0.98, 'P4': 0.039} gate_open {'P1': 12, 'P2': 0, 'P3': 12, 'P4': 0}
+  -- holdout (n=8) --
+    NO_ADAPT          P1: 1.0000 (perfect 8/8) | P2: 0.8000 (perfect 0/8) | P3: 0.8667 (perfect 0/8) | P4: 1.0000 (perfect 8/8) | inter=0.0 steps=0
+    STREAM_CTAA       P1: 1.0000 (perfect 8/8) | P2: 0.9919 (perfect 6/8) | P3: 1.0000 (perfect 8/8) | P4: 0.9919 (perfect 6/8) | inter=16.0 steps=19800
+    STREAM_ABP2_EFP_GATE2 P1: 1.0000 (perfect 8/8) | P2: 1.0000 (perfect 8/8) | P3: 1.0000 (perfect 8/8) | P4: 1.0000 (perfect 8/8) | inter=9.0 steps=18400
+    STREAM_ABP2_EFP_GATE2_AUD2 P1: 1.0000 (perfect 8/8) | P2: 1.0000 (perfect 8/8) | P3: 1.0000 (perfect 8/8) | P4: 1.0000 (perfect 8/8) | inter=9.0 steps=18400
+    STREAM_ABP2_EFP_GATE2_AUD3 P1: 1.0000 (perfect 8/8) | P2: 1.0000 (perfect 8/8) | P3: 1.0000 (perfect 8/8) | P4: 1.0000 (perfect 8/8) | inter=9.0 steps=18400
+    STREAM_ABP2_EFP_GATE2_AUD4 P1: 1.0000 (perfect 8/8) | P2: 1.0000 (perfect 8/8) | P3: 1.0000 (perfect 8/8) | P4: 1.0000 (perfect 8/8) | inter=9.0 steps=18400
+    STREAM_ABP2_EFP_GATE2_AUD4 stage: {'P1': {'round1': 8, 'passive': 0, 'expanded': 0, 'none': 0}, 'P2': {'round1': 0, 'passive': 8, 'expanded': 0, 'none': 0}, 'P3': {'round1': 0, 'passive': 0, 'expanded': 8, 'none': 0}, 'P4': {'round1': 0, 'passive': 8, 'expanded': 0, 'none': 0}} inter/phase {'P1': 2.0, 'P2': 0.0, 'P3': 7.0, 'P4': 0.0} max_s {'P1': 0.983, 'P2': 0.043, 'P3': 0.981, 'P4': 0.043} gate_open {'P1': 8, 'P2': 0, 'P3': 8, 'P4': 0}
+===== C3 (二阶滞后 L=2 + D=8 + 3 阶段（滞后1 0.40 + 滞后2 0.25）) =====
+  -- canon (n=3) --
+    NO_ADAPT          P1: 0.8455 (perfect 0/3) | P2: 0.6344 (perfect 0/3) | P3: 0.7808 (perfect 0/3) | inter=0.0 steps=0
+    STREAM_CTAA       P1: 0.8455 (perfect 0/3) | P2: 0.9439 (perfect 1/3) | P3: 0.8481 (perfect 0/3) | inter=0.0 steps=14800
+    STREAM_ABP2_EFP_GATE2 P1: 0.8854 (perfect 0/3) | P2: 1.0000 (perfect 3/3) | P3: 0.9312 (perfect 0/3) | inter=11.3 steps=13867
+    STREAM_ABP2_EFP_GATE2_AUD2 P1: 0.9491 (perfect 0/3) | P2: 1.0000 (perfect 3/3) | P3: 0.9312 (perfect 0/3) | inter=13.3 steps=14267
+    STREAM_ABP2_EFP_GATE2_AUD3 P1: 0.9910 (perfect 2/3) | P2: 1.0000 (perfect 3/3) | P3: 0.9730 (perfect 0/3) | inter=13.3 steps=14267
+    STREAM_ABP2_EFP_GATE2_AUD4 P1: 0.9910 (perfect 2/3) | P2: 1.0000 (perfect 3/3) | P3: 0.9730 (perfect 0/3) | inter=15.0 steps=14600
+    STREAM_ABP2_EFP_GATE2_AUD4 stage: {'P1': {'round1': 0, 'passive': 0, 'expanded': 3, 'none': 0}, 'P2': {'round1': 0, 'passive': 3, 'expanded': 0, 'none': 0}, 'P3': {'round1': 0, 'passive': 0, 'expanded': 3, 'none': 0}} inter/phase {'P1': 7.67, 'P2': 0.0, 'P3': 7.33} max_s {'P1': 0.977, 'P2': 0.05, 'P3': 0.976} gate_open {'P1': 3, 'P2': 0, 'P3': 3}
+  -- dev (n=12) --
+    NO_ADAPT          P1: 0.8218 (perfect 0/12) | P2: 0.6259 (perfect 0/12) | P3: 0.7724 (perfect 0/12) | inter=0.0 steps=0
+    STREAM_CTAA       P1: 0.8218 (perfect 0/12) | P2: 0.9915 (perfect 8/12) | P3: 0.8480 (perfect 0/12) | inter=0.0 steps=14800
+    STREAM_ABP2_EFP_GATE2 P1: 0.8890 (perfect 0/12) | P2: 0.9979 (perfect 11/12) | P3: 0.9393 (perfect 0/12) | inter=14.4 steps=14483
+    STREAM_ABP2_EFP_GATE2_AUD2 P1: 0.9420 (perfect 0/12) | P2: 0.9979 (perfect 11/12) | P3: 0.9415 (perfect 0/12) | inter=13.9 steps=14383
+    STREAM_ABP2_EFP_GATE2_AUD3 P1: 0.9797 (perfect 3/12) | P2: 0.9979 (perfect 11/12) | P3: 0.9752 (perfect 1/12) | inter=13.9 steps=14383
+    STREAM_ABP2_EFP_GATE2_AUD4 P1: 0.9820 (perfect 4/12) | P2: 0.9979 (perfect 11/12) | P3: 0.9752 (perfect 1/12) | inter=15.2 steps=14633
+    STREAM_ABP2_EFP_GATE2_AUD4 stage: {'P1': {'round1': 0, 'passive': 0, 'expanded': 12, 'none': 0}, 'P2': {'round1': 0, 'passive': 12, 'expanded': 0, 'none': 0}, 'P3': {'round1': 0, 'passive': 0, 'expanded': 12, 'none': 0}} inter/phase {'P1': 7.5, 'P2': 0.0, 'P3': 7.67} max_s {'P1': 0.976, 'P2': 0.043, 'P3': 0.977} gate_open {'P1': 12, 'P2': 0, 'P3': 12}
+  -- holdout (n=8) --
+    NO_ADAPT          P1: 0.8306 (perfect 0/8) | P2: 0.6236 (perfect 0/8) | P3: 0.7600 (perfect 0/8) | inter=0.0 steps=0
+    STREAM_CTAA       P1: 0.8306 (perfect 0/8) | P2: 0.9844 (perfect 5/8) | P3: 0.8520 (perfect 0/8) | inter=0.0 steps=14800
+    STREAM_ABP2_EFP_GATE2 P1: 0.8918 (perfect 0/8) | P2: 1.0000 (perfect 8/8) | P3: 0.9383 (perfect 0/8) | inter=14.2 steps=14450
+    STREAM_ABP2_EFP_GATE2_AUD2 P1: 0.9484 (perfect 0/8) | P2: 1.0000 (perfect 8/8) | P3: 0.9484 (perfect 0/8) | inter=15.0 steps=14600
+    STREAM_ABP2_EFP_GATE2_AUD3 P1: 0.9831 (perfect 3/8) | P2: 1.0000 (perfect 8/8) | P3: 0.9831 (perfect 3/8) | inter=15.0 steps=14600
+    STREAM_ABP2_EFP_GATE2_AUD4 P1: 0.9865 (perfect 4/8) | P2: 1.0000 (perfect 8/8) | P3: 0.9831 (perfect 3/8) | inter=15.6 steps=14725
+    STREAM_ABP2_EFP_GATE2_AUD4 stage: {'P1': {'round1': 0, 'passive': 0, 'expanded': 8, 'none': 0}, 'P2': {'round1': 0, 'passive': 8, 'expanded': 0, 'none': 0}, 'P3': {'round1': 0, 'passive': 0, 'expanded': 8, 'none': 0}} inter/phase {'P1': 7.88, 'P2': 0.0, 'P3': 7.75} max_s {'P1': 0.978, 'P2': 0.04, 'P3': 0.977} gate_open {'P1': 8, 'P2': 0, 'P3': 8}
+
+写入: /home/user/Doubao/chats/38461958762286850/AION-X/runs/ax_math_00_20_results.json  (186.31s)

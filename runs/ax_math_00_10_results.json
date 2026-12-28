@@ -1,0 +1,820 @@
+{
+  "milestone": "AX-MATH-00.10",
+  "kind": "ctaa_switch_experiment",
+  "hyper": {
+    "noise_std": 0.1,
+    "t_ep": 200,
+    "n_window": 16,
+    "n_extra": 8,
+    "a_seeds": [
+      101,
+      201,
+      301
+    ],
+    "phase_offset": 1000,
+    "inter_seed_base": 500,
+    "held_seed_base": 900,
+    "ac_threshold": 0.15,
+    "audit_threshold": 10.0,
+    "phases": [
+      "P1",
+      "P2",
+      "P3"
+    ],
+    "arms": [
+      "PASSIVE",
+      "ALWAYS",
+      "TRIGGERED"
+    ],
+    "d": 8,
+    "lags": [
+      1
+    ]
+  },
+  "by_seed": {
+    "101": {
+      "arms": {
+        "PASSIVE": {
+          "P1": {
+            "precision": 0.9285714285714286,
+            "recall": 0.8666666666666667,
+            "f1": 0.896551724137931,
+            "n_edges": 14,
+            "tp": 13,
+            "fp": 1,
+            "fn": 2,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.36303387029184275,
+            "audit_log_summary": {},
+            "nmse_heldout": 0.14557989403777288
+          },
+          "P2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.026165055823568723,
+            "audit_log_summary": {},
+            "nmse_heldout": 0.48257058911783773
+          },
+          "P3": {
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1": 0.967741935483871,
+            "n_edges": 16,
+            "tp": 15,
+            "fp": 1,
+            "fn": 0,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.3686865074680592,
+            "audit_log_summary": {},
+            "nmse_heldout": 0.1526610620098851
+          }
+        },
+        "ALWAYS": {
+          "P1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.36303387029184275,
+            "audit_log_summary": {
+              "min_true_delta": 39.49465520791133,
+              "max_nonedge_delta": -1.0815230454053335,
+              "n_entries": 56
+            },
+            "nmse_heldout": 0.14568512539783166
+          },
+          "P2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.026165055823568723,
+            "audit_log_summary": {
+              "min_true_delta": 509.3601422347465,
+              "max_nonedge_delta": -1.4736516275346503,
+              "n_entries": 56
+            },
+            "nmse_heldout": 0.48257058911783773
+          },
+          "P3": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.3686865074680592,
+            "audit_log_summary": {
+              "min_true_delta": 40.179460001158766,
+              "max_nonedge_delta": 2.952323734465722,
+              "n_entries": 56
+            },
+            "nmse_heldout": 0.15295930889926862
+          }
+        },
+        "TRIGGERED": {
+          "P1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.36303387029184275,
+            "audit_log_summary": {
+              "min_true_delta": 39.49465520791133,
+              "max_nonedge_delta": -1.0815230454053335,
+              "n_entries": 56
+            },
+            "nmse_heldout": 0.14568512539783166
+          },
+          "P2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.026165055823568723,
+            "audit_log_summary": {},
+            "nmse_heldout": 0.48257058911783773
+          },
+          "P3": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.3686865074680592,
+            "audit_log_summary": {
+              "min_true_delta": 40.179460001158766,
+              "max_nonedge_delta": 2.952323734465722,
+              "n_entries": 56
+            },
+            "nmse_heldout": 0.15295930889926862
+          }
+        }
+      },
+      "decisions": {
+        "PASSIVE": [
+          false,
+          false,
+          false
+        ],
+        "ALWAYS": [
+          true,
+          true,
+          true
+        ],
+        "TRIGGERED": [
+          true,
+          false,
+          true
+        ]
+      },
+      "ac_max": {
+        "PASSIVE": [
+          0.36303387029184275,
+          0.026165055823568723,
+          0.3686865074680592
+        ],
+        "ALWAYS": [
+          0.36303387029184275,
+          0.026165055823568723,
+          0.3686865074680592
+        ],
+        "TRIGGERED": [
+          0.36303387029184275,
+          0.026165055823568723,
+          0.3686865074680592
+        ]
+      },
+      "budget": {
+        "steps": {
+          "PASSIVE:P1": 4800,
+          "PASSIVE:P2": 4800,
+          "PASSIVE:P3": 4800,
+          "ALWAYS:P1": 4800,
+          "ALWAYS:P2": 4800,
+          "ALWAYS:P3": 4800,
+          "TRIGGERED:P1": 4800,
+          "TRIGGERED:P2": 4800,
+          "TRIGGERED:P3": 4800
+        },
+        "episodes": {
+          "PASSIVE:P1": 24,
+          "PASSIVE:P2": 24,
+          "PASSIVE:P3": 24,
+          "ALWAYS:P1": 24,
+          "ALWAYS:P2": 24,
+          "ALWAYS:P3": 24,
+          "TRIGGERED:P1": 24,
+          "TRIGGERED:P2": 24,
+          "TRIGGERED:P3": 24
+        }
+      },
+      "budget_checks": {
+        "steps_per_phase": {
+          "P1": {
+            "PASSIVE": 4800,
+            "ALWAYS": 4800,
+            "TRIGGERED": 4800
+          },
+          "P2": {
+            "PASSIVE": 4800,
+            "ALWAYS": 4800,
+            "TRIGGERED": 4800
+          },
+          "P3": {
+            "PASSIVE": 4800,
+            "ALWAYS": 4800,
+            "TRIGGERED": 4800
+          }
+        },
+        "steps_equal_per_phase": true,
+        "total_steps": {
+          "PASSIVE": 14400,
+          "ALWAYS": 14400,
+          "TRIGGERED": 14400
+        },
+        "steps_equal_total": true,
+        "intervention_episodes": {
+          "PASSIVE": 0,
+          "ALWAYS": 24,
+          "TRIGGERED": 16
+        },
+        "passive_episodes": {
+          "PASSIVE": 72,
+          "ALWAYS": 48,
+          "TRIGGERED": 56
+        },
+        "expected_steps_per_phase": 4800
+      },
+      "finite": true
+    },
+    "201": {
+      "arms": {
+        "PASSIVE": {
+          "P1": {
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1": 0.967741935483871,
+            "n_edges": 16,
+            "tp": 15,
+            "fp": 1,
+            "fn": 0,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.37156853705983955,
+            "audit_log_summary": {},
+            "nmse_heldout": 0.1445065283363237
+          },
+          "P2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.011232163281090887,
+            "audit_log_summary": {},
+            "nmse_heldout": 0.49353850526891363
+          },
+          "P3": {
+            "precision": 0.9285714285714286,
+            "recall": 0.8666666666666667,
+            "f1": 0.896551724137931,
+            "n_edges": 14,
+            "tp": 13,
+            "fp": 1,
+            "fn": 2,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.3721842568577668,
+            "audit_log_summary": {},
+            "nmse_heldout": 0.15443237337095375
+          }
+        },
+        "ALWAYS": {
+          "P1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.37156853705983955,
+            "audit_log_summary": {
+              "min_true_delta": 39.49465520791133,
+              "max_nonedge_delta": -1.0815230454053335,
+              "n_entries": 56
+            },
+            "nmse_heldout": 0.1446952237239602
+          },
+          "P2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.011232163281090887,
+            "audit_log_summary": {
+              "min_true_delta": 509.3601422347465,
+              "max_nonedge_delta": -1.4736516275346503,
+              "n_entries": 56
+            },
+            "nmse_heldout": 0.49353850526891363
+          },
+          "P3": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.3721842568577668,
+            "audit_log_summary": {
+              "min_true_delta": 40.179460001158766,
+              "max_nonedge_delta": 2.952323734465722,
+              "n_entries": 56
+            },
+            "nmse_heldout": 0.15453066031183174
+          }
+        },
+        "TRIGGERED": {
+          "P1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.37156853705983955,
+            "audit_log_summary": {
+              "min_true_delta": 39.49465520791133,
+              "max_nonedge_delta": -1.0815230454053335,
+              "n_entries": 56
+            },
+            "nmse_heldout": 0.1446952237239602
+          },
+          "P2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.011232163281090887,
+            "audit_log_summary": {},
+            "nmse_heldout": 0.49353850526891363
+          },
+          "P3": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.3721842568577668,
+            "audit_log_summary": {
+              "min_true_delta": 40.179460001158766,
+              "max_nonedge_delta": 2.952323734465722,
+              "n_entries": 56
+            },
+            "nmse_heldout": 0.15453066031183174
+          }
+        }
+      },
+      "decisions": {
+        "PASSIVE": [
+          false,
+          false,
+          false
+        ],
+        "ALWAYS": [
+          true,
+          true,
+          true
+        ],
+        "TRIGGERED": [
+          true,
+          false,
+          true
+        ]
+      },
+      "ac_max": {
+        "PASSIVE": [
+          0.37156853705983955,
+          0.011232163281090887,
+          0.3721842568577668
+        ],
+        "ALWAYS": [
+          0.37156853705983955,
+          0.011232163281090887,
+          0.3721842568577668
+        ],
+        "TRIGGERED": [
+          0.37156853705983955,
+          0.011232163281090887,
+          0.3721842568577668
+        ]
+      },
+      "budget": {
+        "steps": {
+          "PASSIVE:P1": 4800,
+          "PASSIVE:P2": 4800,
+          "PASSIVE:P3": 4800,
+          "ALWAYS:P1": 4800,
+          "ALWAYS:P2": 4800,
+          "ALWAYS:P3": 4800,
+          "TRIGGERED:P1": 4800,
+          "TRIGGERED:P2": 4800,
+          "TRIGGERED:P3": 4800
+        },
+        "episodes": {
+          "PASSIVE:P1": 24,
+          "PASSIVE:P2": 24,
+          "PASSIVE:P3": 24,
+          "ALWAYS:P1": 24,
+          "ALWAYS:P2": 24,
+          "ALWAYS:P3": 24,
+          "TRIGGERED:P1": 24,
+          "TRIGGERED:P2": 24,
+          "TRIGGERED:P3": 24
+        }
+      },
+      "budget_checks": {
+        "steps_per_phase": {
+          "P1": {
+            "PASSIVE": 4800,
+            "ALWAYS": 4800,
+            "TRIGGERED": 4800
+          },
+          "P2": {
+            "PASSIVE": 4800,
+            "ALWAYS": 4800,
+            "TRIGGERED": 4800
+          },
+          "P3": {
+            "PASSIVE": 4800,
+            "ALWAYS": 4800,
+            "TRIGGERED": 4800
+          }
+        },
+        "steps_equal_per_phase": true,
+        "total_steps": {
+          "PASSIVE": 14400,
+          "ALWAYS": 14400,
+          "TRIGGERED": 14400
+        },
+        "steps_equal_total": true,
+        "intervention_episodes": {
+          "PASSIVE": 0,
+          "ALWAYS": 24,
+          "TRIGGERED": 16
+        },
+        "passive_episodes": {
+          "PASSIVE": 72,
+          "ALWAYS": 48,
+          "TRIGGERED": 56
+        },
+        "expected_steps_per_phase": 4800
+      },
+      "finite": true
+    },
+    "301": {
+      "arms": {
+        "PASSIVE": {
+          "P1": {
+            "precision": 0.9375,
+            "recall": 1.0,
+            "f1": 0.967741935483871,
+            "n_edges": 16,
+            "tp": 15,
+            "fp": 1,
+            "fn": 0,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.3740653477719486,
+            "audit_log_summary": {},
+            "nmse_heldout": 0.1545791532660731
+          },
+          "P2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.03670534342165548,
+            "audit_log_summary": {},
+            "nmse_heldout": 0.4987934404794708
+          },
+          "P3": {
+            "precision": 0.875,
+            "recall": 0.9333333333333333,
+            "f1": 0.9032258064516129,
+            "n_edges": 16,
+            "tp": 14,
+            "fp": 2,
+            "fn": 1,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.38797592427096733,
+            "audit_log_summary": {},
+            "nmse_heldout": 0.1415648005190963
+          }
+        },
+        "ALWAYS": {
+          "P1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.3740653477719486,
+            "audit_log_summary": {
+              "min_true_delta": 39.49465520791133,
+              "max_nonedge_delta": -1.0815230454053335,
+              "n_entries": 56
+            },
+            "nmse_heldout": 0.15491572645259963
+          },
+          "P2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.03670534342165548,
+            "audit_log_summary": {
+              "min_true_delta": 509.3601422347465,
+              "max_nonedge_delta": -1.4736516275346503,
+              "n_entries": 56
+            },
+            "nmse_heldout": 0.4987934404794708
+          },
+          "P3": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.38797592427096733,
+            "audit_log_summary": {
+              "min_true_delta": 40.179460001158766,
+              "max_nonedge_delta": 2.952323734465722,
+              "n_entries": 56
+            },
+            "nmse_heldout": 0.14204024020914838
+          }
+        },
+        "TRIGGERED": {
+          "P1": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.3740653477719486,
+            "audit_log_summary": {
+              "min_true_delta": 39.49465520791133,
+              "max_nonedge_delta": -1.0815230454053335,
+              "n_entries": 56
+            },
+            "nmse_heldout": 0.15491572645259963
+          },
+          "P2": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": false,
+            "used": "passive",
+            "n_intervention": 0,
+            "max_ac": 0.03670534342165548,
+            "audit_log_summary": {},
+            "nmse_heldout": 0.4987934404794708
+          },
+          "P3": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n_edges": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "audit": true,
+            "used": "intervention",
+            "n_intervention": 8,
+            "max_ac": 0.38797592427096733,
+            "audit_log_summary": {
+              "min_true_delta": 40.179460001158766,
+              "max_nonedge_delta": 2.952323734465722,
+              "n_entries": 56
+            },
+            "nmse_heldout": 0.14204024020914838
+          }
+        }
+      },
+      "decisions": {
+        "PASSIVE": [
+          false,
+          false,
+          false
+        ],
+        "ALWAYS": [
+          true,
+          true,
+          true
+        ],
+        "TRIGGERED": [
+          true,
+          false,
+          true
+        ]
+      },
+      "ac_max": {
+        "PASSIVE": [
+          0.3740653477719486,
+          0.03670534342165548,
+          0.38797592427096733
+        ],
+        "ALWAYS": [
+          0.3740653477719486,
+          0.03670534342165548,
+          0.38797592427096733
+        ],
+        "TRIGGERED": [
+          0.3740653477719486,
+          0.03670534342165548,
+          0.38797592427096733
+        ]
+      },
+      "budget": {
+        "steps": {
+          "PASSIVE:P1": 4800,
+          "PASSIVE:P2": 4800,
+          "PASSIVE:P3": 4800,
+          "ALWAYS:P1": 4800,
+          "ALWAYS:P2": 4800,
+          "ALWAYS:P3": 4800,
+          "TRIGGERED:P1": 4800,
+          "TRIGGERED:P2": 4800,
+          "TRIGGERED:P3": 4800
+        },
+        "episodes": {
+          "PASSIVE:P1": 24,
+          "PASSIVE:P2": 24,
+          "PASSIVE:P3": 24,
+          "ALWAYS:P1": 24,
+          "ALWAYS:P2": 24,
+          "ALWAYS:P3": 24,
+          "TRIGGERED:P1": 24,
+          "TRIGGERED:P2": 24,
+          "TRIGGERED:P3": 24
+        }
+      },
+      "budget_checks": {
+        "steps_per_phase": {
+          "P1": {
+            "PASSIVE": 4800,
+            "ALWAYS": 4800,
+            "TRIGGERED": 4800
+          },
+          "P2": {
+            "PASSIVE": 4800,
+            "ALWAYS": 4800,
+            "TRIGGERED": 4800
+          },
+          "P3": {
+            "PASSIVE": 4800,
+            "ALWAYS": 4800,
+            "TRIGGERED": 4800
+          }
+        },
+        "steps_equal_per_phase": true,
+        "total_steps": {
+          "PASSIVE": 14400,
+          "ALWAYS": 14400,
+          "TRIGGERED": 14400
+        },
+        "steps_equal_total": true,
+        "intervention_episodes": {
+          "PASSIVE": 0,
+          "ALWAYS": 24,
+          "TRIGGERED": 16
+        },
+        "passive_episodes": {
+          "PASSIVE": 72,
+          "ALWAYS": 48,
+          "TRIGGERED": 56
+        },
+        "expected_steps_per_phase": 4800
+      },
+      "finite": true
+    }
+  },
+  "seconds": 33.2
+}

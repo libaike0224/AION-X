@@ -1,0 +1,326 @@
+{
+  "milestone": "AX-MATH-00.16",
+  "generated_at": "2026-12-27 06:36:14 UTC+08:00",
+  "all_passed": false,
+  "duration_seconds": 121.8,
+  "manifest_sha256": "fdb9a48ad7881f8d6164845a2940c5fe94939acb745a81031eb68fd06d76e8d4",
+  "checks": {
+    "C1_pytest": {
+      "passed": true,
+      "detail": "224 passed / 0 failed"
+    },
+    "C2_H16a_main_perfect": {
+      "passed": true,
+      "detail": {
+        "C1_dev_P1_perfect": true,
+        "C1_dev_P1_mean1": true,
+        "C1_dev_P2_perfect": true,
+        "C1_dev_P2_mean1": true,
+        "C1_dev_P3_perfect": true,
+        "C1_dev_P3_mean1": true,
+        "C1_dev_P4_perfect": true,
+        "C1_dev_P4_mean1": true,
+        "C1_holdout_P1_perfect": true,
+        "C1_holdout_P1_mean1": true,
+        "C1_holdout_P2_perfect": true,
+        "C1_holdout_P2_mean1": true,
+        "C1_holdout_P3_perfect": true,
+        "C1_holdout_P3_mean1": true,
+        "C1_holdout_P4_perfect": true,
+        "C1_holdout_P4_mean1": true,
+        "C2_dev_P1_perfect": true,
+        "C2_dev_P1_mean1": true,
+        "C2_dev_P2_perfect": true,
+        "C2_dev_P2_mean1": true,
+        "C2_dev_P3_perfect": true,
+        "C2_dev_P3_mean1": true,
+        "C2_dev_P4_perfect": true,
+        "C2_dev_P4_mean1": true,
+        "C2_holdout_P1_perfect": true,
+        "C2_holdout_P1_mean1": true,
+        "C2_holdout_P2_perfect": true,
+        "C2_holdout_P2_mean1": true,
+        "C2_holdout_P3_perfect": true,
+        "C2_holdout_P3_mean1": true,
+        "C2_holdout_P4_perfect": true,
+        "C2_holdout_P4_mean1": true
+      }
+    },
+    "C3_H16b_c3_boundary": {
+      "passed": true,
+      "detail": {
+        "clauses": {
+          "all_stream_arms_ac_below_threshold": true,
+          "all_stream_arms_zero_intervention": true,
+          "main_mean_f1_lt_1_canon": true,
+          "main_mean_f1_lt_1_dev": true,
+          "main_mean_f1_lt_1_holdout": true
+        },
+        "bad": [],
+        "c3_main_mean_f1": {
+          "canon": 0.896659461871272,
+          "dev": 0.895897321046215,
+          "holdout": 0.8962107451224014
+        }
+      }
+    },
+    "C4_H16c_budget": {
+      "passed": true,
+      "detail": {
+        "clauses": {
+          "steps_main_lt_ctaa": true,
+          "inter_main_lt_ctaa": true,
+          "mean_f1_ge_no_adapt_and_rcs_b2": true
+        },
+        "steps_main": 19287.5,
+        "steps_ctaa": 20600.0,
+        "inter_main": 13.4375,
+        "inter_ctaa": 20.0,
+        "f1_bad": []
+      }
+    },
+    "C5_pressure_needs_adapt_and_ctaa_ceiling": {
+      "passed": false,
+      "detail": {
+        "clauses": {
+          "no_adapt_degrades_all_four_cells": true,
+          "ctaa_all_phases_mean1_all_four_cells": false
+        },
+        "ctaa_not_perfect": [
+          {
+            "spec": "C1",
+            "group": "dev",
+            "phase": "P2",
+            "ctaa_mean_f1": 0.9946808510638298,
+            "ctaa_perfect": "9/12"
+          },
+          {
+            "spec": "C1",
+            "group": "dev",
+            "phase": "P4",
+            "ctaa_mean_f1": 0.9858894799054374,
+            "ctaa_perfect": "5/12"
+          },
+          {
+            "spec": "C1",
+            "group": "holdout",
+            "phase": "P2",
+            "ctaa_mean_f1": 0.9842641843971631,
+            "ctaa_perfect": "4/8"
+          },
+          {
+            "spec": "C1",
+            "group": "holdout",
+            "phase": "P4",
+            "ctaa_mean_f1": 0.9973404255319149,
+            "ctaa_perfect": "7/8"
+          },
+          {
+            "spec": "C2",
+            "group": "dev",
+            "phase": "P2",
+            "ctaa_mean_f1": 0.9946236559139786,
+            "ctaa_perfect": "10/12"
+          },
+          {
+            "spec": "C2",
+            "group": "dev",
+            "phase": "P4",
+            "ctaa_mean_f1": 0.9867271505376344,
+            "ctaa_perfect": "8/12"
+          },
+          {
+            "spec": "C2",
+            "group": "holdout",
+            "phase": "P2",
+            "ctaa_mean_f1": 0.9881552419354839,
+            "ctaa_perfect": "6/8"
+          },
+          {
+            "spec": "C2",
+            "group": "holdout",
+            "phase": "P4",
+            "ctaa_mean_f1": 0.9959677419354839,
+            "ctaa_perfect": "7/8"
+          }
+        ],
+        "note": "按预注册字面判定：CTAA 全审计上界=1.0 的预言被数据否定（见报告 §7）"
+      }
+    },
+    "C6_mutation_audit": {
+      "passed": true,
+      "detail": {
+        "manifest": "fdb9a48ad7881f8d6164845a2940c5fe94939acb745a81031eb68fd06d76e8d4",
+        "mutation": {
+          "caught": {
+            "M69": true,
+            "M70": true,
+            "M71": true,
+            "M72": true,
+            "M73": true,
+            "M74": true,
+            "M75": true,
+            "M76": true,
+            "M77": true,
+            "M78": true
+          },
+          "mutations_total": 78,
+          "mutations_caught": 78,
+          "all_caught": true
+        }
+      }
+    },
+    "C7_reproducibility": {
+      "passed": false,
+      "detail": {
+        "101": true,
+        "201": true,
+        "all_equal": true
+      },
+      "clauses": {
+        "repro_c2_canon_101_201": true,
+        "report_has_c3_negative_and_boundary": true,
+        "acceptance_all_passed_true": false
+      }
+    }
+  },
+  "h16": {
+    "H16a_main_perfect_c1_c2": true,
+    "H16a_clauses": {
+      "C1_dev_P1_perfect": true,
+      "C1_dev_P1_mean1": true,
+      "C1_dev_P2_perfect": true,
+      "C1_dev_P2_mean1": true,
+      "C1_dev_P3_perfect": true,
+      "C1_dev_P3_mean1": true,
+      "C1_dev_P4_perfect": true,
+      "C1_dev_P4_mean1": true,
+      "C1_holdout_P1_perfect": true,
+      "C1_holdout_P1_mean1": true,
+      "C1_holdout_P2_perfect": true,
+      "C1_holdout_P2_mean1": true,
+      "C1_holdout_P3_perfect": true,
+      "C1_holdout_P3_mean1": true,
+      "C1_holdout_P4_perfect": true,
+      "C1_holdout_P4_mean1": true,
+      "C2_dev_P1_perfect": true,
+      "C2_dev_P1_mean1": true,
+      "C2_dev_P2_perfect": true,
+      "C2_dev_P2_mean1": true,
+      "C2_dev_P3_perfect": true,
+      "C2_dev_P3_mean1": true,
+      "C2_dev_P4_perfect": true,
+      "C2_dev_P4_mean1": true,
+      "C2_holdout_P1_perfect": true,
+      "C2_holdout_P1_mean1": true,
+      "C2_holdout_P2_perfect": true,
+      "C2_holdout_P2_mean1": true,
+      "C2_holdout_P3_perfect": true,
+      "C2_holdout_P3_mean1": true,
+      "C2_holdout_P4_perfect": true,
+      "C2_holdout_P4_mean1": true
+    },
+    "H16b_c3_gate_boundary": true,
+    "H16b_clauses": {
+      "all_stream_arms_ac_below_threshold": true,
+      "all_stream_arms_zero_intervention": true,
+      "main_mean_f1_lt_1_canon": true,
+      "main_mean_f1_lt_1_dev": true,
+      "main_mean_f1_lt_1_holdout": true
+    },
+    "H16b_c3_bad": [],
+    "H16b_c3_main_mean_f1": {
+      "canon": 0.896659461871272,
+      "dev": 0.895897321046215,
+      "holdout": 0.8962107451224014
+    },
+    "H16c_budget_advantage": true,
+    "H16c_clauses": {
+      "steps_main_lt_ctaa": true,
+      "inter_main_lt_ctaa": true,
+      "mean_f1_ge_no_adapt_and_rcs_b2": true
+    },
+    "H16c_detail": {
+      "steps_main": 19287.5,
+      "steps_ctaa": 20600.0,
+      "inter_main": 13.4375,
+      "inter_ctaa": 20.0,
+      "f1_bad": []
+    },
+    "C5_clauses": {
+      "no_adapt_degrades_all_four_cells": true,
+      "ctaa_all_phases_mean1_all_four_cells": false
+    },
+    "C5_ctaa_bad": [
+      {
+        "spec": "C1",
+        "group": "dev",
+        "phase": "P2",
+        "ctaa_mean_f1": 0.9946808510638298,
+        "ctaa_perfect": "9/12"
+      },
+      {
+        "spec": "C1",
+        "group": "dev",
+        "phase": "P4",
+        "ctaa_mean_f1": 0.9858894799054374,
+        "ctaa_perfect": "5/12"
+      },
+      {
+        "spec": "C1",
+        "group": "holdout",
+        "phase": "P2",
+        "ctaa_mean_f1": 0.9842641843971631,
+        "ctaa_perfect": "4/8"
+      },
+      {
+        "spec": "C1",
+        "group": "holdout",
+        "phase": "P4",
+        "ctaa_mean_f1": 0.9973404255319149,
+        "ctaa_perfect": "7/8"
+      },
+      {
+        "spec": "C2",
+        "group": "dev",
+        "phase": "P2",
+        "ctaa_mean_f1": 0.9946236559139786,
+        "ctaa_perfect": "10/12"
+      },
+      {
+        "spec": "C2",
+        "group": "dev",
+        "phase": "P4",
+        "ctaa_mean_f1": 0.9867271505376344,
+        "ctaa_perfect": "8/12"
+      },
+      {
+        "spec": "C2",
+        "group": "holdout",
+        "phase": "P2",
+        "ctaa_mean_f1": 0.9881552419354839,
+        "ctaa_perfect": "6/8"
+      },
+      {
+        "spec": "C2",
+        "group": "holdout",
+        "phase": "P4",
+        "ctaa_mean_f1": 0.9959677419354839,
+        "ctaa_perfect": "7/8"
+      }
+    ],
+    "verdict": "H16a ✅ 支持（主臂 C1/C2 dev+holdout 全阶段完美）；H16b ✅ 支持（C3 L=2 门失效边界：max_ac<0.15、零干预、主臂均值 F1<1）；H16c ✅ 支持（C1+C2 省预算且不弱于基线）"
+  },
+  "hypotheses": {
+    "H16a": true,
+    "H16b": true,
+    "H16c": true
+  },
+  "notes": [
+    "按预注册判据原样判定，未改阈值/判据",
+    "研究假设：H16a ✅ 支持（主臂 C1/C2 dev+holdout 全阶段完美）；H16b ✅ 支持（C3 L=2 门失效边界：max_ac<0.15、零干预、主臂均值 F1<1）；H16c ✅ 支持（C1+C2 省预算且不弱于基线）",
+    "工程判据按预注册字面 FAIL：C5（CTAA 全审计上界=1.0）被数据否定（CTAA 在 dev/holdout 的 off 相 P2/P4 均值 0.9843–0.9973 非 1.0）；C7 的字面子句含 acceptance_all_passed_true，因此随 C5 级联为 false；未改判据/阈值，如实记录",
+    "协议 §6 公开披露：设计探索仅用 canon 101/201/301；dev 90001..91101、holdout 92001..99001 协议冻结前从未运行",
+    "C3 负结果：L=2 下残差自相关门失效（ac≈0.01<0.15），所有流式臂零干预；边界机制见报告 §6"
+  ]
+}

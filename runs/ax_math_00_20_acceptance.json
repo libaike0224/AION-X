@@ -1,0 +1,307 @@
+{
+  "milestone": "AX-MATH-00.20",
+  "kind": "acceptance",
+  "generated_at": "2026-12-28 01:26:22 UTC+08:00",
+  "protocol": "docs/ax_math_00_20_protocol.md",
+  "manifest_sha256": "e3c033c210a275d770e7fb3145c9f482cedb0c389382167cd851f77e5bc27ba6",
+  "pytest": {
+    "passed": true,
+    "n_passed": 276,
+    "n_failed": 0,
+    "summary": "276 passed in 110.55s (0:01:50)"
+  },
+  "h20": {
+    "H20a_l1_bitwise_no_regression": true,
+    "H20a_n_checks": 216,
+    "H20a_bad": [],
+    "H20b_coverage_forced": true,
+    "H20b_aud3_round1_cases": [
+      "dev/152501/P1",
+      "dev/152801/P1",
+      "dev/153001/P1",
+      "holdout/170001/P1"
+    ],
+    "H20b_coverage_forced_cases": [
+      "dev/152501/P1",
+      "dev/152801/P1",
+      "dev/153001/P1",
+      "holdout/170001/P1"
+    ],
+    "H20b_aud4_round1": [],
+    "H20b_violations": [],
+    "H20c_detail": {
+      "c3_main": 0.9874441749441751,
+      "c3_prev": 0.9865057365057366,
+      "steps_main": 14679.166666666668,
+      "steps_prev": 14491.666666666668,
+      "inter_main": 15.395833333333332,
+      "inter_prev": 14.458333333333332,
+      "by_group_main": {
+        "dev": 0.9850234850234852,
+        "holdout": 0.9898648648648649
+      },
+      "by_group_prev": {
+        "dev": 0.9842727342727344,
+        "holdout": 0.9887387387387387
+      },
+      "steps_by_group_main": {
+        "dev": 14633.333333333334,
+        "holdout": 14725.0
+      },
+      "steps_by_group_prev": {
+        "dev": 14383.333333333334,
+        "holdout": 14600.0
+      },
+      "cost_ceiling": 14800.0
+    },
+    "H20c_c3_improves_over_prev": true,
+    "H20d_remaining_boundary": true,
+    "coverage_gains": [
+      {
+        "case": "dev/152501/P1",
+        "f1_prev": 0.972972972972973,
+        "f1_main": 1.0,
+        "fn_prev": [
+          [
+            1,
+            7,
+            4
+          ]
+        ],
+        "fn_main": [],
+        "n_inter_prev": 2,
+        "n_inter_main": 7
+      },
+      {
+        "case": "holdout/170001/P1",
+        "f1_prev": 0.972972972972973,
+        "f1_main": 1.0,
+        "fn_prev": [
+          [
+            1,
+            7,
+            4
+          ]
+        ],
+        "fn_main": [],
+        "n_inter_prev": 2,
+        "n_inter_main": 7
+      }
+    ]
+  },
+  "h20_detail": {
+    "H20d_boundary_stages": [
+      {
+        "group": "dev",
+        "phase": "P1",
+        "mean_f1": 0.9819819819819822,
+        "perfect": 4,
+        "n": 12
+      },
+      {
+        "group": "dev",
+        "phase": "P3",
+        "mean_f1": 0.9752252252252255,
+        "perfect": 1,
+        "n": 12
+      },
+      {
+        "group": "holdout",
+        "phase": "P1",
+        "mean_f1": 0.9864864864864865,
+        "perfect": 4,
+        "n": 8
+      },
+      {
+        "group": "holdout",
+        "phase": "P3",
+        "mean_f1": 0.9831081081081081,
+        "perfect": 3,
+        "n": 8
+      }
+    ],
+    "H20d_fn_freq": {
+      "canon/P3/(1,6,4)": 3,
+      "canon/P1/(1,7,4)": 1,
+      "dev/P1/(1,7,4)": 8,
+      "dev/P3/(1,6,4)": 11,
+      "holdout/P3/(1,6,4)": 5,
+      "holdout/P1/(1,7,4)": 4
+    },
+    "H20d_fp_freq": {
+      "dev/P2/((1,2,2))": 1
+    },
+    "coverage_gains": [
+      {
+        "case": "dev/152501/P1",
+        "f1_prev": 0.972972972972973,
+        "f1_main": 1.0,
+        "fn_prev": [
+          [
+            1,
+            7,
+            4
+          ]
+        ],
+        "fn_main": [],
+        "n_inter_prev": 2,
+        "n_inter_main": 7
+      },
+      {
+        "case": "holdout/170001/P1",
+        "f1_prev": 0.972972972972973,
+        "f1_main": 1.0,
+        "fn_prev": [
+          [
+            1,
+            7,
+            4
+          ]
+        ],
+        "fn_main": [],
+        "n_inter_prev": 2,
+        "n_inter_main": 7
+      }
+    ]
+  },
+  "checks": {
+    "C1_pytest": {
+      "passed": true,
+      "detail": {
+        "passed": true,
+        "n_passed": 276,
+        "n_failed": 0,
+        "summary": "276 passed in 110.55s (0:01:50)"
+      }
+    },
+    "C2_H20a_l1_bitwise": {
+      "passed": true,
+      "detail": {
+        "n_checks": 216,
+        "bad": []
+      }
+    },
+    "C3_H20b_coverage_forced": {
+      "passed": true,
+      "detail": {
+        "cases": [
+          "dev/152501/P1",
+          "dev/152801/P1",
+          "dev/153001/P1",
+          "holdout/170001/P1"
+        ],
+        "coverage_forced": [
+          "dev/152501/P1",
+          "dev/152801/P1",
+          "dev/153001/P1",
+          "holdout/170001/P1"
+        ],
+        "aud4_round1": [],
+        "violations": []
+      }
+    },
+    "C4_H20c_c3_improves": {
+      "passed": true,
+      "detail": {
+        "c3_main": 0.9874441749441751,
+        "c3_prev": 0.9865057365057366,
+        "steps_main": 14679.166666666668,
+        "steps_prev": 14491.666666666668,
+        "inter_main": 15.395833333333332,
+        "inter_prev": 14.458333333333332,
+        "by_group_main": {
+          "dev": 0.9850234850234852,
+          "holdout": 0.9898648648648649
+        },
+        "by_group_prev": {
+          "dev": 0.9842727342727344,
+          "holdout": 0.9887387387387387
+        },
+        "steps_by_group_main": {
+          "dev": 14633.333333333334,
+          "holdout": 14725.0
+        },
+        "steps_by_group_prev": {
+          "dev": 14383.333333333334,
+          "holdout": 14600.0
+        },
+        "cost_ceiling": 14800.0
+      }
+    },
+    "C5_H20d_remaining_boundary": {
+      "passed": true,
+      "detail": {
+        "boundary_stages": [
+          {
+            "group": "dev",
+            "phase": "P1",
+            "mean_f1": 0.9819819819819822,
+            "perfect": 4,
+            "n": 12
+          },
+          {
+            "group": "dev",
+            "phase": "P3",
+            "mean_f1": 0.9752252252252255,
+            "perfect": 1,
+            "n": 12
+          },
+          {
+            "group": "holdout",
+            "phase": "P1",
+            "mean_f1": 0.9864864864864865,
+            "perfect": 4,
+            "n": 8
+          },
+          {
+            "group": "holdout",
+            "phase": "P3",
+            "mean_f1": 0.9831081081081081,
+            "perfect": 3,
+            "n": 8
+          }
+        ],
+        "fn_not_cross": [],
+        "n_audited_fn": 32,
+        "n_unaudited_fn": 0
+      }
+    },
+    "C6_mutation_audit": {
+      "passed": true,
+      "detail": {
+        "mutation": {
+          "mutations_total": 117,
+          "mutations_caught": 117,
+          "all_caught": true
+        },
+        "new_mutations": {
+          "M108": true,
+          "M109": true,
+          "M110": true,
+          "M111": true,
+          "M112": true,
+          "M113": true,
+          "M114": true,
+          "M115": true,
+          "M116": true,
+          "M117": true
+        }
+      }
+    },
+    "C7_reproducibility": {
+      "passed": true,
+      "detail": {
+        "101": true,
+        "201": true,
+        "all_equal": true
+      },
+      "clauses": {
+        "repro_c3_canon_101_201": true,
+        "report_has_h20d_boundary_and_negative": true,
+        "acceptance_all_passed_true": true
+      }
+    }
+  },
+  "all_passed": true,
+  "seconds": 312.34
+}

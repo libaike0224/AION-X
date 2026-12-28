@@ -1,0 +1,75 @@
+[resume] 复用检查点中已完成的 46 项: M01..M46
+[M47] caught=True | 21 failed, 255 passed in 108.26s (0:01:48) | 覆盖项不再要求源节点干净（被混杂节点的空列也拿覆盖分，挤掉漏边列）
+[M48] caught=True | 15 failed, 261 passed in 103.58s (0:01:43) | 风险项去掉混杂加权（1 + ac/AC_TAU 退化为 1）
+[M49] caught=True | 25 failed, 251 passed in 106.31s (0:01:46) | 选题不排除已选节点（同一条列可被重复探测，预算作废）
+[M50] caught=True | 24 failed, 252 passed in 103.69s (0:01:43) | 自环被当成交叉出边计入风险与覆盖（探测不到的自环占掉预算）
+[M51] caught=True | 4 failed, 272 passed in 108.19s (0:01:48) | RCS 选题方向反了：选最低分而不是最高分的源列（预算 2 选到无信息列）
+[M52] caught=True | 16 failed, 260 passed in 104.80s (0:01:44) | 残差自相关门取反（门开走被动分支、门关走干预分支）
+[M53] caught=True | 2 failed, 274 passed in 104.15s (0:01:44) | 门关时忽略追加的 8 条被动回合（只拟合 16 条窗口）
+[M54] caught=True | 7 failed, 269 passed in 105.52s (0:01:45) | 门开后无视 picks，仍然把全部 D 个源列都审计（预算名存实亡）
+[M55] caught=True | 8 failed, 268 passed in 103.99s (0:01:43) | n_intervention 记账谎报成全量节点数（成本账本失真）
+[M56] caught=True | 10 failed, 266 passed in 104.61s (0:01:44) | 全节点审计对照臂退化：只看前 2 列（预算 D 的等价性破坏）
+[M57] caught=True | 5 failed, 271 passed in 105.73s (0:01:45) | ABP 停止判据恒真：第一轮之后永远不复核、不扩张（退化成 00.13 的固定 B=2，G3 缺边不恢复）
+[M58] caught=True | 6 failed, 270 passed in 105.50s (0:01:45) | ABP 停止判据恒假：认证通过也一律扩张（H8 上多花钱、退化成全干净列审计）
+[M59] caught=True | 4 failed, 272 passed in 104.32s (0:01:44) | 扩张集合不再过滤干净源列（把被潜变量混杂的 6/7 列也补审，预算与'只审干净列'语义被破坏）
+[M60] caught=True | 4 failed, 272 passed in 104.77s (0:01:44) | 扩张轮审计结果不合并回结构（S_final 停留在第一轮 S1，扩张白花钱）
+[M61] caught=True | 4 failed, 272 passed in 104.34s (0:01:44) | 扩张轮的补审列不计入 picks/账本（n_intervention 只报第一轮 2 条，成本失真）
+[M62] caught=True | 5 failed, 271 passed in 103.52s (0:01:43) | 停止判据只看第一个混杂目标（其余 T_high 目标没有干净父边也算认证通过 → 提前停）
+[M63] caught=True | 1 failed, 275 passed in 104.16s (0:01:44) | ABP-0.2 停止判据去掉条件 (ii)：T_high 有未审计源列的已接受入边（如 7←6 伪边）也算认证通过 → 425/424 类种子 round1 提前停、伪边残留
+[M64] caught=True | 1 failed, 275 passed in 103.93s (0:01:43) | 扩张集合去掉「疑点列」：只审剩余干净列，混杂列上带着未审计入边（如 7←6）的源列不被补审 → 伪边残留
+[M65] caught=True | 1 failed, 275 passed in 104.50s (0:01:44) | 门关被动分支关闭 EFP-0.1：被动拟合后的弱伪边（余量 < δ）不被剪 → P2 被动路径退化回 00.14
+[M66] caught=True | 28 failed, 248 passed in 105.77s (0:01:45) | EFP 忽略 protected_cols：被审计列（有干预证据的边）也纳入剪枝 → 已确认的边被误删
+[M67] caught=True | 20 failed, 256 passed in 108.35s (0:01:48) | EFP 剪枝方向反了（余量 < δ 改成余量 > δ）：先删强证据边、弱伪边留下 → 剪枝变成破坏
+[M68] caught=True | 7 failed, 269 passed in 102.90s (0:01:42) | unverified_high_ac_edges 不排除已审计源列：已审过的干净父边也被当成「未验证」→ ABP-0.2 永远不认证、第一轮就退化成全扩张
+[M69] caught=True | 1 failed, 275 passed in 104.21s (0:01:44) | ABP-0.2L 的 any_lag 只看滞后1（S[0]）：L=2 时滞后2上的边被忽略 → 停止判据/未审计判断漏看二阶边
+[M70] caught=True | 9 failed, 267 passed in 104.86s (0:01:44) | v3 的 unverified_high_ac_edges 不排除已审计源列：审过的干净父边也被当成未验证 → 永远不认证、第一轮退化成全扩张
+[M71] caught=True | 1 failed, 275 passed in 104.37s (0:01:44) | v3 的 clean_parents_ok 丢掉 ac_tau 条件：任何来源（包括高 ac 混杂列）的父边都算干净父边 → 条件 (i) 虚真
+[M72] caught=True | 1 failed, 275 passed in 104.32s (0:01:44) | v3 的 count_high_ac_additions 不筛高 ac 目标：低 ac 节点上的新边也算成「高 ac 新增」→ additions_high_ac 计数失真
+[M73] caught=True | 2 failed, 274 passed in 104.15s (0:01:44) | v3 认证判据去掉条件 (ii)（unverified 为空）：T_high 有未审计源列的已接受入边也算认证 → round1 提前停、C1 P3 伪边残留
+[M74] caught=True | 1 failed, 275 passed in 103.02s (0:01:43) | v3 门关被动分支关闭 EFP-0.1：被动重拟合后的弱伪边不被剪 → C3 P2（L=2 被动路径）F1 下降
+[M75] caught=True | 36 failed, 240 passed in 106.76s (0:01:46) | 压力族生成器给每个滞后都加自环（lag2 也有 0.5 自环）→ C3 伴随矩阵谱半径越界（>1），动力学失稳
+[M76] caught=True | 20 failed, 256 passed in 101.79s (0:01:41) | 压力族生成器丢掉滞后2交叉边（权重写 0）：C3 退化成纯滞后1 环境，真值掩码缺 lag2 边
+[M77] caught=True | 1 failed, 273 passed, 2 errors in 103.93s (0:01:43) | 00.16 实验脚本的滞后感知损失退化为 m=1（按 lag=1 取 pred[1:]）：L=2 时 L=2 部分预测为 NaN → 检测器/基线损失非有限
+[M78] caught=True | 4 failed, 272 passed in 102.98s (0:01:42) | 00.16 实验脚本的切换检测扫描永不触发（detector.step 结果被忽略）：阶段切换全部记成未检测（假阴性）
+[M79] caught=True | 23 failed, 253 passed in 105.52s (0:01:45) | 门 v2 的残差可疑度退化成旧门 ac（cc 被丢掉）：L=2 下 C3 混杂相门关、主臂退回零干预被动（00.16 边界回归）
+[M80] caught=True | 25 failed, 251 passed in 105.00s (0:01:44) | 门 v2 判据阈值失效（max_s >= cc_threshold 改成 max_s > 1.5）：门永远关 → C3 混杂相也不审计
+[M81] caught=True | 24 failed, 252 passed in 102.41s (0:01:42) | residual_cross_corr 直接返回全 0（跨节点残差相关未计算）→ 门 v2 看不到同期共享成分
+[M82] caught=True | 3 failed, 273 passed in 103.99s (0:01:43) | v4 扩张集合丢掉疑点列（只看 s_j < ac_tau）：带未审计入边的源列不被补审 → C1 P1 扩张集缺 [6,9]
+[M83] caught=True | 2 failed, 274 passed in 104.25s (0:01:44) | v4 认证判据去掉条件 (ii)（unverified 为空）：C2 P3 第一轮就认证通过、不再扩张 → 伪边残留
+[M84] caught=True | 1 failed, 275 passed in 104.69s (0:01:44) | v4 门关被动分支关闭 EFP-0.1：C3 P2 被动路径的 4 条弱伪边不被剪
+[M85] caught=True | 26 failed, 250 passed in 102.25s (0:01:42) | 门 v2 阈值常数被改（CC_THRESHOLD 0.15 → 1.5）：与预注册冻结值不一致
+[M86] caught=True | 3 failed, 273 passed in 103.34s (0:01:43) | 00.17 实验脚本把主臂的门 v2 阈值传成 1.5（强制关门）：主臂在 C3/C1/C2 都退化成被动
+[M87] caught=True | 14 failed, 262 passed in 103.24s (0:01:43) | 审计器 v2 深滞后阈值被改（AUDIT_T 3.9 → 30.0）：DO(x4)→7 真 lag2 边被拒、伪边不再被接受
+[M88] caught=True | 4 failed, 272 passed in 100.49s (0:01:40) | 审计器 v2 仪器滞后集被清空（z_lags=()）：L=2 时深滞后 IV 块被跳过、退回旧审计
+[M89] caught=True | 7 failed, 269 passed in 104.62s (0:01:44) | 审计器 v2 2SLS 判据门槛被置零（|t|≥0.0）：所有 lag2 边一律接受
+[M90] caught=True | 5 failed, 271 passed in 103.01s (0:01:43) | 审计器 v2 去掉干净中介控制（ctrl=[]）：经干净中介的间接路径变成伪 lag2 边
+[M91] caught=True | 1 failed, 275 passed in 104.81s (0:01:44) | 干净控制集规则被放宽（去掉 s_k<ac_tau 的干净性检查）：把可疑节点也当控制，功率崩
+[M92] caught=True | 7 failed, 269 passed in 103.54s (0:01:43) | 2SLS 的 t 统计量退化成点估计（t=beta）：|beta|≈0.36 < 3.9 使全部深滞后边被拒
+[M93] caught=True | 7 failed, 269 passed in 103.60s (0:01:43) | 2SLS 结构方程丢掉 s 的各滞后列（填 0）：工具与回归元脱钩、t 全乱
+[M94] caught=True | 9 failed, 267 passed in 103.58s (0:01:43) | 2SLS 退化成 OLS（Xhat=X）：被混杂目标滞后与 u(t) 共线、伪 lag2 6←5/7←5 复活
+[M95] caught=True | 4 failed, 272 passed in 102.99s (0:01:42) | 审计器 v2 深滞后块被整块跳过（if False）：S_new 的 lag≥2 行保留被动结构
+[M96] caught=True | 8 failed, 268 passed in 104.86s (0:01:44) | 审计器 v2 的 lag1 审计门槛被置零（delta≥0.0）：lag1 结构变成全接受
+[M97] caught=True | 5 failed, 271 passed in 111.32s (0:01:51) | 仪器滞后窗口被缩成 z∈{1..L}（L=2 时只有 1..2）：工具与原方程内生列重合、2SLS 失效
+[M98] caught=True | 10 failed, 266 passed in 103.14s (0:01:43) | 自环判决门槛被置零（|t_own|≥0.0）：所有 lag2 自环一律接受，6←6/7←7 留在结构里
+[M99] caught=True | 10 failed, 266 passed in 101.22s (0:01:41) | 自环判决结果写不回去（S_final 赋值被删）：自环通道形同虚设
+[M100] caught=True | 10 failed, 266 passed in 103.82s (0:01:43) | 自环判决循环被清空：两轮收集的 own-lag 证据从不落地
+[M101] caught=True | 13 failed, 263 passed in 105.34s (0:01:45) | 自环证据错用交叉边 t（t_own 换成 t_s）：把 s_j 的显著 t 当自身滞后证据 → 自环被误接受
+[M102] caught=True | 15 failed, 261 passed in 102.25s (0:01:42) | _iv_lag_t_both 返回值顺序写反（t_own 与 t_s 对调）：交叉边与自环证据串位
+[M103] caught=True | 10 failed, 266 passed in 103.88s (0:01:43) | 2SLS 的 t 统计量退化成点估计（t=beta）：全部深滞后/自环 |t| 塌到 <3.9 → 一律拒绝
+[M104] caught=True | 13 failed, 263 passed in 102.07s (0:01:42) | 审计器 v3 的深滞后块被整块跳过（if False）：own_t 为空，自环通道不触发
+[M105] caught=True | 13 failed, 263 passed in 101.85s (0:01:41) | 审计器 v3 的仪器滞后集被清空（z_lags=()）：L=2 时深滞后块不执行、自环证据为空
+[resume] 复用检查点中已完成的 105 项: M01..M99
+[M106] caught=True | 5 failed, 271 passed in 110.97s (0:01:50) | 自环删除计数被条件屏蔽（if False）：n_self_removed 恒 0，成本账本谎报
+[M107] caught=True | 5 failed, 271 passed in 112.72s (0:01:52) | 返回字典里 n_self_removed / n_self_added 硬编码成 0（自环判决账本失真）
+[M108] caught=True | 3 failed, 273 passed in 113.01s (0:01:53) | 审计器 v4 的覆盖强制被永久关闭（if certified and L >= 2 → and False）：L≥2 认证后仍提前停止
+[M109] caught=True | 1 failed, 275 passed in 114.97s (0:01:54) | 覆盖条件 L >= 2 写成 L >= 1：L=1（C1/C2）也被强制覆盖（破坏零退化）
+[M110] caught=True | 3 failed, 273 passed in 113.08s (0:01:53) | 覆盖条件 L >= 2 写成 L >= 3：L=2 不受覆盖（覆盖规则失效）
+[M111] caught=True | 3 failed, 273 passed in 112.49s (0:01:52) | 认证分支忽略 coverage_forced（if certified and not coverage_forced → if certified）：强制覆盖后仍提前停止
+[M112] caught=True | 1 failed, 275 passed in 113.47s (0:01:53) | 认证分支恒 False（L=1 也被迫 expanded）：破坏 v6 在 L=1 的逐位一致
+[M113] caught=True | 2 failed, 274 passed in 113.46s (0:01:53) | 返回字段 coverage_forced 谎报为 False（覆盖已发生但账本说没有）
+[M114] caught=True | 9 failed, 267 passed in 113.65s (0:01:53) | 返回字段 coverage_forced 恒 True（被动/L=1 相位也谎报覆盖）
+[M115] caught=True | 9 failed, 267 passed in 113.23s (0:01:53) | 第二轮覆盖的干净列阈值写死 0.0（s_j < 0.0）：picks_expanded 变空，覆盖不到列 4
+[M116] caught=True | 8 failed, 268 passed in 113.05s (0:01:53) | 第二轮覆盖不再排除已审列（去掉 int(j) not in audited）：重复干预已审列、回合数虚增
+[M117] caught=True | 1 failed, 275 passed in 111.44s (0:01:51) | 审计器 v4 的边审计别名被换掉（audit_edges_v4 = None）：不再复用 v3 的边打分
+
+写入: /home/user/Doubao/chats/38461958762286850/AION-X/runs/audit_mutation_report.md
