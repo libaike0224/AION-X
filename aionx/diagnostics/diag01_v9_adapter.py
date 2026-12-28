@@ -1,14 +1,8 @@
 """AX-MATH-00.24-DIAG-01 v0.5 real v9 execution adapter (trace + verified replay).
 
-v0.5.2: trace records pruned_round1/pruned_round2 separately while keeping the
-merged pruned_edges list identical to the production run for verification.
-execution_from_trace emits pruned_lag2_edges (four-field [d,i,j,margin]) plus
-per-round provenance lists; build_edge_records consumes only four-field items.
-
-Universe:
-  U_all = {(i,j): i != j}; build_edge_records emits every U_all edge;
-  unaudited sources are explicit not_evaluated rows (v3_evaluated=False) and
-  never enter any confusion denominator; excluded_reason_counts also counts them.
+v0.5.3: trace records pruned_round1/pruned_round2 separately while keeping the
+merged pruned_edges list identical to the production run for verification;
+passive no-audit prune path labels its single pass as round1.
 """
 from __future__ import annotations
 
@@ -71,6 +65,8 @@ def _replay_v9_with_trace(prev_S, passive_window, extra_passive, inter_by_node, 
             S_final, remp = prune_passive_columns(learner, S_final, extended, set(), prune_delta)
             trace["pruned_edges"] = [[int(d), int(i), int(j_), float(m)]
                                      for (d, i, j_, m) in remp]
+            trace["pruned_round1"] = [[int(d), int(i), int(j_), float(m)]
+                                      for (d, i, j_, m) in remp]
             trace["n_pruned"] = len(remp)
         trace["S_final"] = S_final
         return trace
@@ -174,7 +170,6 @@ def _replay_v9_with_trace(prev_S, passive_window, extra_passive, inter_by_node, 
 
 
 def execution_from_trace(trace: dict) -> dict:
-    """Convert a v9 trace into the audit evaluation universe (pure, no execution)."""
     D = int(trace["D"])
     L = int(trace["L"])
     lags = tuple(int(x) for x in trace["lags"])
@@ -238,14 +233,12 @@ def execution_from_trace(trace: dict) -> dict:
                 reasons["pair_not_evaluated_other"] += 1
     return {
         "D": D, "L": L, "lags": lags, "s": s, "ac_tau": ac_tau,
-        "susp": susp,
-        "t_threshold": float(trace["audit_t"]),
+        "susp": susp, "t_threshold": float(trace["audit_t"]),
         "audit_triggered": bool(trace.get("audit_triggered", False)),
         "stage": trace.get("stage"),
         "picks_round1": picks_r1, "picks_expanded": picks_exp,
         "audited_sources": audited_sources,
-        "v3_lag2_hits": sorted(v3_hits),
-        "merged_lag2_hits": sorted(merged_hits),
+        "v3_lag2_hits": sorted(v3_hits), "merged_lag2_hits": sorted(merged_hits),
         "pair_evaluated_edges": sorted(pair_evaluated_edges, key=lambda t: (t[1], t[0])),
         "pair_scores": {(int(i), int(j)): float(v) for (i, j), v in pair_scores.items()},
         "excluded_reason_counts": reasons,
