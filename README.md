@@ -1,85 +1,43 @@
-# AION-X · AX-MATH-00.1 环境生成器
+# AION-X · 新范式 AGI 研究工程
 
-AION-X M0-A 的第一块工程交付：**环境交互层（Environment）**。
+（进度：**AX-MATH-00.23 已验收交付**；更新时间 2026-12-28）
 
-给学习器提供"未知动力学 + 隐藏参数 + 部分可观测 + 观测噪声 + 规则切换 + 干预接口"的合成环境；所有隐藏信息与观测通道严格隔离，仅独立评价层 B 可读审计接口。
+AION-X 是一个从零验证「新计算原理」的长期研究工程：目标不是改 Transformer，而是拆底层假设，逐步走向能**从交互经验中自主发现规律、更新计算结构、迁移能力**的自主持续学习系统（M0-A → M0-B 自主持续学习 → M0-C 统一最小运行模型 → M0-D 自我演化 → M0-E 独立验收 → M1+）。
 
-## 运行环境
+**可信性纪律**：三层测试（单元 / 系统 / 科学实验互不替代）+ 预注册协议（阈值与判据在跑数据前冻结、不许回改）+ 核心对照组 + 变异审计（往源码注入缺陷，测试必须抓得住）+ 全部数字当场真跑。**不允许伪代码、伪实验、伪测试；负结果如实写。**
 
-- Python ≥ 3.11
-- NumPy ≥ 1.26
-- pytest ≥ 8（仅测试需要）
+## 当前状态
+
+- **最新：AX-MATH-00.23** —— 审计器 v6（把共因子对差分通道从「恰 2 个可疑节点」泛化到 m≥2 个节点共享同一潜变量的组）+ 新压力族 C4（m=4 共因子组，D=8，L=2，3 阶段）。
+  - C4 主臂：canon 9/9、dev 12/12、holdout 8/8 全阶段 F1=1.0（FP=0、FN=0）；对照 v5：dev/holdout pooled3=0.9705（61 条 FN 全是 lag2 交叉边）。
+  - C1/C2/C3 回归：AUD6 与 AUD5 判决级逐位一致（313 项检查 0 违例）；C4 无混杂阶段（P2）16/16 + 3/3 全被动不触发干预。
+  - 识别极限（负结果）：组内所有成员对同一源 lag2 系数全等时不可识别（对差分对比恒 0，|log|≤1.33<3.9 不报边）；m=1 单节点自混淆不启用通道。
+  - 工程：pytest 315 passed；变异审计 150/150 全捕获；验收 C1–C7 全 PASS（all_passed=true）；全量重跑与磁盘结果逐位一致。
+- 上一步 00.22：审计器 v5（v4 + 共因子对差分通道），C3 canon 9/9、dev 12/12、holdout 8/8 F1=1.0，pytest 301，变异 137/137。
+
+## 从哪里看起
+
+- [`PROGRESS.md`](PROGRESS.md)：里程碑总表（00.1→00.23）、研究纪律、当前边界与下一步。
+- `docs/ax_math_00_NN_protocol.md` / `docs/ax_math_00_NN_report.md`：每个里程碑的预注册协议与验收报告。
+- `runs/ax_math_00_NN_results.json` / `acceptance.json`：机器可读结果与验收判定；`runs/audit_mutation_report.{json,md}`：变异审计；`runs/source_manifest_00_NN.json`：源码指纹。
+- `aionx/`：环境（envs）与学习器/审计器原语（primitives）；`experiments/`：每个里程碑实验+验收脚本；`tests/`：315 条自动化测试。
+
+## 快速开始
 
 ```bash
 pip install -r requirements.txt
+python -m pytest tests -q                              # 315 passed
+python experiments/ax_math_00_23_group.py              # 00.23 全量实验（C1–C4 × 5 臂 × 23 种子，~160s CPU）
+python experiments/ax_math_00_23_acceptance.py         # pytest + 现场重跑 + C1–C7 判定 + 报告
 ```
 
-## 运行命令
+## 协作规则（给其他 AI / 人）
 
-```bash
-# 全量自动化测试（单元 + 系统）
-python -m pytest tests -q
+1. 先读 `PROGRESS.md` 和你要碰的那个里程碑的 `docs/*_protocol.md`；结论一律以 `runs/*.json` 为准。
+2. 任何改动都要带：预注册协议（判据先冻结）→ 代码 → 单元/系统测试 → 变异审计新条目 → 验收脚本 → 报告；六件套齐了才能标「完成」。
+3. 不改已冻结的阈值/判据，不删种子，不把负结果藏起来。
+4. 欢迎对抗性评审（GPT / Grok 等）：找反例、找不可识别边界、找伪测试、挑战「新计算原语」五问（数学差异 / 解决了什么现有方法解决不了的 / 同预算可重复优势 / 反例 / 删掉它系统缺什么）。直接在 Issue 或 PR 里写。
 
-# 全量验收：跑测试 + 数值复核 + 生成 docs/test_report.md 与 runs/acceptance_report.json
-python experiments/ax_math_00_1_acceptance.py
+## 边界声明
 
-# 真伪审计（变异测试）：注入 14 个真实缺陷，验证测试套件能否抓到
-python experiments/audit_mutation_test.py
-
-# AX-MATH-00.2 固定结构基线：对照实验 + 验收报告
-python experiments/ax_math_00_2_baselines.py    # 三环境 × 4 模型对照实验（约 3 分钟，CPU）
-python experiments/ax_math_00_2_acceptance.py   # pytest + 对照实验 + 判据 → docs/ax_math_00_2_report.md
-```
-
-## 目录结构
-
-```
-AION-X/
-├── aionx/envs/
-│   ├── systems.py       # 3 个未知动力环境：阻尼振子 / 洛伦兹 / 带阻尼单摆（非多项式）
-│   ├── integrators.py   # 固定步长 RK4
-│   ├── switching.py     # 切换规则（时间触发 / 阈值触发）
-│   ├── env.py           # DynamicalEnv：reset / step(action) / 审计接口
-│   ├── learner_view.py  # LearnerView：学习器唯一可见入口（reset/step/public_spec）
-│   └── generator.py     # EnvGenerator：同 seed 逐位一致的环境实例
-├── tests/
-│   ├── unit/            # 积分器、系统性质、噪声、干预接口
-│   └── system/          # 可重复性、动作回放、环境切换、泄漏检查
-├── experiments/
-│   └── ax_math_00_1_acceptance.py   # 验收脚本
-├── docs/
-│   ├── protocol.md      # 预注册实验协议
-│   └── test_report.md   # 验收测试报告（脚本生成）
-└── runs/
-    └── acceptance_report.json
-```
-
-## 接口速览
-
-```python
-from aionx.envs.generator import EnvGenerator
-from aionx.envs.learner_view import LearnerView
-
-inst = EnvGenerator(master_seed=0).make("oscillator", seed=7, noise_std=0.05)
-view = LearnerView(inst.env)          # 学习器只拿得到这个视图
-obs = view.reset()                    # Observation(t, step, y, observed_dims)
-res = view.step()                     # passive
-res = view.step({"u": 0.3})           # 控制输入
-res = view.step({"do": {0: 0.5}})     # do-干预：把状态第 0 维设为 0.5
-
-# 规则切换环境：第 100 步起动力学参数切换为另一组
-sw = EnvGenerator(master_seed=0).make_switching(seed=11, kind="time", switch_step=100)
-sw2 = EnvGenerator(master_seed=0).make_switching(seed=13, kind="threshold")
-
-# 审计（只给独立评价层 B，不给学习器）
-sw.env.events        # 切换事件日志
-sw.env.audit_trace() # 全量真实状态轨迹
-inst.meta            # 隐藏参数、初值、噪声种子
-```
-
-## 边界说明
-
-- `learner_view.py` 用 `__slots__` + 闭包隔离，学习器拿不到环境对象；
-- 观测只包含 `observed_dims` 指定的状态分量 + 高斯噪声；
-- 切换时状态连续（同维状态空间内直接续推），不重置内部状态；
-- 本里程碑不含基线模型与科学实验（属 AX-MATH-00.2 及以后）。
+当前仍是小规模线性可加压力族（D≤12、L≤2 的流式闭环原语实验室）上的审计器与持续学习机制验证，**不是已实现的新范式 AGI**；不宣称新范式已达成。
