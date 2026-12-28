@@ -1,0 +1,11 @@
+{"seed": 999011, "verification_all_true": true, "stage": "expanded", "n_pruned": 4, "adapter_edges_checked": 56, "adapter_merged_vs_Sfinal_mismatches": 0, "merge_rule_violations": 0}
+{"seed": 999012, "verification_all_true": true, "stage": "expanded", "n_pruned": 2, "adapter_edges_checked": 56, "adapter_merged_vs_Sfinal_mismatches": 0, "merge_rule_violations": 0}
+{"seed": 999013, "verification_all_true": true, "stage": "expanded", "n_pruned": 2, "adapter_edges_checked": 56, "adapter_merged_vs_Sfinal_mismatches": 0, "merge_rule_violations": 0}
+{"seed": 999014, "verification_all_true": true, "stage": "expanded", "n_pruned": 3, "adapter_edges_checked": 56, "adapter_merged_vs_Sfinal_mismatches": 0, "merge_rule_violations": 0}
+{"seed": 999015, "verification_all_true": true, "stage": "expanded", "n_pruned": 3, "adapter_edges_checked": 56, "adapter_merged_vs_Sfinal_mismatches": 0, "merge_rule_violations": 0}
+{"seed": 999016, "verification_all_true": true, "stage": "expanded", "n_pruned": 0, "adapter_edges_checked": 56, "adapter_merged_vs_Sfinal_mismatches": 0, "merge_rule_violations": 0}
+{"seed": 999017, "verification_all_true": true, "stage": "expanded", "n_pruned": 1, "adapter_edges_checked": 56, "adapter_merged_vs_Sfinal_mismatches": 0, "merge_rule_violations": 0}
+{"seed": 999018, "verification_all_true": true, "stage": "expanded", "n_pruned": 0, "adapter_edges_checked": 56, "adapter_merged_vs_Sfinal_mismatches": 0, "merge_rule_violations": 0}
+{"seed": 999019, "verification_all_true": true, "stage": "expanded", "n_pruned": 1, "adapter_edges_checked": 56, "adapter_merged_vs_Sfinal_mismatches": 0, "merge_rule_violations": 0}
+{"seed": 999020, "verification_all_true": true, "stage": "expanded", "n_pruned": 2, "adapter_edges_checked": 56, "adapter_merged_vs_Sfinal_mismatches": 0, "merge_rule_violations": 0}
+SUMMARY {"n_seeds": 10, "n_verification_all_true": 10, "total_edge_mismatches": 0, "total_merge_rule_violations": 0, "n_runs_with_prune": 8, "seconds": 4.027} FILE /root/autodl-tmp/aionx_audit/doubao_v05_l2/probe_results.json

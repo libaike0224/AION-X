@@ -1,0 +1,20 @@
+commit: a27957469aec33d8c894e8d8316930526ce73e66 (work/ax-math-00-24-diag01)
+clean checkout: codeload tarball sha256 09f6583f148c7bebe12837ba03e15b7cb06115876f3c7be26fa057cc5b66999a extracted on 4090 container
+test env: /root/miniconda3/bin/python 3.12.3, numpy 2.3.2, pytest 9.2.0; NumPy CPU path, GPU not used
+file sha256:
+ e003b4f5ed5867decb8256b3d0bf6b4a160b583def5259d50082120dba03b421  aionx/diagnostics/diag01_dual_channel.py
+ 7d1006ccf2f0ac45ddc462485c04bc8ab053bff36d04c528530c174381f1b6a2  aionx/diagnostics/diag01_v9_adapter.py
+ 1cfe266b4d53520e40af5eac921458a111ca6f142fc23f53e3bb7d9ecb1712b4  aionx/diagnostics/diag01_static_fixture.py
+ 937e82bab194c1ab8e06cbf82b5bc4ec3d0189c1d952397442b6466797e60def  tests/unit/test_diag01_contracts.py
+ cd63e4e1842caf4276e05c8c1817fa6598aca6cfa020dac80c7cbcc2f867c5f5  tests/unit/test_diag01_adapter_boundary.py
+ 81be093357af4911d32a6972093c99818ecd562158ebf12141af7ee03efd2881  probe_v05_l2.py (outside repo, copied unchanged)
+commands:
+ /root/miniconda3/bin/python -m pytest tests/unit/test_diag01_contracts.py tests/unit/test_diag01_adapter_boundary.py -q
+ OMP_NUM_THREADS=1 /root/miniconda3/bin/python probe_v05_l2.py
+results:
+ 96 passed in 1.36s
+ 10/10 verification_all_true; 560 edges 0 mismatch; 0 merge_rule_violations; 8/10 prune; 4.027s
+ probe_results.json sha256 fdc485f85588be6cce9b760975e493a13f77543e3698f41e83155dce3db08ec1
+ pytest.log sha256 8eaeb5049f04e20f38456773eacc685d830434641af23fb3a1e63c20606b7cc4
+ probe.log sha256 55313f90eea56e4ef12f3ed8cfde9b277f4cb9d961712d4e68f50066304bb751
+note: 4090 container has no git metadata for clean tree; codeload tarball is the exact commit snapshot; raw files match hashes above.
