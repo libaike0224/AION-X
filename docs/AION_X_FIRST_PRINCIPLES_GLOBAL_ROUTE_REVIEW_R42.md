@@ -31,7 +31,7 @@
 - Liquid Time-Constant Networks 用非线性耦合门控调制连续时间系统的时间常数。[Hasani et al., AAAI 2021](https://aaai.org/papers/07657-liquid-time-constant-networks/)
 - Closed-form Continuous-time Networks 通过近似闭式解降低数值求解负担，并报告相对 ODE 求解模型显著加速。[Hasani et al., Nature Machine Intelligence 2022](https://www.nature.com/articles/s42256-022-00556-7)
 - 已知难点：数值求解成本、梯度/误差控制、刚性动力学、稳定性与部署复杂度；闭式近似是一个重要工程方向。
-- 对 AION-X 的挑战：仅把离散层替换为 ẏZ=F(Z,U) 不构成原创。需要证明新的 F 或事件重写规则带来已有连续网络没有的性质，并提供误差界与稳定性条件。
+- 对 AION-X 的挑战：仅把离散层替换为 dZ/dt = F(Z,U) 不构成原创。需要证明新的 F 或事件重写规则带来已有连续网络没有的性质，并提供误差界与稳定性条件。
 
 ### 1.3 SSM / S4 / Mamba
 
@@ -144,7 +144,7 @@ dr_ij/dt=f_r(r_{ij},x_i,x_j,ε_ij)
 G^+=mathcal R(G,r,x)
 ]
 
-其中 (epsilon_{ij}) 是可观测的预测残差/干预证据。重写必须受稀疏预算、稳定性与回滚协议约束。
+其中 (ε_ij) 是可观测的预测残差/干预证据。重写必须受稀疏预算、稳定性与回滚协议约束。
 
 - 可证伪主张：关系状态在分布切换后能比动态边权 GNN 更快恢复关系结构，且不需要全模型重训。
 - 最小任务：稀疏干预的动态因果图恢复；训练图与测试图拓扑/关系机制不同。
