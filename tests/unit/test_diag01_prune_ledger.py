@@ -161,3 +161,76 @@ def test_adapter_to_edge_records_to_report_prune_ledger_chain():
     assert got == {(3, 1): (1, 2.5), (0, 2): (2, 3.0)}
     assert rep["assertions"]["prune_ledger_identity_ok"] is True
     assert rep["assertions"]["prune_ledger_validated"] is True
+    assert rep["assertions"]["prune_counts_consistent"] is True
+    assert rep["prune_counts"]["round1"]["raw_records"] == 4
+    assert rep["prune_counts"]["round1"]["lag2_edges"] == 2
+    assert rep["prune_counts"]["round2"]["raw_records"] == 1
+    assert rep["prune_counts"]["round2"]["lag2_edges"] == 1
+    assert rep["prune_counts"]["main_equals_round1_plus_round2"] is True
+
+
+def test_ledger_rejects_duplicate_pruned_edge_record_direct():
+    fx = build_static_fixture()
+    ev = [1, 4, 1, 2.5]
+    ex = _prune_ex(fx, [ev], [ev], [])
+    edges = build_edge_records(ex, fx["truth_lag2"])
+    dup = [dict(e) for e in edges if e["pruned"]][0]
+    with pytest.raises(ValueError):
+        build_prune_ledger(ex, edges + [dup])
+
+
+def test_ledger_rejects_duplicate_edge_record_key_direct():
+    fx = build_static_fixture()
+    ev = [1, 4, 1, 2.5]
+    ex = _prune_ex(fx, [ev], [ev], [])
+    edges = build_edge_records(ex, fx["truth_lag2"])
+    dup = dict(edges[0])
+    with pytest.raises(ValueError):
+        build_prune_ledger(ex, edges + [dup])
+
+
+def test_report_rejects_raw_count_mismatch_with_same_filtered_lag2():
+    from aionx.diagnostics.diag01_v9_adapter import execution_from_trace
+    D, L = 4, 2
+    S_final = np.zeros((L, D, D), bool)
+    trace = {
+        "D": D, "L": L, "lags": (1, 2), "audit_triggered": True,
+        "s": [0.0, 0.0, 5.0, 5.0], "ac_tau": 1.0, "audit_t": 3.9,
+        "picks_round1": [1], "picks_expanded": [], "rounds": [],
+        "stage": "expanded", "S_final": S_final, "self_loop_decisions": {},
+        "n_pair_tests_total": 0, "n_pruned": 2,
+        # main has an extra lag1 record; filtered lag2 set is identical to round1
+        "pruned_edges": [[0, 2, 0, 1.0], [1, 3, 1, 2.5]],
+        "pruned_round1": [[1, 3, 1, 2.5]], "pruned_round2": [],
+    }
+    ex = execution_from_trace(trace)
+    assert ex["prune_counts"]["main"]["lag2_edges"] == 1
+    assert ex["prune_counts"]["round1"]["lag2_edges"] == 1
+    assert ex["prune_counts"]["main_equals_round1_plus_round2"] is False
+    with pytest.raises(ValueError):
+        build_edge_records(ex)
+
+
+def test_adapter_rejects_n_pruned_mismatch_and_invalid_type():
+    from aionx.diagnostics.diag01_v9_adapter import execution_from_trace
+    fx = build_static_fixture()
+    base = {
+        "D": fx["execution"]["D"], "L": 2, "lags": (1, 2), "audit_triggered": True,
+        "s": fx["execution"]["s"], "ac_tau": fx["execution"]["ac_tau"],
+        "audit_t": fx["execution"]["t_threshold"],
+        "picks_round1": [], "picks_expanded": [], "rounds": [],
+        "stage": "expanded", "S_final": np.zeros((2, fx["execution"]["D"], fx["execution"]["D"]), bool),
+        "self_loop_decisions": {}, "n_pair_tests_total": 0,
+        "pruned_edges": [[1, 3, 1, 2.5]], "pruned_round1": [[1, 3, 1, 2.5]],
+        "pruned_round2": [],
+    }
+    tr = dict(base, n_pruned=2)
+    with pytest.raises(ValueError):
+        execution_from_trace(tr)
+    tr = dict(base, n_pruned=True)
+    with pytest.raises(ValueError):
+        execution_from_trace(tr)
+    ok = dict(base, n_pruned=1)
+    ex = execution_from_trace(ok)
+    assert ex["n_pruned_raw"] == 1
+    assert ex["prune_counts"]["main"]["raw_records"] == 1
