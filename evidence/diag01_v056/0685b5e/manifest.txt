@@ -1,0 +1,29 @@
+AX-MATH-00.24-DIAG-01 v0.5.6 evidence manifest
+================================================
+code commit: 0685b5e68b3d2f5d8d37026ee403877fc69d6cf8
+protocol errata commit: a1ffd5fbc5eb2df371b6d670bce685f1ca3c78a9
+branch: work/ax-math-00-24-diag01
+baseline parent: 7303cad62ad3c911191bd135ea58e6c2d3743d2d
+codeload tarball (0685b5e): sha256 36337ff73cfbd07afdd37494d855cfb0960036c7244c4d37fa840c18fc6a80c9
+environment: 4090 container autodl-container-54a349a934-b3324943; Python 3.12.3; numpy 2.3.2; pytest 9.2.0; CPU numpy path (GPU not used)
+clean path: /root/autodl-tmp/aionx_audit/doubao_v056/clean_0685b5e
+
+commands:
+  /root/miniconda3/bin/python -m pytest tests/unit/test_diag01_contracts.py tests/unit/test_diag01_adapter_boundary.py tests/unit/test_diag01_prune_ledger.py -q
+  cd /root/autodl-tmp/aionx_audit/probe_v056_clean && OMP_NUM_THREADS=1 /root/miniconda3/bin/python probe_v05_l2.py
+
+results:
+  pytest: 104 passed in 1.35s
+  probe: n_seeds=10; n_verification_all_true=10; total_edge_mismatches=0; total_merge_rule_violations=0; n_runs_with_prune=8;
+         sum_n_pruned_raw=18; sum_n_pruned_lag2_total=15; sum_n_pruned_lag2_audited=15; sum_n_pruned_lag2_source_not_audited=0;
+         all_prune_ledger_identity_ok=true; seconds=4.003
+  seeds: 999011-999020 only; no protocol/statistical/holdout/blind/calibration seeds touched
+
+file sha256:
+  174e27ae33a73941740d75ddde1093dbcbfa0f7768956cc25eb763b9aa6fa177  aionx/diagnostics/diag01_dual_channel.py
+  efc97b2d942f0d9fa3c45e7fdd261a8b4dfdcaf36d091f69688541aeda9e7cda  aionx/diagnostics/diag01_v9_adapter.py
+  a8996eb292ad234e852a601cf4eec31c56e5109e1f6098f8ab9f94226bf937c5  tests/unit/test_diag01_prune_ledger.py (clean tarball)
+  47208a341f525072cff713f00093edb12568301de87551076436eb7a98bac26e  evidence/diag01_v056/0685b5e/pytest.log
+  a7e64799b6dd2ccd4939e8781e0aa32a9107534b315e47ef2387050821763583  evidence/diag01_v056/0685b5e/probe.log
+  b95ae32a96bf31cf394360008e7692e45c75ee6db29588558b53221cf01d63cf  evidence/diag01_v056/0685b5e/probe_results_v056.min.json
+  fb207333fe815865a72ff37f1fa64ecb2730ed7335ff02e28f9f6e861907dc32  probe_v05_l2.py (clean run copy)
