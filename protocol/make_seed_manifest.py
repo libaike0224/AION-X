@@ -17,12 +17,11 @@ import json
 from pathlib import Path
 
 FAMS = [f"N{i}" for i in range(8)]
-HISTORICAL = (
-    {400001}
-    | set(range(500001, 500001 + 100 * 40, 100))
-    | set(range(530001, 530001 + 100 * 40, 100))
-    | set(range(560001, 560001 + 1000 * 20, 1000))
-)
+PILOT = {400001}
+CALIBRATION_V12 = set(range(500001, 500001 + 100 * 40, 100))       # CONSUMED
+VALIDATION_DEV_V12 = set(range(530001, 530001 + 100 * 40, 100))    # CONSUMED
+HOLDOUT = set(range(560001, 560001 + 1000 * 20, 1000))             # SEALED
+HISTORICAL = PILOT | CALIBRATION_V12 | VALIDATION_DEV_V12 | HOLDOUT
 DIAG_TAG = "diagnostic-only; non-confirmatory; new block"
 
 
@@ -133,17 +132,28 @@ def build_manifest() -> dict:
             cs = [base + 100 * i for i in range(int(c["i0"]), int(c["i1"]) + 1)]
             assert all(x in sv for x in cs)
             ss.update(cs)
+        # v0.4: per-block counts required by GPT 8136814088
+        b["unique_seed_count"] = len(sv)
+        b["unique_seed_values"] = sv
+        b["cell_seed_assignments"] = sum((int(c["i1"]) - int(c["i0"]) + 1) for c in b["cells"])
+        b["unique_seeds_used_by_cells"] = len(ss)
+        assert len(ss) == len(sv), (name, len(ss), len(sv))
         blocksets[name] = ss
     names = list(blocksets)
     for i in range(len(names)):
         for j in range(i + 1, len(names)):
             assert not (blocksets[names[i]] & blocksets[names[j]]), (names[i], names[j])
     allseeds = set().union(*blocksets.values())
+    assert not (allseeds & PILOT), sorted(allseeds & PILOT)
+    assert not (allseeds & CALIBRATION_V12), sorted(allseeds & CALIBRATION_V12)
+    assert not (allseeds & VALIDATION_DEV_V12), sorted(allseeds & VALIDATION_DEV_V12)
+    assert not (allseeds & HOLDOUT), sorted(allseeds & HOLDOUT)
     assert not (allseeds & HISTORICAL), sorted(allseeds & HISTORICAL)
+    assert not (blocksets["deepseek_blind"] & (PILOT | CALIBRATION_V12 | VALIDATION_DEV_V12 | HOLDOUT))
     assignments = sum((int(c["i1"]) - int(c["i0"]) + 1) for b in blocks.values() for c in b["cells"])
 
     return {
-        "manifest_version": "DIAG-01-v0.3",
+        "manifest_version": "DIAG-01-v0.4",
         "milestone": "AX-MATH-00.24-DIAG-01",
         "status": "DRAFT_FOR_GPT_REVIEW_NOT_FROZEN",
         "usage": "diagnostic-only / non-confirmatory; not calibration/validation/holdout; not for threshold changes",
@@ -167,6 +177,10 @@ def build_manifest() -> dict:
             "max_seed": max(allseeds),
             "overlap_across_blocks": 0,
             "overlap_with_historical": 0,
+            "overlap_with_pilot_400001": 0,
+            "overlap_with_calibration_v12_500001": 0,
+            "overlap_with_validation_dev_v12_530001": 0,
+            "overlap_with_holdout_560001": 0,
             "deepseek_blind_unique_seeds": len(blocksets["deepseek_blind"]),
             "deepseek_blind_cell_seed_assignments": sum(
                 (int(c["i1"]) - int(c["i0"]) + 1) for c in blocks["deepseek_blind"]["cells"]),
