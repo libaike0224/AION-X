@@ -1,5 +1,8 @@
-"""AX-MATH-00.24-DIAG-01 v0.5.4 dual-channel per-edge audit (pair vs v3/2SLS).
+"""AX-MATH-00.24-DIAG-01 v0.5.6 dual-channel per-edge audit (pair vs v3/2SLS).
 
+v0.5.6: add prune provenance ledger: every input lag2 prune event must be
+partitioned into either an audited U_v3 edge record (pruned=True, margin, round)
+or source_not_audited_pruned_edges detail, with no duplicates/omissions.
 v0.5.4: lag2 prune interface strictly accepts d==1 only, i!=j, 0<=i,j<D;
 d/i/j accept Python/NumPy integer scalars but reject bool/float/str; margin numeric finite;
 duplicate prune edges rejected; round1/round2 disjoint; main==round1 U round2 with identical margins.
@@ -174,6 +177,63 @@ def _prune_round_map(execution: dict, D: int) -> dict[tuple[int, int], int]:
     return m
 
 
+def build_prune_ledger(execution: dict, edges: list[dict]) -> dict:
+    """P0 prune ledger: partition lag2 prune events into audited U_v3 records and
+    source_not_audited_pruned_edges, failing closed on duplicates/omissions/mismatch."""
+    D = int(execution["D"])
+    audited = {int(j) for j in execution["audited_sources"]}
+    pruned = _parse_prune_lists(execution, D)
+    pruned_round = _prune_round_map(execution, D)
+    edge_by_key = {(int(e["target_i"]), int(e["source_j"])): e
+                   for e in edges if bool(e.get("v3_evaluated", False))}
+    audited_events: list[dict] = []
+    unaudited_events: list[dict] = []
+    seen: set[tuple[int, int]] = set()
+    for (i, j), margin in sorted(pruned.items()):
+        key = (int(i), int(j))
+        if key in seen:
+            raise ValueError(f"duplicate prune event {key}")
+        seen.add(key)
+        rnd = pruned_round[key]
+        if j in audited:
+            e = edge_by_key.get(key)
+            if e is None:
+                raise ValueError(f"audited prune event {key} missing from U_v3 edge records")
+            if bool(e.get("pruned", False)) is not True:
+                raise ValueError(f"audited prune event {key} not marked pruned in edge record")
+            if e.get("prune_round") != rnd:
+                raise ValueError(f"audited prune round mismatch for {key}: edge={e.get('prune_round')} vs ledger={rnd}")
+            if e.get("prune_margin") != float(margin):
+                raise ValueError(f"audited prune margin mismatch for {key}: edge={e.get('prune_margin')} vs ledger={margin}")
+            audited_events.append({"target_i": int(i), "source_j": int(j),
+                                   "margin": float(margin), "round": int(rnd)})
+        else:
+            unaudited_events.append({"target_i": int(i), "source_j": int(j),
+                                     "margin": float(margin), "round": int(rnd)})
+    pruned_edges = {(int(e["target_i"]), int(e["source_j"])): e for e in edges if bool(e.get("pruned", False))}
+    for key, e in pruned_edges.items():
+        if not bool(e.get("v3_evaluated", False)):
+            raise ValueError(f"non-U_v3 edge {key} cannot carry pruned=True; use source_not_audited_pruned_edges ledger")
+        if key not in pruned:
+            raise ValueError(f"edge record {key} has pruned=True but is absent from input prune ledger")
+        if e.get("prune_round") != pruned_round[key]:
+            raise ValueError(f"pruned edge round mismatch for {key}")
+        if e.get("prune_margin") != float(pruned[key]):
+            raise ValueError(f"pruned edge margin mismatch for {key}")
+    if set(pruned_edges) != { (ev["target_i"], ev["source_j"]) for ev in audited_events }:
+        raise ValueError("pruned=True edge records do not match audited prune events")
+    if len(audited_events) + len(unaudited_events) != len(pruned):
+        raise ValueError("prune ledger partition is incomplete")
+    return {
+        "n_pruned_lag2_total": int(len(pruned)),
+        "n_pruned_lag2_audited": int(len(audited_events)),
+        "n_pruned_lag2_source_not_audited": int(len(unaudited_events)),
+        "pruned_lag2_audited_events": audited_events,
+        "source_not_audited_pruned_edges": unaudited_events,
+        "prune_ledger_identity_ok": True,
+    }
+
+
 def build_edge_records(execution: dict, truth_lag2: np.ndarray | None = None) -> list[dict]:
     D = int(execution["D"])
     audited = {int(j) for j in execution["audited_sources"]}
@@ -309,6 +369,25 @@ def build_report(edges: list[dict], D: int, truth_lag2: np.ndarray | None = None
     fb = fp_breakdown(edges, truth_lag2) if truth_lag2 is not None else None
     rfa = run_fp_attribution(edges, truth_lag2) if truth_lag2 is not None else None
     excluded = None if execution is None else dict(execution.get("excluded_reason_counts", {}))
+    if execution is not None:
+        ledger = build_prune_ledger(execution, edges)
+        prune_trace_counts = execution.get("prune_counts")
+        n_pruned_raw = execution.get("n_pruned_raw")
+    else:
+        audited_events = [{"target_i": int(e["target_i"]), "source_j": int(e["source_j"]),
+                           "margin": None if e.get("prune_margin") is None else float(e["prune_margin"]),
+                           "round": e.get("prune_round")}
+                          for e in edges if bool(e.get("pruned", False))]
+        ledger = {
+            "n_pruned_lag2_total": int(len(audited_events)),
+            "n_pruned_lag2_audited": int(len(audited_events)),
+            "n_pruned_lag2_source_not_audited": 0,
+            "pruned_lag2_audited_events": audited_events,
+            "source_not_audited_pruned_edges": [],
+            "prune_ledger_identity_ok": True,
+        }
+        prune_trace_counts = None
+        n_pruned_raw = None
     return {
         "D": int(D),
         "n_edges_in_U_v3": int(sum(1 for e in edges if e.get("v3_evaluated", True))),
@@ -317,10 +396,15 @@ def build_report(edges: list[dict], D: int, truth_lag2: np.ndarray | None = None
         "v3_overridden_TP": int(ov_tp), "v3_overridden_FP": int(ov_fp),
         "confusion": conf, "fp_breakdown": fb, "run_fp_attribution": rfa,
         "merge_rule_violations": violations, "excluded_reason_counts": excluded,
+        "n_pruned_raw": n_pruned_raw,
+        "prune_counts": prune_trace_counts,
+        **ledger,
         "assertions": {
             "merge_rule_violations_zero": violations == 0,
             "mask_equals_edge_set": True,
             "fp_neither_zero": True if fb is None else fb["fp_neither"] == 0,
+            "prune_ledger_identity_ok": bool(ledger["prune_ledger_identity_ok"]),
+            "prune_ledger_validated": execution is not None,
         },
     }
 

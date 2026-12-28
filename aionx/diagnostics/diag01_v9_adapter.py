@@ -5,6 +5,8 @@ merged pruned_edges list identical to the production run for verification;
 passive no-audit prune path labels its single pass as round1.
 v0.5.5: trace prune tuple boundary is strict: validate raw types/finite before
 filtering lag1/self-loop; no lossy int/float coercion.
+v0.5.6: record prune raw/lag2/lag1-selfloop counts in execution so n_pruned
+semantics stay explicit (trace n_pruned remains raw record count).
 """
 from __future__ import annotations
 
@@ -172,11 +174,12 @@ def _replay_v9_with_trace(prev_S, passive_window, extra_passive, inter_by_node, 
     return trace
 
 
-def _trace_prune_lag2(trace: dict, key: str, D: int) -> list[list]:
-    """Contract boundary v0.5.5: strictly validate raw trace prune tuples, then
-    drop lag1 (d==0) and self-loops (i==j). No lossy int/float coercion."""
+def _trace_prune_lag2_counts(trace: dict, key: str, D: int) -> tuple[list[list], dict]:
+    """Strict raw trace prune tuple validation + explicit filter counts."""
     out: list[list] = []
+    raw = filtered_lag1 = filtered_selfloop = 0
     for item in trace.get(key, []) or []:
+        raw += 1
         if not isinstance(item, (list, tuple)) or len(item) != 4:
             raise ValueError(f"trace {key} item must be [d,i,j,margin], got {item!r}")
         d_, i_, j_, m_ = item
@@ -193,8 +196,20 @@ def _trace_prune_lag2(trace: dict, key: str, D: int) -> list[list]:
             raise ValueError(f"trace {key} d must be 0 or 1, got {d_!r}")
         if not (0 <= i_i < D and 0 <= j_i < D):
             raise ValueError(f"trace {key} index out of range [0,{D}): ({i_},{j_})")
-        if d_i == 1 and i_i != j_i:
+        if d_i == 0:
+            filtered_lag1 += 1
+        elif i_i == j_i:
+            filtered_selfloop += 1
+        else:
             out.append([d_i, i_i, j_i, mf])
+    return out, {"raw_records": int(raw), "filtered_lag1": int(filtered_lag1),
+                 "filtered_selfloop": int(filtered_selfloop), "lag2_edges": int(len(out))}
+
+
+def _trace_prune_lag2(trace: dict, key: str, D: int) -> list[list]:
+    """Contract boundary v0.5.5: strictly validate raw trace prune tuples, then
+    drop lag1 (d==0) and self-loops (i==j). No lossy int/float coercion."""
+    out, _counts = _trace_prune_lag2_counts(trace, key, D)
     return out
 
 
@@ -260,6 +275,16 @@ def execution_from_trace(trace: dict) -> dict:
                 reasons["pair_regression_invalid"] += 1
             else:
                 reasons["pair_not_evaluated_other"] += 1
+    pruned_main, c_main = _trace_prune_lag2_counts(trace, "pruned_edges", D)
+    pruned_r1, c_r1 = _trace_prune_lag2_counts(trace, "pruned_round1", D)
+    pruned_r2, c_r2 = _trace_prune_lag2_counts(trace, "pruned_round2", D)
+    prune_counts = {
+        "main": c_main, "round1": c_r1, "round2": c_r2,
+        "raw_records": int(c_main["raw_records"]),
+        "lag1_filtered": int(c_main["filtered_lag1"]),
+        "selfloop_filtered": int(c_main["filtered_selfloop"]),
+        "lag2_edges": int(c_main["lag2_edges"]),
+    }
     return {
         "D": D, "L": L, "lags": lags, "s": s, "ac_tau": ac_tau,
         "susp": susp, "t_threshold": float(trace["audit_t"]),
@@ -271,9 +296,11 @@ def execution_from_trace(trace: dict) -> dict:
         "pair_evaluated_edges": sorted(pair_evaluated_edges, key=lambda t: (t[1], t[0])),
         "pair_scores": {(int(i), int(j)): float(v) for (i, j), v in pair_scores.items()},
         "excluded_reason_counts": reasons,
-        "pruned_lag2_edges": _trace_prune_lag2(trace, "pruned_edges", D),
-        "pruned_lag2_edges_round1": _trace_prune_lag2(trace, "pruned_round1", D),
-        "pruned_lag2_edges_round2": _trace_prune_lag2(trace, "pruned_round2", D),
+        "pruned_lag2_edges": pruned_main,
+        "pruned_lag2_edges_round1": pruned_r1,
+        "pruned_lag2_edges_round2": pruned_r2,
+        "n_pruned_raw": int(trace.get("n_pruned", c_main["raw_records"])),
+        "prune_counts": prune_counts,
         "self_loop_decisions": trace.get("self_loop_decisions", {}),
         "n_pair_tests_total": int(trace.get("n_pair_tests_total", 0)),
         "S_final": trace.get("S_final"),
