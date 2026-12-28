@@ -8,9 +8,9 @@
 
 ## 1. 文件与 SHA256
 
-- `experiments/ax_math_00_24_r30_pilot_v2.py`：sha256 `da509ff10a96cd21561ff8ba905ad644e89c322b5d3572c9aeb5df03e232b0f8`（494 行；默认 dry-run；只有 `--run-pilot --approve-r30-pilot` 才可能运行）
+- `experiments/ax_math_00_24_r30_pilot_v2.py`：R35 时点 sha256 `da509ff1…`（494 行；已被 §5.1 的 R36 版 `ede4d8bc…` 取代；默认 dry-run，只有 `--run-pilot --approve-r30-pilot` 才可能运行）
 - `experiments/ax_math_00_24_r30_pilot.py`：兼容 shim，未变，远端 sha256 `e877d0e925bbfb641a0c6188dd84fcca46227515bf836f388a766536bfd99ef1`
-- `tests/unit/test_ax_math_00_24_r30_pilot_v2.py`：sha256 `cfa647ffb96dbae5a4ea6c01d1c2a2946f4b57d685dc72a6d478014b87e18570`
+- `tests/unit/test_ax_math_00_24_r30_pilot_v2.py`：R35 时点 sha256 `cfa647ff…`（已被 §5.1 的 R36 版 `e820625f…` 取代）
 - 原始 R30 审计文档远端仍为旧版 sha256 `edd09eecf5b58090e85c443835203b453fd927159f9e3a4767b03bda3dcf2cd9`；与本文冲突处按本文。
 
 ## 2. R35 修复（GPT 第 34/35 轮 P0 + P1）
@@ -46,3 +46,22 @@ python experiments/ax_math_00_24_r30_pilot_v2.py --dry-run
 - M4b/M4c 计划执行与 fail-closed 计数、conservative invalid sensitivity、metric naming 是否满足第 34/35 轮要求。
 - 是否允许批准后先跑 N0/N2 smoke（`--families N0,N2 --n-mc 100` 等）；在批准前不运行。
 - 若后续需要真实 v9 edge-level FWER，需另立实现按实际 selected source 与最终 `S_final` pair-channel 边计算 replicate-level any-false-edge indicator；本 pilot 不声称该结果。
+
+
+## 5. R36 命名/阈值状态修订（GPT 第 36 轮 P1）
+
+1. `mc_full_pipeline*` 全部更名为 `mc_reselect_gate_pair_max_t*`；`_reject_summary` 的指标键统一为 `pair_family_exceedance_rate_unconditional`、`pair_family_exceedance_rate_conditional_active`、`pair_family_exceedance_rate_conditional_evaluable`，并保留 `reselect_gate_pair_max_t_exceedance_rate` / `reselect_gate_active_rate` 映射；明确 `is_edge_level_fwer=false`，`metric` 写明 pair-family max-T threshold exceedance，不称 v9 全流水线 edge-level FWER。
+2. 顶层新增 `threshold_status`（有阈值文件且非空时为 `historical_unvalidated_reference_only`，否则 `threshold_unavailable`）与 `v12_threshold_status_by_family`；逐族/逐 record 的 rates 旁带 `threshold_status`；`_reject_summary(records, thr=None, threshold_status='threshold_unavailable')` 返回所有超越率 None 并注明 `threshold_unavailable`，不静默当成通过。
+3. 顶层、family、逐 record 均写明 sampling_unit_note / target_scope：`S.INTER_BASE+j` 跨 8 个 base index 复用，800 条 M4b/M4c 是 conditional-on-fixed-do 的 passive replicates，不是 800 组独立随机 do 实验。
+4. 新增单测 `test_r36_threshold_unavailable_and_metric_naming`；更新既有单测中的 `mc_full_pipeline` 与旧 rate 键引用。
+
+### 5.1 R36 本地验证与 SHA256
+
+- 本地文件 SHA256（推送后以远端 raw 复核）：
+  - `experiments/ax_math_00_24_r30_pilot_v2.py`：`ede4d8bcb7d7c2dbb1adb53118bab93c1c41a8949a71852a310a3194df735c3a`
+  - `tests/unit/test_ax_math_00_24_r30_pilot_v2.py`：`e820625fac0bc0dec47e7e0c88fe3614516c2881726904bfe5494210459e2488`
+  - 新增 `docs/ax_math_00_24_phase_dgp_reconciliation_r38.md`、`docs/ax_math_00_24_v13_protocol_decision_proposal.md`、`docs/ax_math_00_24_acell_primitive_sketch_r40.md`（SHA 另见 Issue #1 回复与远端 raw 核对）
+
+- 命令：`python -m py_compile experiments/ax_math_00_24_r30_pilot_v2.py experiments/ax_math_00_24_r30_pilot.py` 通过；`python -m pytest tests/unit/test_ax_math_00_24_r30_pilot_v2.py -q` → `4 passed`。
+- dry-run：全族 `seed_grid_check: n_keys=19200,n_unique=19200,n_collisions=0,reserved_kind14_keys=6400,reserved_kind14_collisions=0`；`--families N0,N2` → `n_keys=4800,n_unique=4800,n_collisions=0,reserved_kind14_keys=1600,reserved_kind14_collisions=0`；两入口均 `threshold_status=historical_unvalidated_reference_only`。
+- 未执行 `--run-pilot`、任何新采样或 4090 新统计；未修改 v1.2 冻结文件。
