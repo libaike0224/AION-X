@@ -65,3 +65,27 @@ def test_independent_rng_streams_observation_noise_does_not_change_world():
 def test_invalid_config_rejected(kwargs):
     with pytest.raises(ValueError):
         generate_episode(0, WorldConfig(**kwargs))
+
+
+
+def test_ground_truth_oracle_predicts_noise_free_observational_transition():
+    from rcd.world.oracle import predict_next, rmse
+
+    ep = generate_episode(91, WorldConfig(
+        n_nodes=4, horizon=25, burn_in=2, process_noise=0.0,
+        observation_noise=0.0,
+    ))
+    pred = predict_next(ep.latent_states[:-1], ep.coefficients)
+    score = rmse(pred, ep.latent_states[1:])
+    assert score < 1e-12
+
+
+def test_coefficient_operator_is_contractive():
+    ep = generate_episode(92)
+    assert np.linalg.norm(ep.coefficients, ord=2) < 0.9000001
+
+
+def test_oracle_rejects_bad_shapes():
+    from rcd.world.oracle import predict_next
+    with pytest.raises(ValueError):
+        predict_next(np.zeros((3, 4)), np.zeros((3, 2)))
