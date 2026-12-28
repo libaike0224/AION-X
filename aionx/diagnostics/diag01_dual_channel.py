@@ -1,18 +1,17 @@
-"""AX-MATH-00.24-DIAG-01 v0.5.2 dual-channel per-edge audit (pair vs v3/2SLS).
+"""AX-MATH-00.24-DIAG-01 v0.5.3 dual-channel per-edge audit (pair vs v3/2SLS).
 
-v0.5.2 fixes from GPT R14 / DeepSeek R18:
-  * G14-01: pruned_lag2_edges must be [d,i,j,margin] four-field records;
-    unknown lengths raise ValueError (no silent ignore); lag1/self-loop skipped;
-    prune_round provenance kept via pruned_lag2_edges_round1/round2.
+v0.5.3: strict prune parser per GPT R18 / DeepSeek R20: d/i/j strict int (no bool/float),
+lag d whitelist {0,1}, i/j in [0,D), finite numeric margin, duplicate prune edges rejected,
+round1/round2 disjoint, main==round1 U round2 with identical margins, deterministic round map.
 """
 from __future__ import annotations
 
+import math
 from typing import Any
 
 import numpy as np
 
-LAG_IDX = 1  # row index of lag 2 when lags=(1,2)
-
+LAG_IDX = 1
 CATEGORIES = ("pair_only", "v3_only", "both", "neither", "v3_overridden",
               "not_pair_evaluated", "not_evaluated")
 PAIR_EVALUATED_CATEGORIES = ("pair_only", "both", "neither", "v3_overridden")
@@ -118,6 +117,62 @@ def edges_to_matrices(edges: list[dict], D: int) -> dict[str, Any]:
     return {"masks": masks, "preds": preds}
 
 
+def _parse_prune_item(item, D: int, label: str):
+    if not isinstance(item, (list, tuple)) or len(item) != 4:
+        raise ValueError(f"{label} item must be [d,i,j,margin], got {item!r}")
+    d_, i_, j_, m_ = item
+    for name, v in (("d", d_), ("i", i_), ("j", j_)):
+        if isinstance(v, bool) or not isinstance(v, int):
+            raise ValueError(f"{label} {name} must be strict int (not bool/float), got {v!r}")
+    if isinstance(m_, bool) or not isinstance(m_, (int, float)):
+        raise ValueError(f"{label} margin must be numeric (not bool), got {m_!r}")
+    mf = float(m_)
+    if not math.isfinite(mf):
+        raise ValueError(f"{label} margin must be finite, got {m_!r}")
+    if d_ not in (0, 1):
+        raise ValueError(f"{label} d must be 0 (lag1) or 1 (lag2), got {d_!r}")
+    if not (0 <= i_ < int(D) and 0 <= j_ < int(D)):
+        raise ValueError(f"{label} i/j out of range [0,{D}), got ({i_},{j_})")
+    return int(d_), int(i_), int(j_), mf
+
+
+def _parse_prune_dict(items, D: int, label: str) -> dict[tuple[int, int], float]:
+    out: dict[tuple[int, int], float] = {}
+    for item in items or []:
+        d_, i_, j_, m_ = _parse_prune_item(item, D, label)
+        if d_ != 1 or i_ == j_:
+            continue
+        key = (i_, j_)
+        if key in out:
+            raise ValueError(f"{label} duplicate prune edge {key}")
+        out[key] = m_
+    return out
+
+
+def _parse_prune_lists(execution: dict, D: int) -> dict[tuple[int, int], float]:
+    main = _parse_prune_dict(execution.get("pruned_lag2_edges", []), D, "pruned_lag2_edges")
+    r1 = _parse_prune_dict(execution.get("pruned_lag2_edges_round1", []), D, "pruned_lag2_edges_round1")
+    r2 = _parse_prune_dict(execution.get("pruned_lag2_edges_round2", []), D, "pruned_lag2_edges_round2")
+    both = set(r1) & set(r2)
+    if both:
+        raise ValueError(f"prune edge(s) present in both round1 and round2: {sorted(both)}")
+    if set(main) != (set(r1) | set(r2)):
+        raise ValueError("pruned_lag2_edges must equal pruned_lag2_edges_round1 U round2")
+    for key in main:
+        src = r1[key] if key in r1 else r2[key]
+        if main[key] != src:
+            raise ValueError(f"prune margin mismatch for {key}: main={main[key]} vs round={src}")
+    return main
+
+
+def _prune_round_map(execution: dict, D: int) -> dict[tuple[int, int], int]:
+    r1 = _parse_prune_dict(execution.get("pruned_lag2_edges_round1", []), D, "pruned_lag2_edges_round1")
+    r2 = _parse_prune_dict(execution.get("pruned_lag2_edges_round2", []), D, "pruned_lag2_edges_round2")
+    m: dict[tuple[int, int], int] = {k: 1 for k in r1}
+    m.update({k: 2 for k in r2})
+    return m
+
+
 def build_edge_records(execution: dict, truth_lag2: np.ndarray | None = None) -> list[dict]:
     D = int(execution["D"])
     audited = {int(j) for j in execution["audited_sources"]}
@@ -127,22 +182,8 @@ def build_edge_records(execution: dict, truth_lag2: np.ndarray | None = None) ->
     pair_scores = {(int(i), int(j)): float(v) for (i, j), v in execution["pair_scores"].items()}
     pair_evaluated_edges = {(int(i), int(j)) for i, j in execution["pair_evaluated_edges"]}
     t_thr = float(execution["t_threshold"])
-    pruned = {}
-    for item in execution.get("pruned_lag2_edges", []) or []:
-        if not isinstance(item, (list, tuple)) or len(item) != 4:
-            raise ValueError(f"pruned_lag2_edges item must be [d,i,j,margin], got {item!r}")
-        d_, i_, j_, m_ = int(item[0]), int(item[1]), int(item[2]), float(item[3])
-        if d_ != 1 or i_ == j_:
-            continue
-        pruned[(i_, j_)] = m_
-    pruned_round = {}
-    for rnd, key in ((1, "pruned_lag2_edges_round1"), (2, "pruned_lag2_edges_round2")):
-        for item in execution.get(key, []) or []:
-            if not isinstance(item, (list, tuple)) or len(item) != 4:
-                raise ValueError(f"{key} item must be [d,i,j,margin], got {item!r}")
-            d_, i_, j_, _m = int(item[0]), int(item[1]), int(item[2]), float(item[3])
-            if d_ == 1 and i_ != j_:
-                pruned_round[(i_, j_)] = rnd
+    pruned = _parse_prune_lists(execution, D)
+    pruned_round = _prune_round_map(execution, D)
     edges: list[dict] = []
     for j in range(D):
         for i in range(D):

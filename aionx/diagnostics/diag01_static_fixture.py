@@ -1,8 +1,7 @@
-"""Static per-edge fixture for DIAG-01 v0.5.2 (no randomness, no v9 run).
+"""Static per-edge fixture for DIAG-01 v0.5.3 (no randomness, no v9 run).
 
-Covers all 8 legal rows of the truth table and all 7 categories.
 D=5, audited sources {0,1,2,3}, susp={2,3,4}; 16 edges in U_v3, 4 unaudited.
-pruned_lag2_edges uses the real adapter four-field schema [d,i,j,margin].
+pruned_lag2_edges uses four-field [d,i,j,margin] plus round1 provenance.
 """
 from __future__ import annotations
 
@@ -25,7 +24,9 @@ def build_static_fixture() -> dict:
                          [0, 3], [2, 3]],
         "merged_lag2_hits": [[1, 0], [2, 0], [3, 1], [4, 0], [0, 2],
                              [4, 2], [0, 3], [2, 3]],
-        "pruned_lag2_edges": [[1, 4, 1, 2.5]],  # [d=1, i=4, j=1, margin=2.5]
+        "pruned_lag2_edges": [[1, 4, 1, 2.5]],
+        "pruned_lag2_edges_round1": [[1, 4, 1, 2.5]],
+        "pruned_lag2_edges_round2": [],
         "pair_evaluated_edges": [[2, 0], [3, 0], [4, 0], [2, 1], [3, 1], [4, 1]],
         "pair_scores": {(2, 0): 4.5, (3, 0): 1.0, (4, 0): 4.2,
                         (2, 1): 0.2, (3, 1): 5.0, (4, 1): 4.0},
@@ -37,10 +38,7 @@ def build_static_fixture() -> dict:
         "self_loop_decisions": {}, "n_pair_tests_total": 6, "S_final": None,
     }
     truth = np.zeros((2, D, D), dtype=bool)
-    for (i, j) in [(1, 0), (2, 0), (3, 0),
-                   (3, 1),
-                   (0, 2), (1, 2), (3, 2),
-                   (0, 3), (1, 3)]:
+    for (i, j) in [(1, 0), (2, 0), (3, 0), (3, 1), (0, 2), (1, 2), (3, 2), (0, 3), (1, 3)]:
         truth[1, i, j] = True
     edges = build_edge_records(execution, truth[1])
     expected = {
@@ -51,9 +49,7 @@ def build_static_fixture() -> dict:
             "v3": {"tp": 4, "fp": 4, "fn": 5, "tn": 3, "denominator": 16, "evaluated": 16},
             "merged": {"tp": 5, "fp": 3, "fn": 4, "tn": 4, "denominator": 16, "evaluated": 16},
         },
-        "v3_overridden_TP": 1,
-        "v3_overridden_FP": 0,
-        "pruned_edges_in_U_v3": 1,
+        "v3_overridden_TP": 1, "v3_overridden_FP": 0, "pruned_edges_in_U_v3": 1,
         "fp_breakdown": {"fp_from_pair_only": 0, "fp_from_2sls_only": 2, "fp_both": 1,
                          "fp_neither": 0, "fp_merged_total": 3},
         "run_fp_attribution": {"fp_run": 1, "fp_from_pair_runs": 1, "fp_from_2sls_runs": 1,
