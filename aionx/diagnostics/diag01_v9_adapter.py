@@ -202,6 +202,8 @@ def _trace_prune_lag2_counts(trace: dict, key: str, D: int) -> tuple[list[list],
             filtered_selfloop += 1
         else:
             out.append([d_i, i_i, j_i, mf])
+    if raw != filtered_lag1 + filtered_selfloop + len(out):
+        raise AssertionError(f"trace {key} prune raw count invariant violated")
     return out, {"raw_records": int(raw), "filtered_lag1": int(filtered_lag1),
                  "filtered_selfloop": int(filtered_selfloop), "lag2_edges": int(len(out))}
 
@@ -278,12 +280,28 @@ def execution_from_trace(trace: dict) -> dict:
     pruned_main, c_main = _trace_prune_lag2_counts(trace, "pruned_edges", D)
     pruned_r1, c_r1 = _trace_prune_lag2_counts(trace, "pruned_round1", D)
     pruned_r2, c_r2 = _trace_prune_lag2_counts(trace, "pruned_round2", D)
+    trace_n_pruned = trace.get("n_pruned")
+    if trace_n_pruned is not None:
+        if isinstance(trace_n_pruned, (bool, np.bool_)) or not isinstance(trace_n_pruned, (int, np.integer)):
+            raise ValueError(f"trace n_pruned must be integer scalar, got {trace_n_pruned!r}")
+        if int(trace_n_pruned) != int(c_main["raw_records"]):
+            raise ValueError(
+                f"trace n_pruned={int(trace_n_pruned)} != main pruned_edges raw_records={c_main['raw_records']}"
+            )
+    for scope, counts in (("main", c_main), ("round1", c_r1), ("round2", c_r2)):
+        if int(counts["raw_records"]) != (
+            int(counts["filtered_lag1"]) + int(counts["filtered_selfloop"]) + int(counts["lag2_edges"])
+        ):
+            raise AssertionError(f"{scope} prune raw count invariant violated")
     prune_counts = {
         "main": c_main, "round1": c_r1, "round2": c_r2,
         "raw_records": int(c_main["raw_records"]),
         "lag1_filtered": int(c_main["filtered_lag1"]),
         "selfloop_filtered": int(c_main["filtered_selfloop"]),
         "lag2_edges": int(c_main["lag2_edges"]),
+        "main_equals_round1_plus_round2": (
+            int(c_main["raw_records"]) == int(c_r1["raw_records"]) + int(c_r2["raw_records"])
+        ),
     }
     return {
         "D": D, "L": L, "lags": lags, "s": s, "ac_tau": ac_tau,
@@ -299,7 +317,7 @@ def execution_from_trace(trace: dict) -> dict:
         "pruned_lag2_edges": pruned_main,
         "pruned_lag2_edges_round1": pruned_r1,
         "pruned_lag2_edges_round2": pruned_r2,
-        "n_pruned_raw": int(trace.get("n_pruned", c_main["raw_records"])),
+        "n_pruned_raw": int(c_main["raw_records"]),
         "prune_counts": prune_counts,
         "self_loop_decisions": trace.get("self_loop_decisions", {}),
         "n_pair_tests_total": int(trace.get("n_pair_tests_total", 0)),
