@@ -1,14 +1,8 @@
-"""Static per-edge fixture for DIAG-01 v0.5 (no randomness, no v9 run).
+"""Static per-edge fixture for DIAG-01 v0.5.2 (no randomness, no v9 run).
 
-STATUS: written for static review only; do not execute before run permission.
-
-Covers all 8 legal rows of the truth table (in_susp x pair_evaluated x pair_hit x v3_hit)
-and all 7 categories:
-  row1 both, row2 pair_only, row3 v3_overridden, row4 neither,
-  row5 not_pair_evaluated (v3 positive preserved), row6 not_pair_evaluated (v3 negative preserved),
-  row7 v3_only, row8 neither (non-pair-evaluated region), plus not_evaluated
-  (source not audited by this run).
+Covers all 8 legal rows of the truth table and all 7 categories.
 D=5, audited sources {0,1,2,3}, susp={2,3,4}; 16 edges in U_v3, 4 unaudited.
+pruned_lag2_edges uses the real adapter four-field schema [d,i,j,margin].
 """
 from __future__ import annotations
 
@@ -18,7 +12,6 @@ from aionx.diagnostics.diag01_dual_channel import build_report, build_edge_recor
 
 
 def build_static_fixture() -> dict:
-    """Return execution record, truth lag2 matrix, edges, and hand-computed expectations."""
     D = 5
     execution = {
         "D": D, "L": 2, "lags": (1, 2),
@@ -28,15 +21,11 @@ def build_static_fixture() -> dict:
         "audit_triggered": True, "stage": "expanded",
         "picks_round1": [0, 1], "picks_expanded": [2, 3],
         "audited_sources": [0, 1, 2, 3],
-        # raw v3/2SLS lag2 hits
         "v3_lag2_hits": [[1, 0], [3, 0], [4, 0], [4, 1], [0, 2], [4, 2],
                          [0, 3], [2, 3]],
-        # merged final lag2 hits = S_final from the real run
         "merged_lag2_hits": [[1, 0], [2, 0], [3, 1], [4, 0], [0, 2],
                              [4, 2], [0, 3], [2, 3]],
-        # one post-audit prune deletion inside U_v3 (hypothetical protection gap case;
-        # exercises audit->prune difference: (4,1) audit-expected True but final False)
-        "pruned_lag2_edges": [[4, 1, 2.5]],
+        "pruned_lag2_edges": [[1, 4, 1, 2.5]],  # [d=1, i=4, j=1, margin=2.5]
         "pair_evaluated_edges": [[2, 0], [3, 0], [4, 0], [2, 1], [3, 1], [4, 1]],
         "pair_scores": {(2, 0): 4.5, (3, 0): 1.0, (4, 0): 4.2,
                         (2, 1): 0.2, (3, 1): 5.0, (4, 1): 4.0},
@@ -48,7 +37,6 @@ def build_static_fixture() -> dict:
         "self_loop_decisions": {}, "n_pair_tests_total": 6, "S_final": None,
     }
     truth = np.zeros((2, D, D), dtype=bool)
-    # lag2 truth (row=target_i, col=source_j), audited edges only
     for (i, j) in [(1, 0), (2, 0), (3, 0),
                    (3, 1),
                    (0, 2), (1, 2), (3, 2),
