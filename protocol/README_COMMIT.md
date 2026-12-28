@@ -11,7 +11,7 @@
 ## 核心文件与 SHA-256
 | 路径 | sha256 |
 |---|---|
-| protocol/00_24_DIAG_01_protocol_v0.4.md | 2ac52b8098674037e8b605ad757ee0fa6355920644fd28aab3909a7cf5399771 |
+| protocol/00_24_DIAG_01_protocol_v0.4.md | 01f17f457b3ef058c9308b87ec47f1a624963384700e3afb85a37900c83a8e43 |
 | protocol/00_24_DIAG_01_protocol_v0.3.md | 437323ac959476262fe3900a923b3d82266c165f4ed4c37bd8ce4ee9039d53b2（历史版本） |
 | protocol/seed_manifest.json（DIAG-01-v0.4，canonical，22,950 B） | 48380024f0507af212d862c080d55a7e2e2acb53c0849cd78d7e0e0251640398 |
 | protocol/seed_manifest.sha256 | 73f3630b36f5419676bb0385cfca6bff4e4d5bfac5d4d8b40e2071b475e45988 |
