@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 '''AX-MATH-00.24 R30/R32 pilot v2 (draft; default DRY-RUN only).
-R32 fixes: SeedSequence keys+manifest+grid assert; full-pipeline FWER denominator=all MC reps
-(inactive rejected=false); per-rep records; full generator/lag checks; pair-channel-only.
+R32/R35 fixes: SeedSequence keys+manifest+grid assert; M4b/M4c plan executed for all base_seeds x n_mc
+regardless of base gate active; M4a active-base only; pair-family max-T threshold exceedance (NOT
+edge-level FWER); conditional_on_fixed_do scope; conservative invalid sensitivity; full gen/lag checks.
 No sampling unless --run-pilot --approve-r30-pilot; pilot seeds 810001+100*i, i=0..7.
 '''
 from __future__ import annotations
@@ -171,21 +172,28 @@ def _reject_summary(records, thr):
     evaluable = sum(1 for r in records if bool(r.get('active')) and bool(r.get('evaluable')))
     inactive, invalid = total-active, active-evaluable
     base = {'n_total': total, 'n_active': active, 'active_rate': (active/total if total else None),
-            'n_evaluable': evaluable, 'n_inactive': inactive, 'n_invalid': invalid}
+            'n_evaluable': evaluable, 'n_inactive': inactive, 'n_invalid': invalid,
+            'metric': 'pair_family_max_t_threshold_exceedance (NOT edge-level FWER)'}
     if thr is None:
         base.update({'n_rejected': None, 'unconditional_rejection_rate': None, 'unconditional_wilson95': None,
+            'n_rejected_possible_invalid_as_rejection': None, 'conservative_possible_rejection_rate': None,
+            'conservative_possible_wilson95': None,
             'conditional_active_rejection_rate': None, 'conditional_active_wilson95': None,
             'conditional_evaluable_rejection_rate': None, 'conditional_evaluable_wilson95': None,
-            'definition': 'thr unavailable; rates undefined; denominator is all planned MC replicates'})
+            'definition': 'thr unavailable; pair-family max-T exceedance undefined; denominator is all planned MC replicates'})
         return base
     rejected = sum(1 for r in records if r.get('rejected') is True)
+    possible = rejected + invalid
     base.update({'n_rejected': rejected, 'unconditional_rejection_rate': (rejected/total if total else None),
         'unconditional_wilson95': _wilson(rejected, total),
+        'n_rejected_possible_invalid_as_rejection': possible,
+        'conservative_possible_rejection_rate': (possible/total if total else None),
+        'conservative_possible_wilson95': _wilson(possible, total),
         'conditional_active_rejection_rate': (rejected/active if active else None),
         'conditional_active_wilson95': _wilson(rejected, active),
         'conditional_evaluable_rejection_rate': (rejected/evaluable if evaluable else None),
         'conditional_evaluable_wilson95': _wilson(rejected, evaluable),
-        'definition': 'unconditional denominator = all planned MC replicates; inactive replicate has rejected=false; conditional-on-active reported separately'})
+        'definition': 'pair-family max-T threshold exceedance, NOT v9 edge-level FWER; unconditional denominator = all planned MC replicates; inactive has rejected=false; active-but-invalid separately shown as conservative possible rejection; conditional-on-active reported separately'})
     return base
 
 def _synth_key(kind, f_idx, b_idx, rep, stream=0):
@@ -202,7 +210,15 @@ def _verify_seed_grid(families, n_mc):
                     k = _synth_key(kind, f_idx, b_idx, rep); total += 1
                     if k in seen: collisions.append([seen[k], list(k)])
                     else: seen[k] = list(k)
-    return {'n_keys': total, 'n_unique': len(seen), 'n_collisions': len(collisions), 'collisions': collisions[:10]}
+    # reserved future resampled-do stream kind=14 must be disjoint from used kinds 11-13
+    used = set(seen); reserved_total, reserved_coll = 0, 0
+    for f_idx, _ in enumerate(families):
+        for b_idx in range(len(PILOT_SEEDS)):
+            for rep in range(int(n_mc)):
+                k = _synth_key(14, f_idx, b_idx, rep); reserved_total += 1
+                if k in used: reserved_coll += 1
+    return {'n_keys': total, 'n_unique': len(seen), 'n_collisions': len(collisions), 'collisions': collisions[:10],
+            'reserved_kind14_keys': reserved_total, 'reserved_kind14_collisions': reserved_coll}
 
 def _moments(x):
     x = np.asarray(x, float)
@@ -277,20 +293,27 @@ def _lag_identity_check(passive_win_obs, inter_obs, passive_win_full, inter_full
         'recursive_checked_pairs': int(rt_t), 'recursive_mismatch_fraction': (rb_t/rt_t if rt_t else None), 'per_regression': per}
 
 def run_pilot(families, n_perm, n_recursive, n_mc, out_path):
-    t0 = time.time(); grid_check = _verify_seed_grid(families, n_mc)
+    t0 = time.time(); n_mc = int(n_mc); grid_check = _verify_seed_grid(families, n_mc)
     if grid_check['n_collisions']: raise RuntimeError(f'synthetic MC seed grid collision: {grid_check}')
+    if grid_check.get('reserved_kind14_collisions', 0): raise RuntimeError('reserved resampled-do stream kind14 collides with used keys')
     v12_thr = {}; hp = ROOT/'runs'/'ax_math_00_24_v12_calibration.json'
     if hp.exists():
         try: v12_thr = {nm: v['threshold_t'] for nm, v in json.loads(hp.read_text(encoding='utf-8')).get('by_family', {}).items()}
         except Exception: v12_thr = {}
     out = {'milestone': 'AX-MATH-00.24-R30-PILOT', 'status': 'pilot-only; NOT acceptance',
-        'protocol': 'r30-pilot-v2; revised for GPT R32 P0/P1; does not modify frozen v1.2',
+        'protocol': 'r30-pilot-v3; revised for GPT R32/R34/R35; does not modify frozen v1.2',
         'pilot_seeds': list(PILOT_SEEDS), 'families': list(families), 'n_perm_fixed': int(n_perm),
-        'n_recursive': int(n_recursive), 'n_mc': int(n_mc), 'synth_master': int(SYNTH_MASTER),
-        'synth_seed_scheme': 'SeedSequence([master,kind,family_idx,base_idx,rep,stream]); kind=11 shared M4a/M4b, kind=12 M4c gate, kind=13 M4c test',
+        'n_recursive': int(n_recursive), 'n_mc': n_mc, 'synth_master': int(SYNTH_MASTER),
+        'synth_seed_scheme': 'SeedSequence([master,kind,family_idx,base_idx,rep,stream]); kind=11 shared M4a/M4b, kind=12 M4c gate, kind=13 M4c test; kind=14 reserved for future resampled-do stream',
         'seed_grid_check': grid_check, 'seed_manifest': [],
+        'metric_naming': {'rejection_metric': 'pair_family_max_t_threshold_exceedance', 'is_edge_level_fwer': False,
+            'not_claimed': ['v9 full-pipeline edge-level FWER', 'all-lag2 FWER', 'unconditional random-do inference'],
+            'detail': 'rejected per replicate means pair-diff max|t| > historical v1.2 threshold; no final selected-source pair-channel edge false-edge indicator is computed; pair-only; do episodes fixed'},
+        'conditional_scope': {'M4a': 'conditional on active base gate and its selected M; fixed do',
+            'M4b': 'conditional_on_fixed_do; M reselected every replicate', 'M4c': 'conditional_on_fixed_do; independent passive gate/test split'},
+        'mc_plan_rule': 'M4b/M4c run for every base_idx x replicate regardless of base gate active; M4a only active base gate; count mismatch is pipeline error (fail closed)',
         'pair_channel_scope': 'pair-diff max|t| only; per-rep lag2_edges saved for audit; does NOT claim all-lag2 coverage/FWER',
-        'q99_caution': 'nominal 800 MC reps/family (8 active base x 100); q99 unstable; do not decide on single q99',
+        'q99_caution': 'nominal 800 MC reps/family (8 base x 100; fixed M only active base); q99 unstable; do not decide on single q99',
         'm3_scope': 'oracle conditional randomization diagnostic: fixed hist/u0/do schedule, block sign-flip of joint non-do Gaussian innovations; not unconditional general theorem',
         'v12_historical_thresholds_reference_only': v12_thr, 'by_family': {}}
     seen_keys = set()
@@ -301,11 +324,13 @@ def run_pilot(families, n_perm, n_recursive, n_mc, out_path):
         return key, _synth_ss(key)
     keys = ('observed_Tmax', 'fixed_x_raw', 'fixed_x_lev_sqrt', 'fixed_x_lev_hc3', 'recursive_oracle',
             'mc_fixed_M', 'mc_full_pipeline', 'mc_gate_split')
+    rejection_event_name = 'pair_family_max_t_exceeds_v12_reference_threshold'
     for f_idx, name in enumerate(families):
         sp = nf.SPECS[name]; D, m, h, so = int(sp['D']), int(sp['m']), float(sp['h']), float(sp['sigma_obs'])
         thr = v12_thr.get(name)
         fam = {'D': D, 'm': m, 'h': h, 'sigma_obs': so, 'by_seed': {}, 'n_base_seeds_total': len(PILOT_SEEDS), 'n_base_seeds_active': 0}
         fam_mc_records = {'mc_fixed_M': [], 'mc_full_pipeline': [], 'mc_gate_split': []}; acc = {k: [] for k in keys}
+        fam_mc_counts = {k: {'n_planned': 0, 'n_executed': 0, 'n_skipped': 0} for k in fam_mc_records}
         for b_idx, seed in enumerate(PILOT_SEEDS):
             passive_full = _sample_passive_innov(D, m, h, so, S.N_WINDOW+S.N_EXTRA, S.T_EP, seed)
             p_obs24 = [e['obs'] for e in passive_full]
@@ -319,31 +344,44 @@ def run_pilot(families, n_perm, n_recursive, n_mc, out_path):
                 eq_i_node[str(j)] = float(np.max(np.abs(inter_obs[j][0]-ref_i)))
             eq_i = max(eq_i_node.values()) if eq_i_node else 0.0
             gate = _run_gate(name, p_obs24, inter_obs)
+            active = bool(gate['active'])
             rec = {'base_seed': seed, 'gate': gate, 'sign_seed': seed+7,
                 'generator_equiv_max_abs': {'passive': eq_p, 'passive_per_ep': eq_p_list, 'passive_n_eps_checked': len(eq_p_list),
                     'interventional': eq_i, 'interventional_per_node': eq_i_node, 'interventional_n_nodes_checked': len(eq_i_node)}}
-            if not gate['active']: fam['by_seed'][str(seed)] = rec; continue
-            fam['n_base_seeds_active'] += 1; susp, clean = gate['susp'], gate['clean']
-            p_win_f, p_win_o = passive_full[:S.N_WINDOW], p_obs24[:S.N_WINDOW]
-            obs_t = _mask_max_t(p_win_o, inter_obs, susp, clean); rec['observed_Tmax'] = obs_t
-            rec['observed_Tmax_exceed_v12_thr'] = (obs_t > thr if (thr is not None and obs_t is not None and math.isfinite(float(obs_t))) else None)
-            acc['observed_Tmax'].append(obs_t)
-            T_raw = restricted_perm_max_abs_t(p_win_o, inter_obs, susp, clean, lags=(1, 2), n_perm=int(n_perm), seed=seed+7)
-            rec['fixed_x_raw'] = _qsum(T_raw); rec['fixed_x_raw_exceed_v12_thr'] = _exceed(T_raw, thr); acc['fixed_x_raw'].extend(T_raw)
-            for mode, key in (('lev_sqrt', 'fixed_x_lev_sqrt'), ('lev_hc3', 'fixed_x_lev_hc3')):
-                T = _fixed_x_perm_leverage(p_win_o, inter_obs, susp, clean, int(n_perm), seed+7, mode)
-                rec[key] = _qsum(T); rec[key+'_exceed_v12_thr'] = _exceed(T, thr); acc[key].extend(T)
-            T_rec = _recursive_signflip(p_win_f, inter_full, susp, clean, int(n_recursive), seed+7)
-            rec['recursive_oracle'] = _qsum(T_rec); rec['recursive_oracle_exceed_v12_thr'] = _exceed(T_rec, thr); acc['recursive_oracle'].extend(T_rec)
+            fam['by_seed'][str(seed)] = rec
+            susp, clean = (gate['susp'], gate['clean']) if active else ([], [])
+            if active:
+                fam['n_base_seeds_active'] += 1
+                p_win_f, p_win_o = passive_full[:S.N_WINDOW], p_obs24[:S.N_WINDOW]
+                obs_t = _mask_max_t(p_win_o, inter_obs, susp, clean); rec['observed_Tmax'] = obs_t
+                rec['observed_Tmax_exceed_v12_thr'] = (obs_t > thr if (thr is not None and obs_t is not None and math.isfinite(float(obs_t))) else None)
+                acc['observed_Tmax'].append(obs_t)
+                T_raw = restricted_perm_max_abs_t(p_win_o, inter_obs, susp, clean, lags=(1, 2), n_perm=int(n_perm), seed=seed+7)
+                rec['fixed_x_raw'] = _qsum(T_raw); rec['fixed_x_raw_exceed_v12_thr'] = _exceed(T_raw, thr); acc['fixed_x_raw'].extend(T_raw)
+                for mode, key in (('lev_sqrt', 'fixed_x_lev_sqrt'), ('lev_hc3', 'fixed_x_lev_hc3')):
+                    T = _fixed_x_perm_leverage(p_win_o, inter_obs, susp, clean, int(n_perm), seed+7, mode)
+                    rec[key] = _qsum(T); rec[key+'_exceed_v12_thr'] = _exceed(T, thr); acc[key].extend(T)
+                T_rec = _recursive_signflip(p_win_f, inter_full, susp, clean, int(n_recursive), seed+7)
+                rec['recursive_oracle'] = _qsum(T_rec); rec['recursive_oracle_exceed_v12_thr'] = _exceed(T_rec, thr); acc['recursive_oracle'].extend(T_rec)
+                rec['residual_block_symmetry'] = {'raw': _residual_block_symmetry(p_win_o, inter_obs, susp, clean, 'raw'),
+                    'lev_sqrt': _residual_block_symmetry(p_win_o, inter_obs, susp, clean, 'lev_sqrt'),
+                    'lev_hc3': _residual_block_symmetry(p_win_o, inter_obs, susp, clean, 'lev_hc3'),
+                    'true_innovation': _true_innovation_stats(p_win_f, inter_full)}
+                rec['lag_identity'] = _lag_identity_check(p_win_o, inter_obs, p_win_f, inter_full, susp, clean, seed)
+            # M4a/M4b/M4c: M4b/M4c ALWAYS run for all base_idx x n_mc even if base gate inactive
             mf, mfull, msplit = [], [], []
-            for rep in range(int(n_mc)):
-                k11, ss11 = make_seed(11, f_idx, b_idx, rep, ['mc_fixed_M', 'mc_full_pipeline'])
+            for rep in range(n_mc):
+                methods11 = ['mc_full_pipeline'] + (['mc_fixed_M'] if active else [])
+                k11, ss11 = make_seed(11, f_idx, b_idx, rep, methods11)
                 eps = [e['obs'] for e in _sample_passive_innov(D, m, h, so, S.N_WINDOW+S.N_EXTRA, S.T_EP, ss11)]
-                tf = _mask_max_t(eps[:S.N_WINDOW], inter_obs, susp, clean); ok = bool(tf is not None and math.isfinite(float(tf)))
-                rej = (bool(ok and float(tf) > float(thr)) if thr is not None else None)
-                mf.append({'replicate': int(rep), 'seed_key': list(k11), 'active': True, 'evaluable': ok,
-                           'Tmax': (float(tf) if ok else None), 'rejected': rej, 'm_susp': len(susp)})
-                if ok: acc['mc_fixed_M'].append(float(tf))
+                if active:
+                    tf = _mask_max_t(eps[:S.N_WINDOW], inter_obs, susp, clean); ok = bool(tf is not None and math.isfinite(float(tf)))
+                    rej = (bool(ok and float(tf) > float(thr)) if thr is not None else None)
+                    mf.append({'replicate': int(rep), 'seed_key': list(k11), 'active': True, 'evaluable': ok,
+                        'Tmax': (float(tf) if ok else None), 'rejected': rej, 'm_susp': len(susp),
+                        'target_scope': 'conditional_on_active_base_M_and_fixed_do', 'method_condition': 'fixed_M_from_active_base_gate',
+                        'rejection_event': (rejection_event_name if rej is not None else None)})
+                    if ok: acc['mc_fixed_M'].append(float(tf))
                 gf = _run_gate(name, eps, inter_obs); fok = False; ft = None; frej = False if thr is not None else None
                 if gf['active']:
                     tv = _mask_max_t(eps[:S.N_WINDOW], inter_obs, gf['susp'], gf['clean'])
@@ -351,7 +389,9 @@ def run_pilot(families, n_perm, n_recursive, n_mc, out_path):
                     frej = (bool(fok and ft > float(thr)) if thr is not None else None)
                 mfull.append({'replicate': int(rep), 'seed_key': list(k11), 'gate_active': bool(gf['active']),
                     'active': bool(gf['active']), 'evaluable': fok, 'Tmax': ft, 'rejected': frej, 'm_susp': gf['m_susp'],
-                    'lag2_edges': gf.get('lag2_edges', [])})
+                    'lag2_edges': gf.get('lag2_edges', []), 'target_scope': 'conditional_on_fixed_do',
+                    'method_condition': 'reselect_M_per_replicate', 'rejection_event': (rejection_event_name if frej is not None else None),
+                    'invalid_reason': (None if (not gf['active'] or fok) else 'nonfinite_Tmax_or_regression_invalid')})
                 if fok: acc['mc_full_pipeline'].append(ft)
                 k12, ss12 = make_seed(12, f_idx, b_idx, rep, ['mc_gate_split:gate'])
                 eps_g = [e['obs'] for e in _sample_passive_innov(D, m, h, so, S.N_WINDOW+S.N_EXTRA, S.T_EP, ss12)]
@@ -364,29 +404,55 @@ def run_pilot(families, n_perm, n_recursive, n_mc, out_path):
                     srej = (bool(sok and st > float(thr)) if thr is not None else None)
                 msplit.append({'replicate': int(rep), 'gate_seed_key': list(k12), 'test_seed_key': tk,
                     'gate_active': bool(gg['active']), 'active': bool(gg['active']), 'evaluable': sok,
-                    'Tmax': st, 'rejected': srej, 'm_susp': gg['m_susp'], 'lag2_edges': gg.get('lag2_edges', [])})
+                    'Tmax': st, 'rejected': srej, 'm_susp': gg['m_susp'], 'lag2_edges': gg.get('lag2_edges', []),
+                    'target_scope': 'conditional_on_fixed_do', 'method_condition': 'independent_passive_gate_test_split',
+                    'rejection_event': (rejection_event_name if srej is not None else None),
+                    'invalid_reason': (None if (not gg['active'] or sok) else 'nonfinite_Tmax_or_regression_invalid')})
                 if sok: acc['mc_gate_split'].append(st)
+            expected_mf = n_mc if active else 0
+            if len(mf) != expected_mf or len(mfull) != n_mc or len(msplit) != n_mc:
+                raise RuntimeError(f'mc plan/executed mismatch {name} seed={seed}: mf={len(mf)}/{expected_mf} mfull={len(mfull)}/{n_mc} msplit={len(msplit)}/{n_mc}')
             rec['mc_fixed_M_records'] = mf; rec['mc_full_pipeline_records'] = mfull; rec['mc_gate_split_records'] = msplit
+            rec['mc_counts'] = {
+                'mc_fixed_M': {'n_planned': expected_mf, 'n_executed': len(mf), 'n_skipped': 0, 'target_scope': 'conditional_on_active_base_M_and_fixed_do'},
+                'mc_full_pipeline': {'n_planned': n_mc, 'n_executed': len(mfull), 'n_skipped': 0, 'target_scope': 'conditional_on_fixed_do'},
+                'mc_gate_split': {'n_planned': n_mc, 'n_executed': len(msplit), 'n_skipped': 0, 'target_scope': 'conditional_on_fixed_do'},
+                'base_gate_active': active, 'base_gate_inactive_skipped_m4a_mc': (0 if active else n_mc)}
             for rk, recs in (('mc_fixed_M', mf), ('mc_full_pipeline', mfull), ('mc_gate_split', msplit)):
                 vals = [r['Tmax'] for r in recs if r['evaluable']]
                 rec[rk] = _qsum(vals); rec[rk+'_exceed_v12_thr'] = _exceed(vals, thr)
                 rec[rk+'_rates'] = _reject_summary(recs, thr); fam_mc_records[rk].extend(recs)
+                fam_mc_counts[rk]['n_planned'] += int(rec['mc_counts'][rk]['n_planned'])
+                fam_mc_counts[rk]['n_executed'] += int(rec['mc_counts'][rk]['n_executed'])
+                fam_mc_counts[rk]['n_skipped'] += int(rec['mc_counts'][rk]['n_skipped'])
             rec['mc_active_rate'] = {'fixed_M': 1.0, 'full_pipeline': float(np.mean([r['active'] for r in mfull])),
                                      'gate_split': float(np.mean([r['active'] for r in msplit]))}
-            rec['residual_block_symmetry'] = {'raw': _residual_block_symmetry(p_win_o, inter_obs, susp, clean, 'raw'),
-                'lev_sqrt': _residual_block_symmetry(p_win_o, inter_obs, susp, clean, 'lev_sqrt'),
-                'lev_hc3': _residual_block_symmetry(p_win_o, inter_obs, susp, clean, 'lev_hc3'),
-                'true_innovation': _true_innovation_stats(p_win_f, inter_full)}
-            rec['lag_identity'] = _lag_identity_check(p_win_o, inter_obs, p_win_f, inter_full, susp, clean, seed)
-            fam['by_seed'][str(seed)] = rec
-            raw95 = rec['fixed_x_raw']['q95']; rec95 = rec['recursive_oracle']['q95']
             fu = rec['mc_full_pipeline_rates']['unconditional_rejection_rate']; fa = rec['mc_full_pipeline_rates']['active_rate']
-            print(f'[pilot] {name} seed={seed} Tobs={obs_t:.3f} raw_q95={raw95} rec_q95={rec95} full_uncond={fu} full_active={fa}')
+            if active:
+                print(f'[pilot] {name} seed={seed} Tobs={rec["observed_Tmax"]:.3f} raw_q95={rec["fixed_x_raw"]["q95"]} rec_q95={rec["recursive_oracle"]["q95"]} full_uncond={fu} full_active={fa}')
+            else:
+                print(f'[pilot] {name} seed={seed} base_gate=inactive (M0-M3/M4a skipped; M4b/M4c executed) full_uncond={fu} full_active={fa}')
+        fam['n_base_M_eligible'] = fam['n_base_seeds_active']; fam['n_base_M_ineligible'] = len(PILOT_SEEDS) - fam['n_base_seeds_active']
+        fam['mc_counts'] = {
+            'mc_fixed_M': {**fam_mc_counts['mc_fixed_M'], 'n_base_M_eligible': fam['n_base_M_eligible'], 'n_base_M_ineligible': fam['n_base_M_ineligible'], 'target_scope': 'conditional_on_active_base_M_and_fixed_do'},
+            'mc_full_pipeline': {**fam_mc_counts['mc_full_pipeline'], 'target_scope': 'conditional_on_fixed_do; M reselected every replicate'},
+            'mc_gate_split': {**fam_mc_counts['mc_gate_split'], 'target_scope': 'conditional_on_fixed_do; independent passive gate/test split'}}
+        if fam['mc_counts']['mc_full_pipeline']['n_planned'] != len(PILOT_SEEDS)*n_mc or fam['mc_counts']['mc_full_pipeline']['n_executed'] != len(PILOT_SEEDS)*n_mc:
+            raise RuntimeError(f'M4b plan/executed mismatch in {name}: {fam["mc_counts"]["mc_full_pipeline"]}')
+        if fam['mc_counts']['mc_gate_split']['n_executed'] != len(PILOT_SEEDS)*n_mc:
+            raise RuntimeError(f'M4c plan/executed mismatch in {name}: {fam["mc_counts"]["mc_gate_split"]}')
+        if fam['mc_counts']['mc_fixed_M']['n_executed'] != fam['n_base_M_eligible']*n_mc:
+            raise RuntimeError(f'M4a plan/executed mismatch in {name}: {fam["mc_counts"]["mc_fixed_M"]}')
+        for rk in fam_mc_records:
+            if len(fam_mc_records[rk]) != fam['mc_counts'][rk]['n_executed']:
+                raise RuntimeError(f'record count mismatch {rk} in {name}')
         fam['summary'] = {k: _qsum(acc[k]) for k in keys}
         for k in keys:
             if thr is not None: fam['summary'][k]['exceed_v12_thr'] = _exceed(acc[k], thr)
         fam['mc_family_reject_summary'] = {k: _reject_summary(v, thr) for k, v in fam_mc_records.items()}
+        fam['mc_family_exceedance_summary'] = fam['mc_family_reject_summary']
         out['by_family'][name] = fam
+    out['mc_plan_assertions'] = {'all_passed': True, 'rule': 'M4b/M4c records == len(PILOT_SEEDS)*n_mc every family; M4a records == n_base_M_eligible*n_mc'}
     out['seconds'] = round(time.time()-t0, 2); outp = Path(out_path); outp.parent.mkdir(parents=True, exist_ok=True)
     outp.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
     sec = out['seconds']
@@ -396,16 +462,17 @@ def dry_run(families, n_perm, n_recursive, n_mc):
     grid = _verify_seed_grid(families, n_mc)
     print(json.dumps({'mode': 'dry-run (no DGP sampled; no pilot/formal seed executed)',
         'script': 'experiments/ax_math_00_24_r30_pilot_v2.py',
-        'status': 'draft revised for GPT R32 P0/P1; requires GPT/DeepSeek approval before --run-pilot',
+        'status': 'draft revised for GPT R32/R34/R35; requires GPT approval before --run-pilot',
         'pilot_seeds': list(PILOT_SEEDS), 'families': list(families),
         'methods': ['M0 observed', 'M1 fixed-X raw', 'M2 fixed-X lev_sqrt/lev_hc3', 'M3 oracle recursive sign-flip rebuilding X',
-                    'M4a MC fixed M', 'M4b MC full-pipeline reselect M', 'M4c MC independent gate/test split', 'M5 DGP equivalence + all-regression lag identity'],
+                    'M4a MC fixed M (active-base only; conditional)', 'M4b MC reselect M each rep (conditional_on_fixed_do; pair-family max-T exceedance, NOT edge FWER)', 'M4c MC independent gate/test split (conditional_on_fixed_do)', 'M5 DGP equivalence + all-regression lag identity'],
         'n_perm_fixed': int(n_perm), 'n_recursive': int(n_recursive), 'n_mc': int(n_mc),
         'synth_seed_scheme': 'SeedSequence([master,kind,f_idx,b_idx,rep,stream]); no integer offset collision',
         'seed_grid_check': grid,
-        'full_pipeline_fwer_definition': 'denominator = all MC replicates; inactive replicate rejected=false; conditional-on-active reported separately',
+        'pair_family_exceedance_definition': 'pair-family max-T > v1.2 reference threshold; NOT edge-level FWER; denominator = all planned MC replicates; inactive rejected=false; active-invalid separately conservative; conditional-on-active separate',
+        'mc_plan_rule': 'M4b/M4c run for every base_idx x n_mc even if base gate inactive; M4a only active base gate; fail closed on count mismatch',
         'pair_channel_scope': 'pilot studies pair-diff max|t| only; does not claim all-lag2 coverage',
-        'q99_caution': 'nominal 800 MC replicates/family; q99 unstable; do not decide on single q99',
+        'q99_caution': 'nominal 800 MC replicates/family (M4a only active base); q99 unstable; do not decide on single q99',
         'forbidden_seed_check': {'pilot_overlap': sorted(set(PILOT_SEEDS) & FORBIDDEN), 'n_forbidden_declared': len(FORBIDDEN)}},
         ensure_ascii=False, indent=2)); return 0
 
