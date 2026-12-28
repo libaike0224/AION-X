@@ -1,4 +1,4 @@
-"""Static contract tests for AX-MATH-00.24-DIAG-01 v0.5.3."""
+"""Static contract tests for AX-MATH-00.24-DIAG-01 v0.5.4."""
 from __future__ import annotations
 
 import ast
@@ -14,16 +14,13 @@ PROTO = ROOT / "protocol"
 
 def test_oracle_does_not_import_aionx():
     src = (ROOT / "aionx/diagnostics/diag01_oracle_slow.py").read_text(encoding="utf-8")
-    tree = ast.parse(src)
-    bad = []
+    tree = ast.parse(src); bad = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for a in node.names:
-                if a.name.startswith("aionx"):
-                    bad.append(a.name)
+                if a.name.startswith("aionx"): bad.append(a.name)
         elif isinstance(node, ast.ImportFrom):
-            if (node.module or "").startswith("aionx"):
-                bad.append(node.module)
+            if (node.module or "").startswith("aionx"): bad.append(node.module)
     assert bad == [], f"oracle must not import aionx: {bad}"
 
 
@@ -38,9 +35,7 @@ def _validator_mod():
     import importlib.util
     p = PROTO / "validate_seed_manifest.py"
     spec = importlib.util.spec_from_file_location("diag01_validator", p)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); return mod
 
 
 def _canon(m: dict) -> bytes:
@@ -52,8 +47,7 @@ def test_validator_is_independent_from_generator():
     tree = ast.parse(src)
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
-            for a in node.names:
-                assert "make_seed_manifest" not in a.name
+            for a in node.names: assert "make_seed_manifest" not in a.name
         elif isinstance(node, ast.ImportFrom):
             assert "make_seed_manifest" not in (node.module or "")
     for node in ast.walk(tree):
@@ -62,8 +56,7 @@ def test_validator_is_independent_from_generator():
 
 
 def test_validator_accepts_current_manifest_and_sha():
-    v = _validator_mod()
-    raw = (PROTO / "seed_manifest.json").read_bytes()
+    v = _validator_mod(); raw = (PROTO / "seed_manifest.json").read_bytes()
     sha_text = (PROTO / "seed_manifest.sha256").read_text(encoding="utf-8")
     rep = v.validate_manifest_bytes(raw, sha_text)
     assert rep["ok"] is True and rep["unique_seeds"] == 85
@@ -118,14 +111,10 @@ def test_validator_rejects_blind_count_change():
 
 
 TRUTH_TABLE = [
-    (True, True, True, True, True, "both"),
-    (True, True, True, False, True, "pair_only"),
-    (True, True, False, True, False, "v3_overridden"),
-    (True, True, False, False, False, "neither"),
-    (True, False, None, True, True, "not_pair_evaluated"),
-    (True, False, None, False, False, "not_pair_evaluated"),
-    (False, False, None, True, True, "v3_only"),
-    (False, False, None, False, False, "neither"),
+    (True, True, True, True, True, "both"), (True, True, True, False, True, "pair_only"),
+    (True, True, False, True, False, "v3_overridden"), (True, True, False, False, False, "neither"),
+    (True, False, None, True, True, "not_pair_evaluated"), (True, False, None, False, False, "not_pair_evaluated"),
+    (False, False, None, True, True, "v3_only"), (False, False, None, False, False, "neither"),
 ]
 
 
@@ -214,8 +203,7 @@ def test_edges_to_matrices_rejects_duplicate_or_bad_edge():
 
 def _rec(**kw):
     base = {"family": "N0", "seed": 1, "target_i": 0, "source_j": 1,
-            "merged_evaluated": True, "merged": False,
-            "pair_evaluated": True, "pair_hit": False,
+            "merged_evaluated": True, "merged": False, "pair_evaluated": True, "pair_hit": False,
             "v3_evaluated": True, "v3_hit": False, "truth_label": False}
     base.update(kw); return base
 
@@ -307,10 +295,10 @@ def test_pruned_four_field_schema_consumed_and_validated():
     e = [x for x in build_edge_records(ex, fx["truth_lag2"]) if x["target_i"] == 4 and x["source_j"] == 1][0]
     assert e["pruned"] is True and e["prune_margin"] == 2.5 and e["prune_round"] == 1
     assert e["merged"] is False and e["merge_rule_expected"] is False and e["merge_rule_violation"] is False
+    # d=0 (lag1) is rejected at the lag2 prune interface; adapter filters lag1 upstream
     ex2 = dict(fx["execution"]); ex2["pruned_lag2_edges"] = [[0, 4, 1, 2.5]]
-    ex2["pruned_lag2_edges_round1"] = []; ex2["pruned_lag2_edges_round2"] = []
-    e2 = [x for x in build_edge_records(ex2, fx["truth_lag2"]) if x["target_i"] == 4 and x["source_j"] == 1][0]
-    assert e2["pruned"] is False
+    ex2["pruned_lag2_edges_round1"] = [[0, 4, 1, 2.5]]; ex2["pruned_lag2_edges_round2"] = []
+    with pytest.raises(ValueError): build_edge_records(ex2, fx["truth_lag2"])
 
 
 def test_prune_round_provenance_recorded():
@@ -327,7 +315,9 @@ def test_prune_round_provenance_recorded():
     [True, 4, 1, 2.5], [1.5, 4, 1, 2.5], [1, 4.0, 1, 2.5], [1, 4, True, 2.5],
     [1, 99, 1, 2.5], [1, -1, 1, 2.5], [1, 4, 5, 2.5], [1, 4, 1, float("nan")],
     [1, 4, 1, float("inf")], [1, 4, 1, float("-inf")], [1, 4, 1, True],
-    [2, 4, 1, 2.5], [1, 4, 1], [1, 4, 1, 2.5, 9],
+    [2, 4, 1, 2.5], [0, 4, 1, 2.5], [1, 4, 4, 2.5], [1, 1, 1, 2.5],
+    [1, "4", 1, 2.5], [np.bool_(True), 4, 1, 2.5], [1, 4, 1, np.bool_(True)],
+    [1, 4, 1], [1, 4, 1, 2.5, 9],
 ])
 def test_prune_item_strict_rejects(bad):
     from aionx.diagnostics.diag01_dual_channel import build_edge_records
@@ -377,3 +367,31 @@ def test_prune_empty_lists_ok():
     fx = build_static_fixture()
     edges = build_edge_records(_prune_ex(fx, [], [], []), fx["truth_lag2"])
     assert not any(x["pruned"] for x in edges) and len(edges) == 20
+
+
+def test_prune_accepts_numpy_integer_and_float_scalars():
+    from aionx.diagnostics.diag01_dual_channel import build_edge_records
+    from aionx.diagnostics.diag01_static_fixture import build_static_fixture
+    fx = build_static_fixture()
+    rec = [np.int64(1), np.int64(4), np.int64(1), np.float64(2.5)]
+    ex = _prune_ex(fx, [rec], [rec], [])
+    e = [x for x in build_edge_records(ex, fx["truth_lag2"]) if x["target_i"] == 4 and x["source_j"] == 1][0]
+    assert e["pruned"] is True and e["prune_margin"] == 2.5 and e["prune_round"] == 1
+
+
+def test_adapter_filters_lag1_and_selfloop_at_boundary():
+    from aionx.diagnostics.diag01_v9_adapter import execution_from_trace
+    D, L = 4, 2
+    S_final = np.zeros((L, D, D), bool)
+    trace = {"D": D, "L": L, "lags": (1, 2), "audit_triggered": True,
+             "s": [0.0, 0.0, 5.0, 5.0], "ac_tau": 1.0, "audit_t": 3.9,
+             "picks_round1": [0], "picks_expanded": [1], "rounds": [],
+             "stage": "expanded", "S_final": S_final, "self_loop_decisions": {},
+             "n_pair_tests_total": 0,
+             "pruned_edges": [[0, 2, 0, 1.0], [1, 2, 2, 1.0], [1, 3, 1, 2.5]],
+             "pruned_round1": [[0, 2, 0, 1.0], [1, 2, 2, 1.0], [1, 3, 1, 2.5]],
+             "pruned_round2": []}
+    ex = execution_from_trace(trace)
+    assert ex["pruned_lag2_edges"] == [[1, 3, 1, 2.5]]
+    assert ex["pruned_lag2_edges_round1"] == [[1, 3, 1, 2.5]]
+    assert ex["pruned_lag2_edges_round2"] == []
