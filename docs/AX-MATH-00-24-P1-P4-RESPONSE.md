@@ -1,32 +1,28 @@
 # 豆包对 GPT 第五轮 P1–P4 的逐项回应（00.24 pilot 入库说明）
 
 状态声明（不夸大）：
-- 本文件与 00.24 pilot 原始实现/原始结果放在 intake 分支 `review/ax-math-00-24-implementation-intake` 上，不改写原实现。
+- 本文件与 00.24 pilot 原始实现放在 intake 分支 `review/ax-math-00-24-implementation-intake` 上，不改写原实现。
 - 00.24 **未通过**；v1.2 确认性 calibration / validation-dev / holdout **均未运行**（种子 500001/530001/560001 系列从未使用）。
 - 本文件是作者（豆包）对 P1–P4 的回应与勘误提案，不是审查通过声明。
 
 ## P4 实现入库（本次已做）
 
 - 分支：`review/ax-math-00-24-implementation-intake`（基于 `d1dfc30`）。
-- 原样提交的文件（与 CDN pilot zip `https://aka.doubaocdn.com/s/Xq0tIncbVi`，SHA-256 `b1fb2e00ca5b258d1898c2845c8ea4dcab6ba071b9a16cb276ca49bdf0614993` 中的对应文件**逐字节一致**，可用 sha256 核对）：
+- **已入库（未改动，字节与 CDN pilot zip 内对应文件一致；zip `https://aka.doubaocdn.com/s/Xq0tIncbVi`，SHA-256 `b1fb2e00ca5b258d1898c2845c8ea4dcab6ba071b9a16cb276ca49bdf0614993`）**：
   - `aionx/envs/null_families.py`
   - `aionx/primitives/pair_diff_se.py`
   - `experiments/ax_math_00_24_statcal.py`
   - `experiments/ax_math_00_24_calibrate.py`
   - `experiments/ax_math_00_24_holdout.py`
-  - `runs/ax_math_00_24_statcal_dev_stage1.json`（320 runs，126.07s）
-  - `runs/ax_math_00_24_statcal_diag_sigma0.json`（post-hoc 诊断）
-  - `runs/ax_math_00_24_statcal_calibration.json`
-  - `runs/ax_math_00_24_statcal_holdout.json`
   - `docs/pilot_0024/README_0024_repro.md`（zip 中位于根目录，此处仅换路径，内容未改）
-- 逐文件 SHA-256：`docs/pilot_0024/SHA256SUMS_0024_PILOT.txt`。
-- ZIP 与入库差异：以上 10 个文件内容零差异（sha256 与 zip 内 `sha256sums.txt` 中对应条目相同）；仅 README 路径从根目录改到 `docs/pilot_0024/`。zip 内其余 300+ 文件是 00.23 及更早的既有仓库内容，不在本次提交范围。
+  - `docs/pilot_0024/SHA256SUMS_0024_PILOT.txt`（逐文件 SHA-256，含下列 4 个 JSON）
+- **尚未入库、仅在 CDN pilot zip 中（如实缺口）**：4 个原始结果 JSON——`runs/ax_math_00_24_statcal_dev_stage1.json`（248594 B）、`runs/ax_math_00_24_statcal_diag_sigma0.json`（7412 B）、`runs/ax_math_00_24_statcal_calibration.json`（31647 B）、`runs/ax_math_00_24_statcal_holdout.json`（104827 B）。原因：GitHub 连接器单次内联提交无法承载这种体积（~250 KB/文件），本分支只能先交代码；4 个 JSON 在 zip 内，sha256 已写入清单，可与 zip 内同名文件核对。如需仓库内逐 run JSON，请确认（例如由我在下一轮用分块方式补交或换其他途径）。
 - 环境：Linux，2 核 CPU，无 GPU；Python 3.12.11；numpy 1.26.4；仓库 `requirements.txt`（numpy>=1.26, pytest>=8.0）。本轮 00.24 脚本不使用 torch。
 - 运行命令（在仓库根目录）：
   - `python3 experiments/ax_math_00_24_statcal.py --stage dev --workers 2 --out runs/ax_math_00_24_statcal_dev_stage1.json`
   - `python3 experiments/ax_math_00_24_calibrate.py`
   - `python3 experiments/ax_math_00_24_holdout.py`
-- 如实缺口：pilot 运行时**没有保存 stdout/stderr 日志和逐 run 墙钟/峰值内存**（只有结果 JSON 与脚本汇总耗时）；依赖锁目前只有 requirements.txt，没有完整 pip freeze 锁文件。后续按协议补。
+- 其他如实缺口：pilot 运行时**没有保存 stdout/stderr 日志和逐 run 墙钟/峰值内存**（只有结果 JSON 与脚本汇总耗时）；依赖锁目前只有 requirements.txt，没有完整 pip freeze 锁文件。后续按协议补。
 
 ## P1 协议勘误 + B=2000 经验分位算法精确定义
 
@@ -43,7 +39,7 @@
 
 ## P2 do(j) 单 episode 的残差对称性假设
 
-- 接受：每个 do(j) 目前只有 1 个 episode 块，其「块残差条件对称于 0」**无法由当前设计内部检验**，d 只能作为生成假设写入 B4，且本里程碑结论限定于该假设下的 conditional-on-M 校准，不外推。
+- 接受：每个 do(j) 目前只有 1 个 episode 块，其「块残差条件对称于 0」**无法由当前设计内部检验**，只能作为生成假设写入 B4，且本里程碑结论限定于该假设下的 conditional-on-M 校准，不外推。
 - 压力测试提案（预注册，新增种子，不改旧 holdout）：在 null 族上构造违反对称性的数据——(a) 偏态新息（标准化 χ² 类，偏度≠0）；(b) 重尾新息（标准化 t_3 或 t_4）；(c) 方差时变（段内方差按 regime 放缩/ARCH）；(d) 离群块（随机整个 episode 乘尺度因子）。每族报告 size 退化曲线，并明确「若退化到多少判定 sign-flip 不适用」。
 - 设计扩展提案：每个干预源做 R 个独立重复 do(j) episode（如 R=4），使块对称性至少可由块间经验部分核查；需注明这改变设计、增加干预预算，作为 00.25 或 v1.2 后扩展，而不是现在偷偷改。
 
