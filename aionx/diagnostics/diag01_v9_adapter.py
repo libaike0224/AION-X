@@ -3,9 +3,12 @@
 v0.5.3: trace records pruned_round1/pruned_round2 separately while keeping the
 merged pruned_edges list identical to the production run for verification;
 passive no-audit prune path labels its single pass as round1.
+v0.5.5: trace prune tuple boundary is strict: validate raw types/finite before
+filtering lag1/self-loop; no lossy int/float coercion.
 """
 from __future__ import annotations
 
+import math
 from typing import Any
 
 import numpy as np
@@ -169,6 +172,32 @@ def _replay_v9_with_trace(prev_S, passive_window, extra_passive, inter_by_node, 
     return trace
 
 
+def _trace_prune_lag2(trace: dict, key: str, D: int) -> list[list]:
+    """Contract boundary v0.5.5: strictly validate raw trace prune tuples, then
+    drop lag1 (d==0) and self-loops (i==j). No lossy int/float coercion."""
+    out: list[list] = []
+    for item in trace.get(key, []) or []:
+        if not isinstance(item, (list, tuple)) or len(item) != 4:
+            raise ValueError(f"trace {key} item must be [d,i,j,margin], got {item!r}")
+        d_, i_, j_, m_ = item
+        for name, v in (("d", d_), ("i", i_), ("j", j_)):
+            if isinstance(v, (bool, np.bool_)) or not isinstance(v, (int, np.integer)):
+                raise ValueError(f"trace {key} {name} must be integer scalar, got {v!r}")
+        if isinstance(m_, (bool, np.bool_)) or not isinstance(m_, (int, float, np.integer, np.floating)):
+            raise ValueError(f"trace {key} margin must be numeric scalar, got {m_!r}")
+        mf = float(m_)
+        if not math.isfinite(mf):
+            raise ValueError(f"trace {key} margin must be finite, got {m_!r}")
+        d_i, i_i, j_i = int(d_), int(i_), int(j_)
+        if d_i not in (0, 1):
+            raise ValueError(f"trace {key} d must be 0 or 1, got {d_!r}")
+        if not (0 <= i_i < D and 0 <= j_i < D):
+            raise ValueError(f"trace {key} index out of range [0,{D}): ({i_},{j_})")
+        if d_i == 1 and i_i != j_i:
+            out.append([d_i, i_i, j_i, mf])
+    return out
+
+
 def execution_from_trace(trace: dict) -> dict:
     D = int(trace["D"])
     L = int(trace["L"])
@@ -242,15 +271,9 @@ def execution_from_trace(trace: dict) -> dict:
         "pair_evaluated_edges": sorted(pair_evaluated_edges, key=lambda t: (t[1], t[0])),
         "pair_scores": {(int(i), int(j)): float(v) for (i, j), v in pair_scores.items()},
         "excluded_reason_counts": reasons,
-        "pruned_lag2_edges": [[int(d_), int(i), int(j_), float(m_)]
-                              for (d_, i, j_, m_) in trace.get("pruned_edges", [])
-                              if int(d_) == 1 and int(i) != int(j_)],
-        "pruned_lag2_edges_round1": [[int(d_), int(i), int(j_), float(m_)]
-                                     for (d_, i, j_, m_) in trace.get("pruned_round1", [])
-                                     if int(d_) == 1 and int(i) != int(j_)],
-        "pruned_lag2_edges_round2": [[int(d_), int(i), int(j_), float(m_)]
-                                     for (d_, i, j_, m_) in trace.get("pruned_round2", [])
-                                     if int(d_) == 1 and int(i) != int(j_)],
+        "pruned_lag2_edges": _trace_prune_lag2(trace, "pruned_edges", D),
+        "pruned_lag2_edges_round1": _trace_prune_lag2(trace, "pruned_round1", D),
+        "pruned_lag2_edges_round2": _trace_prune_lag2(trace, "pruned_round2", D),
         "self_loop_decisions": trace.get("self_loop_decisions", {}),
         "n_pair_tests_total": int(trace.get("n_pair_tests_total", 0)),
         "S_final": trace.get("S_final"),
