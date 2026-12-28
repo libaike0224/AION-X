@@ -1,0 +1,319 @@
+"""AX-MATH-00.24-DIAG-01 v0.5 real v9 execution adapter (trace + verified replay).
+
+STATUS: written for static review only. NOT executed. Per GPT 8137184232 current
+permission is L0/L1: no pytest / oracle / smoke / benchmark / diagnostic run.
+
+Why this module exists (GPT P7 / DeepSeek R9 B-04):
+  `adapt_triggered_adaptive_v9` in production calls `audit_edges_v6` TWICE with
+  subsets: round 1 uses `sub1 = {j: inter[j] for j in picks_round1}` and the
+  expanded round uses `sub2 = {j: inter[j] for j in picks_expanded}`. It never
+  passes the full `inter_by_node`. The old DIAG-01 helper called
+  `audit_edges_v6` with the full `inter_by_node`, so its `merged` rows could
+  differ from the real run (`S_final`). This adapter:
+    1) runs the real `adapt_triggered_adaptive_v9(...)` once;
+    2) deterministically replays the SAME v9 control flow (same learner, same
+       gate, same picks, same two audit calls, same self-loop post-processing)
+       collecting per-round trace: picks, audited sources, S_lag2, v3_lag2 raw
+       channel, log_lag2 pair scores, pair_nodes, n_pair_tests;
+    3) verifies replay vs real run: S_final identical (np.array_equal), fixed
+       picks_round1/picks_expanded identical, stage identical, audit flag
+       identical, self_loop_decisions identical, n_pair_tests identical,
+       audit_log identical. Any mismatch raises RuntimeError (stop condition).
+    4) `execution_from_trace` converts the verified trace into the evaluation
+       universe used by `diag01_dual_channel.build_report`:
+         U_v3 = {(i,j): i != j, j in audited_sources}, audited_sources =
+                 picks_round1 U picks_expanded (actual calls of this run);
+         pair_evaluated(i,j) = actual log entry (1,i,j) with finite best[i]
+                 produced in the round that audited source j;
+         merged(i,j) = S_final[1,i,j] from the real run;
+         v3_hit(i,j) = raw v3/2SLS decision for the same audited source set
+                 (recomputed by calling audit_edges_v3 on the same sub-round,
+                 deterministic, before pair overwrite);
+         edges outside U_v3 (unaudited sources) are NOT in any confusion matrix;
+         they are reported via excluded_reason_counts["source_not_audited"].
+       Self-loops (i == j) are excluded from U_all by protocol; they are handled
+       by v9's own-lag channel and recorded in `self_loop_decisions`.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+import numpy as np
+
+from aionx.primitives.adaptive_budget import BUDGET
+from aionx.primitives.adaptive_budget_v2 import prune_passive_columns
+from aionx.primitives.adaptive_budget_v3 import (clean_parents_ok_v3,
+                                                 count_high_ac_additions_v3,
+                                                 unverified_high_ac_edges_v3)
+from aionx.primitives.adaptive_budget_v4 import CC_THRESHOLD, confound_trigger_v2
+from aionx.primitives.adaptive_budget_v6 import (AUDIT_T, audit_edges_v3)
+from aionx.primitives.adaptive_budget_v9 import adapt_triggered_adaptive_v9, audit_edges_v6
+from aionx.primitives.change_audit import AC_THRESHOLD, AUDIT_THRESHOLD
+from aionx.primitives.ebce import EBCELearner
+from aionx.primitives.ebce_active import edge_margins, refit_with_structure
+from aionx.primitives.rcs import AC_TAU, COV_BONUS, TEMP, risk_coverage_scores, select_probes
+
+
+def _lag2_log(log: dict) -> dict[tuple[int, int], float]:
+    return {(int(i), int(j)): float(v) for (d, i, j), v in log.items() if int(d) == 1}
+
+
+def _replay_v9_with_trace(prev_S, passive_window, extra_passive, inter_by_node, obs_dim: int,
+                          lags=(1,), ridge: float = 1e-6,
+                          ac_threshold: float = AC_THRESHOLD,
+                          cc_threshold: float = CC_THRESHOLD,
+                          audit_threshold: float = AUDIT_THRESHOLD,
+                          audit_t: float = AUDIT_T,
+                          budget: int = BUDGET, ac_tau: float = AC_TAU,
+                          cov_bonus: float = COV_BONUS, temp: float = TEMP,
+                          prune_delta: float = 0.0) -> dict:
+    """Exact replay of adapt_triggered_adaptive_v9 control flow WITH trace capture."""
+    D = int(obs_dim)
+    plist = list(passive_window)
+    learner = EBCELearner(D, lags=tuple(lags), ridge=float(ridge))
+    if prev_S is not None:
+        learner.S = np.array(prev_S, dtype=bool)
+    learner.fit(plist)
+    audit, s, ac_raw, cc = confound_trigger_v2(learner, plist, cc_threshold=cc_threshold)
+    L = int(learner.L)
+    trace: dict[str, Any] = {
+        "D": D, "L": L, "lags": tuple(int(x) for x in learner.lags),
+        "audit_triggered": bool(audit), "s": [float(x) for x in s],
+        "ac_tau": float(ac_tau), "audit_t": float(audit_t),
+        "picks_round1": [], "picks_expanded": [],
+        "stage": "passive", "rounds": [], "self_loop_decisions": {},
+        "n_pair_tests_total": 0, "coverage_forced": False,
+        "certified_round1": None, "audit_log": None,
+        "pruned_edges": [], "n_pruned": 0,
+        "max_abs_pair_t": 0.0, "n_iv_tests": 0,
+    }
+    if not audit:
+        extended = plist + list(extra_passive)
+        learner.fit(extended)
+        S_final = np.array(learner.S, dtype=bool)
+        if prune_delta > 0.0:
+            S_final, remp = prune_passive_columns(learner, S_final, extended, set(), prune_delta)
+            trace["pruned_edges"] = [[int(d), int(i), int(j_), float(m)]
+                                     for (d, i, j_, m) in remp]
+            trace["n_pruned"] = len(remp)
+        trace["S_final"] = S_final
+        return trace
+
+    margins = edge_margins(learner, plist)
+    score = risk_coverage_scores(learner, s, margins, ac_tau=ac_tau, cov_bonus=cov_bonus, temp=temp)
+    picks_r1 = [int(j) for j in select_probes(score, int(budget))]
+    sub1 = {int(j): list(inter_by_node[int(j)]) for j in picks_r1}
+    S1, log1, info1 = audit_edges_v6(learner, sub1, threshold=audit_threshold, s=s,
+                                     ac_tau=ac_tau, t_threshold=audit_t, passive_eps=plist)
+    V1, _vlog1, _vinfo1 = audit_edges_v3(learner, sub1, threshold=audit_threshold, s=s,
+                                         ac_tau=ac_tau, t_threshold=audit_t)
+    trace["picks_round1"] = list(picks_r1)
+    trace["rounds"].append({
+        "round": 1, "sources": list(picks_r1),
+        "merged_lag2": (S1[1].copy() if L >= 2 else None),
+        "v3_lag2": (V1[1].copy() if L >= 2 else None),
+        "log_lag2": _lag2_log(log1),
+        "n_pair_tests": int(info1.get("n_pair_tests", 0)),
+        "pair_nodes": [int(k) for k in info1.get("pair_nodes", [])],
+        "n_tests": int(info1.get("n_tests", 0)),
+    })
+    trace["n_pair_tests_total"] += int(info1.get("n_pair_tests", 0))
+    trace["max_abs_pair_t"] = max(trace["max_abs_pair_t"], float(info1.get("max_abs_pair_t", 0.0)))
+    trace["n_iv_tests"] += int(info1.get("n_tests", 0))
+    own_all = {k_: tuple(v_) for k_, v_ in info1["own_t"].items()}
+    audited = set(picks_r1)
+    if prune_delta > 0.0:
+        S1, _rem1 = prune_passive_columns(learner, S1, plist, audited, prune_delta)
+        trace["pruned_edges"].extend([[int(d), int(i), int(j_), float(m)]
+                                      for (d, i, j_, m) in _rem1])
+    additions = count_high_ac_additions_v3(learner.S, S1, s, cc_threshold)
+    unverified = unverified_high_ac_edges_v3(S1, s, audited, cc_threshold)
+    parents_ok = clean_parents_ok_v3(S1, s, ac_tau, cc_threshold)
+    certified = bool(parents_ok and not unverified)
+    trace["certified_round1"] = certified
+    coverage_forced = False
+    if certified and L >= 2:
+        coverage_forced = True
+    trace["coverage_forced"] = bool(coverage_forced)
+    if certified and not coverage_forced:
+        stage = "round1"
+        S_final, log = S1, dict(log1)
+        picks_exp: list[int] = []
+    else:
+        stage = "expanded"
+        doubt_cols = sorted({int(j) for (_, j) in unverified})
+        picks_exp = [int(j) for j in range(D)
+                     if int(j) not in audited and (float(s[j]) < float(ac_tau) or int(j) in doubt_cols)]
+        sub2 = {int(j): list(inter_by_node[int(j)]) for j in picks_exp}
+        S2, log2, info2 = audit_edges_v6(learner, sub2, threshold=audit_threshold, s=s,
+                                         ac_tau=ac_tau, t_threshold=audit_t, passive_eps=plist)
+        V2, _vlog2, _vinfo2 = audit_edges_v3(learner, sub2, threshold=audit_threshold, s=s,
+                                             ac_tau=ac_tau, t_threshold=audit_t)
+        trace["picks_expanded"] = list(picks_exp)
+        trace["rounds"].append({
+            "round": 2, "sources": list(picks_exp),
+            "merged_lag2": (S2[1].copy() if L >= 2 else None),
+            "v3_lag2": (V2[1].copy() if L >= 2 else None),
+            "log_lag2": _lag2_log(log2),
+            "n_pair_tests": int(info2.get("n_pair_tests", 0)),
+            "pair_nodes": [int(k) for k in info2.get("pair_nodes", [])],
+            "n_tests": int(info2.get("n_tests", 0)),
+        })
+        trace["n_pair_tests_total"] += int(info2.get("n_pair_tests", 0))
+        trace["max_abs_pair_t"] = max(trace["max_abs_pair_t"], float(info2.get("max_abs_pair_t", 0.0)))
+        trace["n_iv_tests"] += int(info2.get("n_tests", 0))
+        for k_, v_ in info2["own_t"].items():
+            if k_ not in own_all or v_[0] > own_all[k_][0]:
+                own_all[k_] = tuple(v_)
+        S_final = np.array(S1, dtype=bool)
+        for j in picks_exp:
+            S_final[:, :, j] = S2[:, :, j]
+        audited_all = audited | set(picks_exp)
+        if prune_delta > 0.0:
+            S_final, _rem2 = prune_passive_columns(learner, S_final, plist, audited_all, prune_delta)
+            trace["pruned_edges"].extend([[int(d), int(i), int(j_), float(m)]
+                                          for (d, i, j_, m) in _rem2])
+        trace["n_pruned"] = len(trace["pruned_edges"])
+        log = dict(log1)
+        log.update(log2)
+    self_loop_decisions: dict[str, dict] = {}
+    for (d_idx, i_), (abst, st, jj) in sorted(own_all.items()):
+        new_val = bool(float(abst) >= float(audit_t))
+        old_val = bool(S_final[d_idx, i_, i_])
+        S_final[d_idx, i_, i_] = new_val
+        self_loop_decisions[f"{int(d_idx)},{int(i_)},{int(i_)}"] = {
+            "abs_t": float(abst), "t": float(st), "j": int(jj),
+            "old": bool(old_val), "new": bool(new_val)}
+        log[(int(d_idx), int(i_), int(i_))] = float(st)
+    trace["stage"] = stage
+    trace["S_final"] = S_final
+    trace["self_loop_decisions"] = self_loop_decisions
+    trace["audit_log"] = {f"{int(k[0])},{int(k[1])},{int(k[2])}": float(v) for k, v in log.items()}
+    trace["_additions"] = int(additions)
+    return trace
+
+
+def execution_from_trace(trace: dict) -> dict:
+    """Convert a v9 trace into the audit evaluation universe (pure, no execution)."""
+    D = int(trace["D"])
+    L = int(trace["L"])
+    lags = tuple(int(x) for x in trace["lags"])
+    s = [float(x) for x in trace["s"]]
+    ac_tau = float(trace["ac_tau"])
+    susp = sorted(int(k) for k in range(D) if s[k] >= ac_tau)
+    susp_set = set(susp)
+    picks_r1 = [int(j) for j in trace.get("picks_round1", [])]
+    picks_exp = [int(j) for j in trace.get("picks_expanded", [])]
+    audited_sources = sorted(set(picks_r1) | set(picks_exp))
+    by_j: dict[int, dict] = {}
+    for r in trace.get("rounds", []):
+        for j in r.get("sources", []):
+            by_j[int(j)] = r
+    v3_hits: set[tuple[int, int]] = set()
+    merged_hits: set[tuple[int, int]] = set()
+    pair_evaluated_edges: set[tuple[int, int]] = set()
+    pair_scores: dict[tuple[int, int], float] = {}
+    S_final = trace.get("S_final")
+    for j in audited_sources:
+        r = by_j.get(j)
+        if r is None:
+            continue
+        if r.get("v3_lag2") is not None:
+            V = np.asarray(r["v3_lag2"], bool)
+            for i in range(D):
+                if i != j and bool(V[i, j]):
+                    v3_hits.add((int(i), int(j)))
+        if S_final is not None and L >= 2:
+            for i in range(D):
+                if i != j and bool(np.asarray(S_final, bool)[1, i, j]):
+                    merged_hits.add((int(i), int(j)))
+        if j not in susp_set and len(susp) >= 2 and L == 2 and lags == (1, 2):
+            for (i, jj), val in (r.get("log_lag2") or {}).items():
+                if jj == j and i in susp_set and np.isfinite(float(val)):
+                    pair_evaluated_edges.add((int(i), int(j)))
+                    pair_scores[(int(i), int(j))] = float(val)
+    # excluded reasons over U_all = {(i,j): i != j}
+    reasons = {"source_not_audited": 0, "pair_not_in_susp": 0, "pair_source_in_susp": 0,
+               "pair_susp_lt2": 0, "pair_channel_disabled": 0,
+               "pair_regression_invalid": 0, "pair_not_evaluated_other": 0}
+    for j in range(D):
+        for i in range(D):
+            if i == j:
+                continue
+            if j not in audited_sources:
+                reasons["source_not_audited"] += 1
+                continue
+            if (i, j) in pair_evaluated_edges:
+                continue
+            if i not in susp_set:
+                reasons["pair_not_in_susp"] += 1
+            elif j in susp_set:
+                reasons["pair_source_in_susp"] += 1
+            elif len(susp) < 2:
+                reasons["pair_susp_lt2"] += 1
+            elif not (L == 2 and lags == (1, 2)):
+                reasons["pair_channel_disabled"] += 1
+            elif j in audited_sources:
+                reasons["pair_regression_invalid"] += 1
+            else:
+                reasons["pair_not_evaluated_other"] += 1
+    return {
+        "D": D, "L": L, "lags": lags, "s": s, "ac_tau": ac_tau,
+        "susp": susp,
+        "t_threshold": float(trace["audit_t"]),
+        "audit_triggered": bool(trace.get("audit_triggered", False)),
+        "stage": trace.get("stage"),
+        "picks_round1": picks_r1, "picks_expanded": picks_exp,
+        "audited_sources": audited_sources,
+        "v3_lag2_hits": sorted(v3_hits),
+        "merged_lag2_hits": sorted(merged_hits),
+        "pair_evaluated_edges": sorted(pair_evaluated_edges),
+        "pair_scores": {(int(i), int(j)): float(v) for (i, j), v in pair_scores.items()},
+        "excluded_reason_counts": reasons,
+        "pruned_lag2_edges": [[int(d_), int(i), int(j_), float(m_)]
+                              for (d_, i, j_, m_) in trace.get("pruned_edges", [])
+                              if int(d_) == 1 and int(i) != int(j_)],
+        "self_loop_decisions": trace.get("self_loop_decisions", {}),
+        "n_pair_tests_total": int(trace.get("n_pair_tests_total", 0)),
+        "S_final": trace.get("S_final"),
+    }
+
+
+def run_v9_with_trace(prev_S, passive_window, extra_passive, inter_by_node, obs_dim: int,
+                      lags=(1,), ridge: float = 1e-6,
+                      ac_threshold: float = AC_THRESHOLD,
+                      cc_threshold: float = CC_THRESHOLD,
+                      audit_threshold: float = AUDIT_THRESHOLD,
+                      audit_t: float = AUDIT_T,
+                      budget: int = BUDGET, ac_tau: float = AC_TAU,
+                      cov_bonus: float = COV_BONUS, temp: float = TEMP,
+                      prune_delta: float = 0.0, verify: bool = True) -> dict:
+    """Run real adapt_triggered_adaptive_v9 + verified replay trace.
+
+    Returns {"trace": trace, "execution": execution, "verification": {...}, "run": res}
+    `res` keeps the production return dict (minus mutable learner for clarity is kept).
+    Raises RuntimeError if the replay does not match the real run.
+    """
+    kwargs = dict(prev_S=prev_S, passive_window=passive_window, extra_passive=extra_passive,
+                  inter_by_node=inter_by_node, obs_dim=obs_dim, lags=lags, ridge=ridge,
+                  ac_threshold=ac_threshold, cc_threshold=cc_threshold,
+                  audit_threshold=audit_threshold, audit_t=audit_t, budget=budget,
+                  ac_tau=ac_tau, cov_bonus=cov_bonus, temp=temp, prune_delta=prune_delta)
+    res = adapt_triggered_adaptive_v9(**kwargs)
+    trace = _replay_v9_with_trace(**kwargs)
+    ver: dict[str, bool] = {
+        "S_equal": bool(np.array_equal(np.asarray(res["S"], bool), np.asarray(trace["S_final"], bool))),
+        "stage_equal": res.get("stage") == trace.get("stage"),
+        "audit_equal": bool(res.get("audit")) == bool(trace.get("audit_triggered")),
+        "picks_round1_equal": list(res.get("picks_round1", [])) == list(trace.get("picks_round1", [])),
+        "picks_expanded_equal": list(res.get("picks_expanded", [])) == list(trace.get("picks_expanded", [])),
+        "n_pair_tests_equal": int(res.get("n_pair_tests", 0)) == int(trace.get("n_pair_tests_total", 0)),
+        "self_loop_equal": res.get("self_loop_decisions", {}) == trace.get("self_loop_decisions", {}),
+        "audit_log_equal": res.get("audit_log") == trace.get("audit_log"),
+        "n_pruned_equal": int(res.get("n_pruned", 0)) == int(trace.get("n_pruned", 0)),
+        "pruned_edges_equal": res.get("pruned_edges", []) == trace.get("pruned_edges", []),
+    }
+    if verify and not all(ver.values()):
+        raise RuntimeError(f"v9 replay verification failed: {ver}")
+    execution = execution_from_trace(trace)
+    return {"trace": trace, "execution": execution, "verification": ver, "run": res}
