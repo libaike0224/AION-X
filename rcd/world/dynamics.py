@@ -1,4 +1,4 @@
-"Reproducible synthetic dynamical world for AION-X RCD M0.
+"""Reproducible synthetic dynamical world for AION-X RCD M0.
 
 The public generator returns observations only. Ground truth is available only
 through the explicitly named oracle generator for evaluator/test code.
