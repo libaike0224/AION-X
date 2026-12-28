@@ -1,8 +1,9 @@
-"""AX-MATH-00.24-DIAG-01 v0.5.3 dual-channel per-edge audit (pair vs v3/2SLS).
+"""AX-MATH-00.24-DIAG-01 v0.5.4 dual-channel per-edge audit (pair vs v3/2SLS).
 
-v0.5.3: strict prune parser per GPT R18 / DeepSeek R20: d/i/j strict int (no bool/float),
-lag d whitelist {0,1}, i/j in [0,D), finite numeric margin, duplicate prune edges rejected,
-round1/round2 disjoint, main==round1 U round2 with identical margins, deterministic round map.
+v0.5.4: lag2 prune interface strictly accepts d==1 only, i!=j, 0<=i,j<D;
+d/i/j accept Python/NumPy integer scalars but reject bool/float/str; margin numeric finite;
+duplicate prune edges rejected; round1/round2 disjoint; main==round1 U round2 with identical margins.
+Lag1/self-loop filtering is adapter-boundary responsibility (tested separately).
 """
 from __future__ import annotations
 
@@ -122,17 +123,19 @@ def _parse_prune_item(item, D: int, label: str):
         raise ValueError(f"{label} item must be [d,i,j,margin], got {item!r}")
     d_, i_, j_, m_ = item
     for name, v in (("d", d_), ("i", i_), ("j", j_)):
-        if isinstance(v, bool) or not isinstance(v, int):
-            raise ValueError(f"{label} {name} must be strict int (not bool/float), got {v!r}")
-    if isinstance(m_, bool) or not isinstance(m_, (int, float)):
-        raise ValueError(f"{label} margin must be numeric (not bool), got {m_!r}")
+        if isinstance(v, (bool, np.bool_)) or not isinstance(v, (int, np.integer)):
+            raise ValueError(f"{label} {name} must be integer scalar (not bool/float/str), got {v!r}")
+    if isinstance(m_, (bool, np.bool_)) or not isinstance(m_, (int, float, np.integer, np.floating)):
+        raise ValueError(f"{label} margin must be numeric (not bool/str), got {m_!r}")
     mf = float(m_)
     if not math.isfinite(mf):
         raise ValueError(f"{label} margin must be finite, got {m_!r}")
-    if d_ not in (0, 1):
-        raise ValueError(f"{label} d must be 0 (lag1) or 1 (lag2), got {d_!r}")
-    if not (0 <= i_ < int(D) and 0 <= j_ < int(D)):
+    if int(d_) != 1:
+        raise ValueError(f"{label} d must be 1 for lag2 prune interface, got {d_!r}")
+    if not (0 <= int(i_) < int(D) and 0 <= int(j_) < int(D)):
         raise ValueError(f"{label} i/j out of range [0,{D}), got ({i_},{j_})")
+    if int(i_) == int(j_):
+        raise ValueError(f"{label} self-loop edge is illegal for lag2 prune: ({i_},{j_})")
     return int(d_), int(i_), int(j_), mf
 
 
@@ -140,8 +143,6 @@ def _parse_prune_dict(items, D: int, label: str) -> dict[tuple[int, int], float]
     out: dict[tuple[int, int], float] = {}
     for item in items or []:
         d_, i_, j_, m_ = _parse_prune_item(item, D, label)
-        if d_ != 1 or i_ == j_:
-            continue
         key = (i_, j_)
         if key in out:
             raise ValueError(f"{label} duplicate prune edge {key}")
@@ -193,20 +194,11 @@ def build_edge_records(execution: dict, truth_lag2: np.ndarray | None = None) ->
                 e = {
                     "target_i": int(i), "source_j": int(j),
                     "in_susp": bool(i in susp),
-                    "v3_evaluated": False,
-                    "pair_evaluated": False,
-                    "merged_evaluated": False,
-                    "pair_hit": None,
-                    "pair_score_best_i": None,
-                    "v3_hit": None,
-                    "merged": None,
-                    "pruned": False,
-                    "prune_margin": None,
-                    "prune_round": None,
-                    "audited_decision_expected": None,
-                    "merge_rule_expected": None,
-                    "merge_rule_violation": False,
-                    "decision_source": "not_evaluated",
+                    "v3_evaluated": False, "pair_evaluated": False, "merged_evaluated": False,
+                    "pair_hit": None, "pair_score_best_i": None, "v3_hit": None, "merged": None,
+                    "pruned": False, "prune_margin": None, "prune_round": None,
+                    "audited_decision_expected": None, "merge_rule_expected": None,
+                    "merge_rule_violation": False, "decision_source": "not_evaluated",
                     "raw_channel_state": "NA",
                     "truth_label": None if truth_lag2 is None else bool(np.asarray(truth_lag2, bool)[i, j]),
                 }
@@ -230,16 +222,12 @@ def build_edge_records(execution: dict, truth_lag2: np.ndarray | None = None) ->
             e = {
                 "target_i": int(i), "source_j": int(j),
                 "in_susp": bool(i in susp),
-                "v3_evaluated": True,
-                "pair_evaluated": bool(pe),
-                "merged_evaluated": True,
-                "pair_hit": ph,
-                "pair_score_best_i": score,
-                "v3_hit": bool(v3_hit),
-                "merged": bool(merged),
+                "v3_evaluated": True, "pair_evaluated": bool(pe), "merged_evaluated": True,
+                "pair_hit": ph, "pair_score_best_i": score,
+                "v3_hit": bool(v3_hit), "merged": bool(merged),
                 "pruned": bool(is_pruned),
                 "prune_margin": None if not is_pruned else float(pruned[(i, j)]),
-                "prune_round": None if not is_pruned else pruned_round.get((i, j)),
+                "prune_round": None if not is_pruned else pruned_round[(i, j)],
                 "audited_decision_expected": None if audited_expected is None else bool(audited_expected),
                 "merge_rule_expected": None if expected is None else bool(expected),
                 "merge_rule_violation": bool(merged != expected),
@@ -326,13 +314,9 @@ def build_report(edges: list[dict], D: int, truth_lag2: np.ndarray | None = None
         "n_edges_in_U_v3": int(sum(1 for e in edges if e.get("v3_evaluated", True))),
         "n_edges_pair_evaluated": int(sum(1 for e in edges if e.get("pair_evaluated", False))),
         "categories": cat_counts,
-        "v3_overridden_TP": int(ov_tp),
-        "v3_overridden_FP": int(ov_fp),
-        "confusion": conf,
-        "fp_breakdown": fb,
-        "run_fp_attribution": rfa,
-        "merge_rule_violations": violations,
-        "excluded_reason_counts": excluded,
+        "v3_overridden_TP": int(ov_tp), "v3_overridden_FP": int(ov_fp),
+        "confusion": conf, "fp_breakdown": fb, "run_fp_attribution": rfa,
+        "merge_rule_violations": violations, "excluded_reason_counts": excluded,
         "assertions": {
             "merge_rule_violations_zero": violations == 0,
             "mask_equals_edge_set": True,
