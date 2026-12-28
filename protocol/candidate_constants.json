@@ -1,0 +1,9 @@
+{
+  "status": "CANDIDATE_NOT_FROZEN",
+  "note": "All values are candidate constants pending pre-registered scale/ill-conditioning/cross-env tests; code must not treat them as frozen protocol constants.",
+  "rcond": {"value": 1e-15, "status": "candidate_TBD"},
+  "rss_tol_rel": {"value": 1e-12, "status": "candidate_TBD"},
+  "tolerance": {"atol": 1e-9, "rtol": 1e-10, "status": "candidate_TBD"},
+  "cluster_effective_clusters_note": "P+1 = 17 (16 passive + 1 do(j) block); CR0 asymptotic justification NOT claimed; exploratory only",
+  "conditional_on_M": true
+}
