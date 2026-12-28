@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AX-MATH-00.24-DIAG-01 seed manifest generator (protocol v0.3).
+"""AX-MATH-00.24-DIAG-01 seed manifest generator (protocol v0.5; manifest_version DIAG-01-v0.4).
 
 Deterministic generator for `protocol/seed_manifest.json`.
 Canonicalization: json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
