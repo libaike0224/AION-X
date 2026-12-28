@@ -1,0 +1,10 @@
+GPU: NVIDIA GeForce RTX 4090 D, driver 580.105.08, 24564 MiB, idle 0 MiB / 0% util / 20.59 W / 31 C
+torch: 2.8.0+cu128, cuda_available True, cuda_version 12.8, device mem 23.52 GiB, cc 8.9
+python 3.12.3, numpy 2.3.2
+CPU: AMD EPYC 9754 128-Core Processor, 256 logical CPUs visible in container
+Mem: 755 GiB total, 131 GiB used, 591 GiB available (container view)
+Disk /root/autodl-tmp: 50G total, 35G used, 16G avail (70%)
+user root; uptime load average 71.20 70.98 68.32 (shared host, 256 CPUs)
+container hostname: autodl-container-54a349a934-b3324943
+workdir: /root/autodl-tmp/aionx_audit/doubao_v05_l2
+code: codeload tarball of a27957469aec33d8c894e8d8316930526ce73e66, no .git metadata in container; file sha256 matched commit raw

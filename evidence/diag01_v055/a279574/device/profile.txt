@@ -1,0 +1,6 @@
+cProfile of probe_v05_l2.py on clean a279574 (seeds 999011-999020, OMP_NUM_THREADS=1):
+3926032 function calls in 6.581 s (probe main 4.955 s under profiler; unprofiled probe 4.027 s)
+Top cumulative: run_v9_with_trace 4.487s/10; _replay_v9_with_trace 2.430s/10; audit_edges_v6 2.254s/40; adapt_triggered_adaptive_v9 2.054s/10; _bic 1.634s/20470; _ols 1.611s/20710; _search_node 1.253s/160; pair_diff_lag_t 1.247s/120; _iv_lag_t_both 1.188s/1680; sample_passive 0.428s/10
+Top tottime: _ols 1.039s; pair_diff_lag_t 0.994s; _iv_lag_t_both 0.707s; sample_passive 0.428s
+GPU sampling during probe: 0 %, 0 MiB, 20.49-20.52 W (7 samples; GPU not used)
+Note: matrices are tiny (D=8, T_EP=200, many 1-2 row OLS/IV calls); bottleneck is Python/NumPy call overhead and tiny linalg, not GPU-width tensor work.

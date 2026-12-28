@@ -1,0 +1,5 @@
+serial_10_wall_s 18.29
+parallel_10_wall_s 2.713
+speedup 6.74
+method: 10 independent isolated probe processes (one seed each, 999011-999020), same clean a279574, OMP_NUM_THREADS=1, subprocess.Popen parallel 10; all rc=0; serial includes per-process Python/torch import overhead (~1.4s each)
+GPU utilization after parallel run: 0 %, 0 MiB, 20.47 W
