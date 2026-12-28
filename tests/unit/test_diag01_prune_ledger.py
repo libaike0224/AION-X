@@ -234,3 +234,63 @@ def test_adapter_rejects_n_pruned_mismatch_and_invalid_type():
     ex = execution_from_trace(ok)
     assert ex["n_pruned_raw"] == 1
     assert ex["prune_counts"]["main"]["raw_records"] == 1
+
+
+@pytest.mark.parametrize("kind,bad", [
+    ("target_i", True),
+    ("target_i", 1.5),
+    ("source_j", "1"),
+    ("target_i", 99),
+    ("source_j", -1),
+    ("selfloop", None),
+])
+def test_ledger_rejects_illegal_edge_key_types_ranges_selfloop_direct(kind, bad):
+    fx = build_static_fixture()
+    ev = [1, 4, 1, 2.5]
+    ex = _prune_ex(fx, [ev], [ev], [])
+    edges = build_edge_records(ex, fx["truth_lag2"])
+    e = edges[0]
+    if kind == "selfloop":
+        e["target_i"] = e["source_j"]
+    else:
+        e[kind] = bad
+    with pytest.raises(ValueError):
+        build_prune_ledger(ex, edges)
+
+
+def _ex_with_valid_counts(fx):
+    ev = [1, 4, 1, 2.5]
+    ex = _prune_ex(fx, [ev], [ev], [])
+    ex["n_pruned_raw"] = 1
+    m = {"raw_records": 1, "filtered_lag1": 0, "filtered_selfloop": 0, "lag2_edges": 1}
+    z = {"raw_records": 0, "filtered_lag1": 0, "filtered_selfloop": 0, "lag2_edges": 0}
+    ex["prune_counts"] = {"main": dict(m), "round1": dict(m), "round2": dict(z),
+                          "raw_records": 1, "lag1_filtered": 0,
+                          "selfloop_filtered": 0, "lag2_edges": 1,
+                          "main_equals_round1_plus_round2": True}
+    return ex
+
+
+@pytest.mark.parametrize("scope,field,bad", [
+    ("main", "raw_records", True),
+    ("main", "filtered_lag1", 1.5),
+    ("round1", "filtered_selfloop", "1"),
+    ("round2", "lag2_edges", -1),
+    ("main", "lag2_edges", np.bool_(True)),
+    ("round1", "raw_records", float("nan")),
+])
+def test_consumer_rejects_illegal_prune_count_types(scope, field, bad):
+    fx = build_static_fixture()
+    ex = _ex_with_valid_counts(fx)
+    ex["prune_counts"][scope][field] = bad
+    with pytest.raises(ValueError):
+        build_edge_records(ex)
+
+
+@pytest.mark.parametrize("bad", [True, 1.5, "1", -1, np.bool_(True)])
+def test_consumer_rejects_illegal_n_pruned_raw_type(bad):
+    fx = build_static_fixture()
+    ex = _ex_with_valid_counts(fx)
+    ex["n_pruned_raw"] = bad
+    with pytest.raises(ValueError):
+        build_edge_records(ex)
