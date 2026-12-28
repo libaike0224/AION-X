@@ -103,12 +103,12 @@
 当前研究纲领可写为混合动力系统：
 
 [
-Z=(X,R,M,G),qquad dot Z=F_	heta(Z,U)
+Z=(X,R,M,G), ;  dot Z=F_	heta(Z,U)
 ]
 
 [
 G^+=mathcal R_	heta(G,Z,U)
-quad 	ext{当}quad phi_	heta(Z,U)ge 0
+	ext{当}quad phi_	heta(Z,U)≥ 0
 ]
 
 其中：
@@ -136,8 +136,8 @@ quad 	ext{当}quad phi_	heta(Z,U)ge 0
 关系边 (e_{ij}) 有自己的状态 (r_{ij})，而不是只由端点嵌入即时计算：
 
 [
-dot x_i=f_x(x_i,u_i,{r_{ij}}),qquad
-dot r_{ij}=f_r(r_{ij},x_i,x_j,epsilon_{ij})
+dx_i/dt=f_x(x_i,u_i,{r_{ij}}),qquad
+dr_ij/dt=f_r(r_{ij},x_i,x_j,ε_ij)
 ]
 
 [
@@ -155,7 +155,7 @@ G^+=mathcal R(G,r,x)
 ### 候选 P2：预测误差触发的事件驱动计算
 
 [
-epsilon_t=y_t-hat y_t,qquad
+ε_t = y_t − ŷ_t,qquad
 	ext{event}_t=mathbb 1[epsilon_t^	op Wepsilon_t>	au]
 ]
 
@@ -170,8 +170,8 @@ epsilon_t=y_t-hat y_t,qquad
 ### 候选 P3：有界记忆巩固与可逆压缩
 
 [
-M_{t+1}=mathcal C(M_t,Delta_t),quad
-mathcal D(M_{t+1},q)approx mathcal D(M_tcupDelta_t,q)
+M_{t+1}=C(M_t,Δ_t),quad
+D(M_{t+1},q)≈ mathcal D(M_t∪Delta_t,q)
 ]
 
 在固定记忆预算内，把经验压缩成可查询的关系/事件结构，并记录可恢复的来源和损失界。
