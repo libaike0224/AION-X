@@ -267,7 +267,7 @@ def execution_from_trace(trace: dict) -> dict:
         "audited_sources": audited_sources,
         "v3_lag2_hits": sorted(v3_hits),
         "merged_lag2_hits": sorted(merged_hits),
-        "pair_evaluated_edges": sorted(pair_evaluated_edges),
+        "pair_evaluated_edges": sorted(pair_evaluated_edges, key=lambda t: (t[1], t[0])),
         "pair_scores": {(int(i), int(j)): float(v) for (i, j), v in pair_scores.items()},
         "excluded_reason_counts": reasons,
         "pruned_lag2_edges": [[int(d_), int(i), int(j_), float(m_)]
