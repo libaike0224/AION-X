@@ -177,6 +177,24 @@ def _prune_round_map(execution: dict, D: int) -> dict[tuple[int, int], int]:
     return m
 
 
+def _strict_nonneg_int(v, label: str) -> int:
+    if isinstance(v, (bool, np.bool_)) or not isinstance(v, (int, np.integer)):
+        raise ValueError(f"{label} must be integer scalar (not bool/float/str), got {v!r}")
+    iv = int(v)
+    if iv < 0:
+        raise ValueError(f"{label} must be non-negative, got {v!r}")
+    return iv
+
+
+def _strict_edge_index(v, label: str, D: int) -> int:
+    if isinstance(v, (bool, np.bool_)) or not isinstance(v, (int, np.integer)):
+        raise ValueError(f"{label} must be integer scalar (not bool/float/str), got {v!r}")
+    iv = int(v)
+    if not (0 <= iv < D):
+        raise ValueError(f"{label} out of range [0,{D}), got {v!r}")
+    return iv
+
+
 def _validate_prune_counts(execution: dict) -> dict | None:
     """P0-A: validate raw/filtered prune counts in the consumer layer."""
     pc = execution.get("prune_counts")
@@ -188,24 +206,31 @@ def _validate_prune_counts(execution: dict) -> dict | None:
         c = pc.get(scope)
         if not isinstance(c, dict):
             raise ValueError(f"prune_counts missing scope {scope}")
-        raw = int(c["raw_records"])
-        lag1 = int(c["filtered_lag1"])
-        selfloop = int(c["filtered_selfloop"])
-        lag2 = int(c["lag2_edges"])
+        raw = _strict_nonneg_int(c.get("raw_records"), f"prune_counts {scope}.raw_records")
+        lag1 = _strict_nonneg_int(c.get("filtered_lag1"), f"prune_counts {scope}.filtered_lag1")
+        selfloop = _strict_nonneg_int(c.get("filtered_selfloop"), f"prune_counts {scope}.filtered_selfloop")
+        lag2 = _strict_nonneg_int(c.get("lag2_edges"), f"prune_counts {scope}.lag2_edges")
         if raw != lag1 + selfloop + lag2:
             raise ValueError(f"prune_counts {scope} raw != filtered_lag1 + filtered_selfloop + lag2_edges")
-    main, r1, r2 = pc["main"], pc["round1"], pc["round2"]
-    if int(main["raw_records"]) != int(r1["raw_records"]) + int(r2["raw_records"]):
+    main = {k: _strict_nonneg_int(pc["main"].get(k), f"prune_counts main.{k}")
+            for k in ("raw_records", "filtered_lag1", "filtered_selfloop", "lag2_edges")}
+    r1 = {k: _strict_nonneg_int(pc["round1"].get(k), f"prune_counts round1.{k}")
+          for k in ("raw_records", "filtered_lag1", "filtered_selfloop", "lag2_edges")}
+    r2 = {k: _strict_nonneg_int(pc["round2"].get(k), f"prune_counts round2.{k}")
+          for k in ("raw_records", "filtered_lag1", "filtered_selfloop", "lag2_edges")}
+    if main["raw_records"] != r1["raw_records"] + r2["raw_records"]:
         raise ValueError("prune_counts main raw_records != round1 + round2 raw_records")
     if (
-        int(main["filtered_lag1"]) != int(r1["filtered_lag1"]) + int(r2["filtered_lag1"])
-        or int(main["filtered_selfloop"]) != int(r1["filtered_selfloop"]) + int(r2["filtered_selfloop"])
-        or int(main["lag2_edges"]) != int(r1["lag2_edges"]) + int(r2["lag2_edges"])
+        main["filtered_lag1"] != r1["filtered_lag1"] + r2["filtered_lag1"]
+        or main["filtered_selfloop"] != r1["filtered_selfloop"] + r2["filtered_selfloop"]
+        or main["lag2_edges"] != r1["lag2_edges"] + r2["lag2_edges"]
     ):
         raise ValueError("prune_counts main filtered/lag2 counts != round1 + round2")
     n_raw = execution.get("n_pruned_raw")
-    if n_raw is not None and int(n_raw) != int(main["raw_records"]):
-        raise ValueError(f"n_pruned_raw={n_raw} != prune_counts main raw_records={main['raw_records']}")
+    if n_raw is not None:
+        n_raw_i = _strict_nonneg_int(n_raw, "n_pruned_raw")
+        if n_raw_i != main["raw_records"]:
+            raise ValueError(f"n_pruned_raw={n_raw_i} != prune_counts main raw_records={main['raw_records']}")
     return pc
 
 
@@ -219,7 +244,13 @@ def build_prune_ledger(execution: dict, edges: list[dict]) -> dict:
     edge_by_key: dict[tuple[int, int], dict] = {}
     pruned_edges: dict[tuple[int, int], dict] = {}
     for e in edges:
-        key = (int(e["target_i"]), int(e["source_j"]))
+        if not isinstance(e, dict):
+            raise ValueError(f"edge record must be a dict, got {type(e).__name__}")
+        ti = _strict_edge_index(e.get("target_i"), "edge target_i", D)
+        sj = _strict_edge_index(e.get("source_j"), "edge source_j", D)
+        if ti == sj:
+            raise ValueError(f"self-loop edge record is illegal: ({ti}, {sj})")
+        key = (ti, sj)
         if key in edge_by_key:
             raise ValueError(f"duplicate edge record key {key}")
         edge_by_key[key] = e
