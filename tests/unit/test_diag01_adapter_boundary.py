@@ -42,3 +42,55 @@ def test_adapter_malformed_round_list_rejected_before_consumer():
     tr["pruned_round2"] = [[1, 3, 1, float("nan")]]
     with pytest.raises(ValueError):
         execution_from_trace(tr)
+
+
+@pytest.mark.parametrize("bad", [
+    [[np.bool_(True), 3, 1, 2.5]], [[1, np.bool_(True), 1, 2.5]],
+    [[1, 3, np.bool_(True), 2.5]], [[1, 3, 1, np.bool_(True)]],
+    [[1, 3, 1, float("-inf")]], [[1, 3, 1, np.float32(np.nan)]],
+    [[1, 3, 1, np.float64(np.inf)]],
+])
+def test_adapter_rejects_numpy_bool_and_nonfinite(bad):
+    from aionx.diagnostics.diag01_v9_adapter import execution_from_trace
+    with pytest.raises(ValueError):
+        execution_from_trace(_adapter_trace_with_pruned(bad))
+
+
+@pytest.mark.parametrize("key,bad", [
+    ("pruned_round1", [[1, 3.5, 1, 2.5]]),
+    ("pruned_round1", [[1, 4, 1, 2.5]]),
+    ("pruned_round2", [["1", 3, 1, 2.5]]),
+    ("pruned_round2", [[1, -1, 1, 2.5]]),
+])
+def test_adapter_malformed_round1_or_round2_rejected(key, bad):
+    from aionx.diagnostics.diag01_v9_adapter import execution_from_trace
+    tr = _adapter_trace_with_pruned([[1, 3, 1, 2.5]])
+    tr[key] = bad
+    with pytest.raises(ValueError):
+        execution_from_trace(tr)
+
+
+def _valid_adapter_trace(**over):
+    tr = _adapter_trace_with_pruned([[1, 3, 1, 2.5]])
+    tr["D"] = 4; tr["susp"] = [2, 3]
+    tr.update(over)
+    return tr
+
+
+def test_adapter_to_consumer_duplicate_prune_edge_rejected():
+    from aionx.diagnostics.diag01_v9_adapter import execution_from_trace
+    from aionx.diagnostics.diag01_dual_channel import build_edge_records
+    dup = [[1, 3, 1, 2.5], [1, 3, 1, 2.5]]
+    tr = _valid_adapter_trace(pruned_edges=dup, pruned_round1=dup, pruned_round2=[])
+    ex = execution_from_trace(tr)
+    with pytest.raises(ValueError):
+        build_edge_records(ex)
+
+
+def test_adapter_to_consumer_main_round_mismatch_rejected():
+    from aionx.diagnostics.diag01_v9_adapter import execution_from_trace
+    from aionx.diagnostics.diag01_dual_channel import build_edge_records
+    tr = _valid_adapter_trace(pruned_edges=[[1, 3, 1, 2.5]], pruned_round1=[], pruned_round2=[])
+    ex = execution_from_trace(tr)
+    with pytest.raises(ValueError):
+        build_edge_records(ex)
