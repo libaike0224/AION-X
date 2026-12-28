@@ -1,11 +1,9 @@
-"""AX-MATH-00.24-DIAG-01 v0.5.1 dual-channel per-edge audit (pair vs v3/2SLS).
+"""AX-MATH-00.24-DIAG-01 v0.5.2 dual-channel per-edge audit (pair vs v3/2SLS).
 
-v0.5.1 fixes from 4090 L2 real run (30 passed / 4 failed at 234bd4ea):
-  * merge_rule_lag2 validates pair_evaluated/pair_hit consistency before the
-    v3_hit-is-None early return (test_illegal_merge_semantics_raise).
-  * build_edge_records now emits all U_all edges; sources not audited in this
-    run are emitted with v3_evaluated=False / category not_evaluated so that
-    category sums equal D*(D-1) and not_evaluated is explicit.
+v0.5.2 fixes from GPT R14 / DeepSeek R18:
+  * G14-01: pruned_lag2_edges must be [d,i,j,margin] four-field records;
+    unknown lengths raise ValueError (no silent ignore); lag1/self-loop skipped;
+    prune_round provenance kept via pruned_lag2_edges_round1/round2.
 """
 from __future__ import annotations
 
@@ -15,24 +13,13 @@ import numpy as np
 
 LAG_IDX = 1  # row index of lag 2 when lags=(1,2)
 
-# Seven-state category set (mutually exclusive over legal states).
-# GPT R10: at least pair_only / v3_only / both / neither / v3_overridden /
-# not_pair_evaluated (+ not_evaluated for edges outside U_v3).
 CATEGORIES = ("pair_only", "v3_only", "both", "neither", "v3_overridden",
               "not_pair_evaluated", "not_evaluated")
-# Categories whose edges were evaluated by the pair channel.
 PAIR_EVALUATED_CATEGORIES = ("pair_only", "both", "neither", "v3_overridden")
 
 
 def merge_rule_lag2(i: int, susp_set: set[int], pair_hit: bool | None,
                     v3_hit: bool | None, pair_evaluated: bool | None = None) -> bool | None:
-    """v9 code fact with explicit not-evaluated semantics.
-
-    - if v3 itself was not evaluated -> None;
-    - if pair channel actually evaluated this edge (i in susp and finite best[i])
-      -> pair decision overwrites v3 (pair_hit must be bool);
-    - otherwise -> v3 decision is kept.
-    """
     pe = bool(pair_evaluated) if pair_evaluated is not None else (pair_hit is not None)
     if pe:
         if int(i) not in susp_set:
@@ -50,7 +37,6 @@ def merge_rule_lag2(i: int, susp_set: set[int], pair_hit: bool | None,
 
 
 def classify_edge(e: dict) -> str:
-    """Seven-state category of one edge record (raises on illegal combinations)."""
     v3e = e.get("v3_evaluated", e.get("v3_hit") is not None)
     pe = bool(e.get("pair_evaluated", False))
     vh = e.get("v3_hit")
@@ -77,15 +63,12 @@ def classify_edge(e: dict) -> str:
         return "neither"
     if ph is not None:
         raise ValueError("pair_evaluated=False requires pair_hit=None")
-    # rows 5/6: i in susp, pair not evaluated -> v3 decision is preserved,
-    # but the state is distinct from v3_only (row 7, i not in susp).
     if e.get("in_susp") is True:
         return "not_pair_evaluated"
     return "v3_only" if vh else "neither"
 
 
 def classify_edges(edges: list[dict]) -> dict[str, list[dict]]:
-    """Split edge dicts into the seven categories using classify_edge()."""
     cats: dict[str, list[dict]] = {c: [] for c in CATEGORIES}
     for e in edges:
         cats[classify_edge(e)].append(e)
@@ -93,22 +76,18 @@ def classify_edges(edges: list[dict]) -> dict[str, list[dict]]:
 
 
 def confusion(pred: np.ndarray, truth: np.ndarray, mask: np.ndarray | None = None) -> dict[str, int]:
-    """Binary confusion matrix on lag2 matrix; mask=True restricts to evaluated edges."""
     pred = np.asarray(pred, dtype=bool)
     truth = np.asarray(truth, dtype=bool)
-    if mask is None:
-        m = np.ones_like(pred, dtype=bool)
-    else:
-        m = np.asarray(mask, dtype=bool)
-    tp = int(np.sum(m & pred & truth))
-    fp = int(np.sum(m & pred & ~truth))
-    fn = int(np.sum(m & ~pred & truth))
-    tn = int(np.sum(m & ~pred & ~truth))
-    return {"tp": tp, "fp": fp, "fn": fn, "tn": tn}
+    m = np.ones_like(pred, dtype=bool) if mask is None else np.asarray(mask, dtype=bool)
+    return {
+        "tp": int(np.sum(m & pred & truth)),
+        "fp": int(np.sum(m & pred & ~truth)),
+        "fn": int(np.sum(m & ~pred & truth)),
+        "tn": int(np.sum(m & ~pred & ~truth)),
+    }
 
 
 def edges_to_matrices(edges: list[dict], D: int) -> dict[str, Any]:
-    """Rebuild per-channel masks/predictions from edges; assert set equality."""
     D = int(D)
     seen: set[tuple[int, int]] = set()
     masks = {k: np.zeros((D, D), dtype=bool) for k in ("v3", "pair", "merged")}
@@ -129,7 +108,6 @@ def edges_to_matrices(edges: list[dict], D: int) -> dict[str, Any]:
         if e.get("pair_evaluated", False):
             masks["pair"][i, j] = True
             preds["pair"][i, j] = bool(e["pair_hit"])
-    # Set-equality assertions: mask edge set == edge-row set for each channel.
     for ch, key in (("v3", "v3_evaluated"), ("pair", "pair_evaluated"), ("merged", "v3_evaluated")):
         from_edges = {(int(e["target_i"]), int(e["source_j"]))
                       for e in edges if bool(e.get(key, e.get("v3_hit") is not None))}
@@ -141,12 +119,6 @@ def edges_to_matrices(edges: list[dict], D: int) -> dict[str, Any]:
 
 
 def build_edge_records(execution: dict, truth_lag2: np.ndarray | None = None) -> list[dict]:
-    """Build per-edge rows for all U_all edges from a real execution record.
-
-    U_v3 = {(i,j): i != j, j in audited_sources of this run} are evaluated edges;
-    edges with j not audited are still emitted with v3_evaluated=False and
-    category "not_evaluated" so that category sums equal D*(D-1).
-    """
     D = int(execution["D"])
     audited = {int(j) for j in execution["audited_sources"]}
     susp = {int(k) for k in execution["susp"]}
@@ -157,8 +129,20 @@ def build_edge_records(execution: dict, truth_lag2: np.ndarray | None = None) ->
     t_thr = float(execution["t_threshold"])
     pruned = {}
     for item in execution.get("pruned_lag2_edges", []) or []:
-        if len(item) == 3:
-            pruned[(int(item[0]), int(item[1]))] = float(item[2])
+        if not isinstance(item, (list, tuple)) or len(item) != 4:
+            raise ValueError(f"pruned_lag2_edges item must be [d,i,j,margin], got {item!r}")
+        d_, i_, j_, m_ = int(item[0]), int(item[1]), int(item[2]), float(item[3])
+        if d_ != 1 or i_ == j_:
+            continue
+        pruned[(i_, j_)] = m_
+    pruned_round = {}
+    for rnd, key in ((1, "pruned_lag2_edges_round1"), (2, "pruned_lag2_edges_round2")):
+        for item in execution.get(key, []) or []:
+            if not isinstance(item, (list, tuple)) or len(item) != 4:
+                raise ValueError(f"{key} item must be [d,i,j,margin], got {item!r}")
+            d_, i_, j_, _m = int(item[0]), int(item[1]), int(item[2]), float(item[3])
+            if d_ == 1 and i_ != j_:
+                pruned_round[(i_, j_)] = rnd
     edges: list[dict] = []
     for j in range(D):
         for i in range(D):
@@ -177,6 +161,7 @@ def build_edge_records(execution: dict, truth_lag2: np.ndarray | None = None) ->
                     "merged": None,
                     "pruned": False,
                     "prune_margin": None,
+                    "prune_round": None,
                     "audited_decision_expected": None,
                     "merge_rule_expected": None,
                     "merge_rule_violation": False,
@@ -213,6 +198,7 @@ def build_edge_records(execution: dict, truth_lag2: np.ndarray | None = None) ->
                 "merged": bool(merged),
                 "pruned": bool(is_pruned),
                 "prune_margin": None if not is_pruned else float(pruned[(i, j)]),
+                "prune_round": None if not is_pruned else pruned_round.get((i, j)),
                 "audited_decision_expected": None if audited_expected is None else bool(audited_expected),
                 "merge_rule_expected": None if expected is None else bool(expected),
                 "merge_rule_violation": bool(merged != expected),
@@ -227,17 +213,6 @@ def build_edge_records(execution: dict, truth_lag2: np.ndarray | None = None) ->
 
 
 def fp_breakdown(edges: list[dict], truth_lag2: np.ndarray) -> dict[str, int]:
-    """Decompose merged FP edges by channel attribution; assert fp_neither == 0.
-
-    merged FP := v3_evaluated & merged=True & truth=False.
-    Definition (set expressions):
-      fp_from_pair_only = merged FP & pair_evaluated & pair_hit=True & v3_hit=False
-      fp_from_2sls_only = merged FP & not pair_evaluated & v3_hit=True
-      fp_both           = merged FP & pair_evaluated & pair_hit=True & v3_hit=True
-      fp_neither        = merged FP & (pair_hit is not True or not pair_evaluated) & v3_hit is False
-                          -> mathematically empty under the merge rule; asserted 0.
-    A v3_overridden edge has merged=False and is therefore never a merged FP.
-    """
     truth = np.asarray(truth_lag2, bool)
     c = {"fp_from_pair_only": 0, "fp_from_2sls_only": 0, "fp_both": 0, "fp_neither": 0}
     total = 0
@@ -245,8 +220,7 @@ def fp_breakdown(edges: list[dict], truth_lag2: np.ndarray) -> dict[str, int]:
         if not e.get("v3_evaluated", True):
             continue
         i, j = int(e["target_i"]), int(e["source_j"])
-        t = bool(truth[i, j])
-        if bool(e["merged"]) and not t:
+        if bool(e["merged"]) and not bool(truth[i, j]):
             total += 1
             pe = bool(e.get("pair_evaluated", False))
             ph = e.get("pair_hit")
@@ -268,7 +242,6 @@ def fp_breakdown(edges: list[dict], truth_lag2: np.ndarray) -> dict[str, int]:
 
 
 def run_fp_attribution(edges: list[dict], truth_lag2: np.ndarray) -> dict[str, int]:
-    """Per-run FP attribution flags/counts (0/1) for aggregation over active runs."""
     truth = np.asarray(truth_lag2, bool)
     fb = fp_breakdown(edges, truth)
     return {
@@ -283,7 +256,6 @@ def run_fp_attribution(edges: list[dict], truth_lag2: np.ndarray) -> dict[str, i
 
 def build_report(edges: list[dict], D: int, truth_lag2: np.ndarray | None = None,
                  execution: dict | None = None) -> dict:
-    """Aggregate categories / seven-state counts / three confusion matrices / FP breakdown."""
     mats = edges_to_matrices(edges, D)
     masks, preds = mats["masks"], mats["preds"]
     cats = classify_edges(edges)
@@ -297,7 +269,6 @@ def build_report(edges: list[dict], D: int, truth_lag2: np.ndarray | None = None
             c["evaluated"] = int(masks[ch].sum())
             conf[ch] = c
     violations = int(sum(1 for e in edges if bool(e.get("merge_rule_violation", False))))
-    # v3_overridden split by truth
     ov_tp = ov_fp = 0
     if truth_lag2 is not None:
         truth = np.asarray(truth_lag2, bool)
@@ -308,9 +279,7 @@ def build_report(edges: list[dict], D: int, truth_lag2: np.ndarray | None = None
                 ov_fp += 1
     fb = fp_breakdown(edges, truth_lag2) if truth_lag2 is not None else None
     rfa = run_fp_attribution(edges, truth_lag2) if truth_lag2 is not None else None
-    excluded = None
-    if execution is not None:
-        excluded = dict(execution.get("excluded_reason_counts", {}))
+    excluded = None if execution is None else dict(execution.get("excluded_reason_counts", {}))
     return {
         "D": int(D),
         "n_edges_in_U_v3": int(sum(1 for e in edges if e.get("v3_evaluated", True))),
@@ -325,17 +294,13 @@ def build_report(edges: list[dict], D: int, truth_lag2: np.ndarray | None = None
         "excluded_reason_counts": excluded,
         "assertions": {
             "merge_rule_violations_zero": violations == 0,
-            "mask_equals_edge_set": True,  # enforced inside edges_to_matrices
+            "mask_equals_edge_set": True,
             "fp_neither_zero": True if fb is None else fb["fp_neither"] == 0,
         },
     }
 
 
 def dual_channel_audit(execution: dict, truth_mask: np.ndarray | None = None) -> dict:
-    """Full audit from a real v9 execution record (see diag01_v9_adapter).
-
-    truth_mask: (L, D, D) bool; lag2 slice used. If None, confusion/fp fields are empty.
-    """
     D = int(execution["D"])
     truth_lag2 = None if truth_mask is None else np.asarray(truth_mask, bool)[LAG_IDX]
     edges = build_edge_records(execution, truth_lag2)
