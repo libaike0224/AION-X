@@ -16,10 +16,15 @@ All RNG streams are explicit and independent; no global RNG is used.
 
 from __future__ import annotations
 
+import hashlib
+import json
+import platform
 from dataclasses import asdict, dataclass
 from typing import Any, Dict, Optional
 
 import numpy as np
+
+GENERATOR_VERSION = "sgcd_r44_probe_v1"
 
 
 @dataclass(frozen=True)
@@ -42,6 +47,12 @@ class ProbeConfig:
     u_j: float = 0.0
     do_xj_phase3: float = 1.0
     oracle_threshold: float = 0.05
+    # Non-ancestor autonomous node k: independent of i/j, for irrelevant-do control.
+    include_k: bool = True
+    c: float = 0.7
+    x_k0: float = 0.5
+    u_k: float = 0.0
+    do_k_phase3: Optional[float] = None
 
     def validate(self) -> None:
         if self.t_phase1 < 1 or self.t_phase2 < 1 or self.t_phase3 < 2:
@@ -91,18 +102,24 @@ def simulate_episode(
     rng_xj = _stream(noise_seed, 2)
     rng_yi = _stream(noise_seed, 3)
     rng_yj = _stream(noise_seed, 4)
+    rng_xk = _stream(noise_seed, 5)
+    rng_yk = _stream(noise_seed, 6)
 
     x_i = np.zeros(total, dtype=float)
     x_j = np.zeros(total, dtype=float)
     r_state = np.zeros(total, dtype=float)
     y_i = np.zeros(total, dtype=float)
     y_j = np.zeros(total, dtype=float)
+    x_k = np.zeros(total, dtype=float)
+    y_k = np.zeros(total, dtype=float)
     do_i = np.full(total, np.nan, dtype=float)  # NaN = no intervention
     do_j = np.full(total, np.nan, dtype=float)
+    do_k = np.full(total, np.nan, dtype=float)
 
     xi = float(config.x_i0)
     xj = float(config.x_j0)
     r = float(r0)
+    xk = float(config.x_k0) if config.include_k else 0.0
 
     for t in range(total):
         in_phase1 = t < config.t_phase1
@@ -113,8 +130,14 @@ def simulate_episode(
             di, dj = 0.0, 0.0
         else:
             di, dj = np.nan, float(config.do_xj_phase3)
+        dk = (
+            float(config.do_k_phase3)
+            if (config.include_k and config.do_k_phase3 is not None and not in_phase1 and not in_phase2)
+            else np.nan
+        )
         do_i[t] = di
         do_j[t] = dj
+        do_k[t] = dk
 
         # Transition order step 1: apply current-time intervention before
         # recording and before the relation-state update.
@@ -122,30 +145,37 @@ def simulate_episode(
             xi = float(di)
         if not np.isnan(dj):
             xj = float(dj)
+        if not np.isnan(dk):
+            xk = float(dk)
 
         x_i[t] = xi
         x_j[t] = xj
+        x_k[t] = xk
         r_state[t] = r
 
         if noise_seed is None:
-            eta_i = eta_j = eps_i = eps_j = zeta = 0.0
+            eta_i = eta_j = eta_k = eps_i = eps_j = eps_k = zeta = 0.0
         else:
             eta_i = float(rng_yi.standard_normal())
             eta_j = float(rng_yj.standard_normal())
+            eta_k = float(rng_yk.standard_normal())
             eps_i = float(rng_xi.standard_normal())
             eps_j = float(rng_xj.standard_normal())
+            eps_k = float(rng_xk.standard_normal())
             zeta = float(rng_r.standard_normal())
 
         y_i[t] = xi + config.sigma_y * eta_i
         y_j[t] = xj + config.sigma_y * eta_j
+        y_k[t] = xk + config.sigma_y * eta_k
 
         # Transition step 3: relation update uses the clamped/current x values.
         r_next = config.alpha * r + config.beta * xi * xj + config.gamma * zeta
         # Transition step 4: endpoint updates use r_t and current x_j(t).
         xi_next = config.a * xi + r * xj + config.u_i + config.sigma_x * eps_i
         xj_next = config.b * xj + config.u_j + config.sigma_x * eps_j
+        xk_next = config.c * xk + config.u_k + config.sigma_x * eps_k if config.include_k else 0.0
 
-        xi, xj, r = xi_next, xj_next, r_next
+        xi, xj, xk, r = xi_next, xj_next, xk_next, r_next
 
     return {
         "config": asdict(config),
@@ -156,8 +186,11 @@ def simulate_episode(
         "r_state": r_state,
         "y_i": y_i,
         "y_j": y_j,
+        "x_k": x_k,
+        "y_k": y_k,
         "do_i": do_i,
         "do_j": do_j,
+        "do_k": do_k,
         "phase2_start": config.t_phase2_start,
         "phase3_start": config.t_phase3_start,
     }
@@ -166,21 +199,48 @@ def simulate_episode(
 def observable_view(result: Dict[str, Any]) -> Dict[str, Any]:
     """The only model-visible fields: observations and intervention flags.
 
-    Deliberately excludes r_state, r0, noise_seed, and any episode label/seed.
+    Deliberately excludes r_state, r0, noise_seed, episode_id, and manifest fields.
     """
-    return {
+    view = {
         "y_i": result["y_i"].copy(),
         "y_j": result["y_j"].copy(),
         "do_i": result["do_i"].copy(),
         "do_j": result["do_j"].copy(),
     }
+    if "y_k" in result and result.get("config", {}).get("include_k", True):
+        view["y_k"] = result["y_k"].copy()
+        view["do_k"] = result["do_k"].copy()
+    return view
 
 
-def simulate_ab(config: ProbeConfig, noise_seed: Optional[int] = None) -> Dict[str, Any]:
-    """Run A/B pair. Same noise_seed gives paired common random numbers by design."""
-    a = simulate_episode(config, config.r0_a, noise_seed=noise_seed)
-    b = simulate_episode(config, config.r0_b, noise_seed=noise_seed)
-    return {"A": a, "B": b, "paired_common_random_numbers": noise_seed is not None}
+def simulate_ab(
+    config: ProbeConfig,
+    noise_seed: Optional[int] = None,
+    paired: bool = True,
+    noise_seed_b: Optional[int] = None,
+) -> Dict[str, Any]:
+    """Run A/B pair.
+
+    paired=True and noise_seed given: common random numbers (CRN) diagnostic.
+    paired=False: B gets a separate noise stream (if noise_seed_b is None,
+    derived deterministically as noise_seed+1000003); not CRN.
+    """
+    if paired:
+        seed_a, seed_b = noise_seed, noise_seed
+    else:
+        seed_a = noise_seed
+        seed_b = noise_seed_b if noise_seed_b is not None else (
+            None if noise_seed is None else int(noise_seed) + 1_000_003
+        )
+    a = simulate_episode(config, config.r0_a, noise_seed=seed_a)
+    b = simulate_episode(config, config.r0_b, noise_seed=seed_b)
+    return {
+        "A": a,
+        "B": b,
+        "paired_common_random_numbers": bool(paired and noise_seed is not None),
+        "seed_a": seed_a,
+        "seed_b": seed_b,
+    }
 
 
 def phase1_evidence_max_abs_diff(pair: Dict[str, Any]) -> float:
@@ -216,6 +276,144 @@ def phase3_oracle_max_abs_diff(pair: Dict[str, Any]) -> float:
     return float(np.max(np.abs(a["x_i"][start:] - b["x_i"][start:])))
 
 
+def config_sha256(config: ProbeConfig) -> str:
+    payload = json.dumps(asdict(config), sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _array_sha256(arr: np.ndarray) -> str:
+    return hashlib.sha256(np.ascontiguousarray(arr).tobytes()).hexdigest()
+
+
+def build_manifest(
+    config: ProbeConfig,
+    pair: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Audit manifest: config hash, environment, CRN policy, optional output hashes."""
+    cfg_dict = asdict(config)
+    manifest: Dict[str, Any] = {
+        "generator_version": GENERATOR_VERSION,
+        "python_version": platform.python_version(),
+        "numpy_version": np.__version__,
+        "config": cfg_dict,
+        "config_sha256": config_sha256(config),
+        "phase_lengths": [config.t_phase1, config.t_phase2, config.t_phase3],
+        "boundary_order": "do_before_record_and_relation_update",
+        "phase3_do_semantics": "sustained_do_xj_replaces_equation",
+        "crn_policy": "paired_common_random_numbers_only_for_diagnostic; independent_noise_required_for_formal_eval",
+        "model_input_fields": ["y_i", "y_j", "do_i", "do_j", "y_k", "do_k"],
+        "forbidden_model_inputs": ["r_state", "r0", "noise_seed", "episode_id", "manifest", "seed", "filename"],
+    }
+    if pair is not None:
+        manifest["paired_common_random_numbers"] = bool(pair.get("paired_common_random_numbers", False))
+        manifest["seed_a"] = pair.get("seed_a")
+        manifest["seed_b"] = pair.get("seed_b")
+        manifest["observable_hashes"] = {}
+        for ep in ("A", "B"):
+            for key in ("y_i", "y_j", "y_k", "do_i", "do_j", "do_k"):
+                if key in pair[ep]:
+                    manifest["observable_hashes"][f"{ep}.{key}"] = _array_sha256(pair[ep][key])
+    return manifest
+
+
+def known_dynamics_r0_estimate(config: ProbeConfig, result: Dict[str, Any]) -> Dict[str, Any]:
+    """Phase-I OLS estimate of r0 for known dynamics (requires beta=gamma=0, y=x).
+
+    Model: x_i(t+1)-a*x_i(t)-u_i = r0 * alpha^t * x_j(t) + sigma_x eps.
+    """
+    if config.beta != 0.0 or config.gamma != 0.0:
+        raise ValueError("known_dynamics_r0_estimate requires beta=0 and gamma=0")
+    if config.sigma_y != 0.0:
+        raise ValueError("known_dynamics_r0_estimate requires noiseless y=x (sigma_y=0)")
+    t1 = config.t_phase1
+    if t1 < 2:
+        return {"identifiable": False, "reason": "phase1_too_short", "excitation_energy": 0.0}
+    t_idx = np.arange(t1 - 1)
+    x_i = result["x_i"]
+    x_j = result["x_j"]
+    z = (config.alpha ** t_idx) * x_j[:t1 - 1]
+    response = x_i[1:t1] - config.a * x_i[:t1 - 1] - config.u_i
+    denom = float(np.dot(z, z))
+    if denom < 1e-12:
+        return {
+            "identifiable": False,
+            "reason": "no_excitation_sum_xj2_zero",
+            "excitation_energy": denom,
+            "r0_hat": None,
+            "se": None,
+        }
+    r_hat = float(np.dot(z, response) / denom)
+    se = float(config.sigma_x / np.sqrt(denom)) if config.sigma_x > 0 else 0.0
+    return {
+        "identifiable": True,
+        "reason": "excited",
+        "excitation_energy": denom,
+        "r0_hat": r_hat,
+        "se": se,
+        "ci95": [r_hat - 1.96 * se, r_hat + 1.96 * se],
+    }
+
+
+def unknown_dynamics_design_rank(config: ProbeConfig, result: Dict[str, Any]) -> Dict[str, Any]:
+    """Check local design rank for (a, r0, u_i) in Phase I (requires beta=0).
+
+    Design columns: [x_i(t), alpha^t*x_j(t), 1] for t=0..T1-2.
+    If x_j is constant and alpha=1, the r0 and u_i columns are collinear:
+    only r0+u_i is identifiable without further assumptions.
+    """
+    if config.beta != 0.0 or config.gamma != 0.0:
+        raise ValueError("unknown_dynamics_design_rank requires beta=0 and gamma=0")
+    t1 = config.t_phase1
+    t_idx = np.arange(t1 - 1)
+    x_i = result["x_i"]
+    x_j = result["x_j"]
+    design = np.column_stack([
+        x_i[:t1 - 1],
+        (config.alpha ** t_idx) * x_j[:t1 - 1],
+        np.ones(t1 - 1),
+    ])
+    rank = int(np.linalg.matrix_rank(design, tol=1e-9))
+    return {
+        "rank": rank,
+        "n_columns": 3,
+        "all_three_identifiable_linearized": bool(rank == 3),
+        "r0_and_ui_columns_collinear": bool(
+            np.linalg.matrix_rank(design[:, [1, 2]], tol=1e-9) < 2
+        ),
+        "note": "local design rank only; nonlinear/global identifiability needs separate analysis",
+    }
+
+
+def history_future_mismatch_control(pair: Dict[str, Any]) -> Dict[str, float]:
+    """Fixture-level alignment control using a deterministic sign predictor.
+
+    The predictor reads only observable Phase-I history and predicts the sign of
+    the Phase-III x_i readout. Aligned pairing should be correct; cross-episode
+    history/future mismatch should degrade. This is a leakage/alignment control,
+    not a learned model.
+    """
+    t1 = pair["A"]["phase2_start"]
+    t3 = pair["A"]["phase3_start"]
+
+    def pred_sign(ep: Dict[str, Any]) -> float:
+        return 1.0 if ep["y_i"][t1 - 1] >= 0 else -1.0
+
+    def actual_sign(ep: Dict[str, Any]) -> float:
+        return 1.0 if ep["x_i"][t3 + 1] >= 0 else -1.0
+
+    aligned = float(pred_sign(pair["A"]) == actual_sign(pair["A"])) + float(
+        pred_sign(pair["B"]) == actual_sign(pair["B"])
+    )
+    mismatched = float(pred_sign(pair["A"]) == actual_sign(pair["B"])) + float(
+        pred_sign(pair["B"]) == actual_sign(pair["A"])
+    )
+    return {
+        "aligned_correct_out_of_2": aligned,
+        "mismatched_correct_out_of_2": mismatched,
+        "degraded_under_mismatch": bool(aligned > mismatched),
+    }
+
+
 def run_correctness_checks(config: Optional[ProbeConfig] = None) -> Dict[str, Any]:
     """Deterministic correctness checks only; no training or sampling."""
     cfg = config or ProbeConfig()
@@ -240,6 +438,40 @@ def run_correctness_checks(config: Optional[ProbeConfig] = None) -> Dict[str, An
     no_exc_pair = simulate_ab(no_exc, noise_seed=None)
     no_exc_p1 = phase1_evidence_max_abs_diff(no_exc_pair)
 
+    # Non-ancestor node k intervention must not alter target edge readout.
+    cfg_k0 = ProbeConfig(**{**asdict(cfg), "do_k_phase3": None})
+    cfg_k1 = ProbeConfig(**{**asdict(cfg), "do_k_phase3": 7.0})
+    k0 = simulate_episode(cfg_k0, cfg_k0.r0_a, noise_seed=None)
+    k1 = simulate_episode(cfg_k1, cfg_k1.r0_a, noise_seed=None)
+    non_ancestor_invariant = bool(
+        np.array_equal(k0["y_i"], k1["y_i"])
+        and np.array_equal(k0["y_j"], k1["y_j"])
+        and np.array_equal(k0["x_i"], k1["x_i"])
+        and np.array_equal(k0["x_j"], k1["x_j"])
+        and np.array_equal(k0["r_state"], k1["r_state"])
+    )
+
+    # Independent-noise evaluation must not be CRN; Phase II observations differ
+    # once sigma_y > 0 because A/B noise streams are independent.
+    noisy_cfg = ProbeConfig(**{**asdict(cfg), "sigma_x": 1e-3, "sigma_y": 1e-3})
+    indep = simulate_ab(noisy_cfg, noise_seed=123, paired=False)
+    crn = simulate_ab(noisy_cfg, noise_seed=123, paired=True)
+    indep_phase2_diff = float(np.max(np.abs(
+        indep["A"]["y_i"][indep["A"]["phase2_start"]:indep["A"]["phase3_start"]]
+        - indep["B"]["y_i"][indep["B"]["phase2_start"]:indep["B"]["phase3_start"]]
+    )))
+    crn_phase2_diff = float(np.max(np.abs(
+        crn["A"]["y_i"][crn["A"]["phase2_start"]:crn["A"]["phase3_start"]]
+        - crn["B"]["y_i"][crn["B"]["phase2_start"]:crn["B"]["phase3_start"]]
+    )))
+
+    known_cfg = ProbeConfig(**{**asdict(cfg), "beta": 0.0, "gamma": 0.0})
+    known_ep = simulate_episode(known_cfg, known_cfg.r0_a, noise_seed=None)
+    known = known_dynamics_r0_estimate(known_cfg, known_ep)
+    unknown_rank = unknown_dynamics_design_rank(known_cfg, known_ep)
+    mismatch = history_future_mismatch_control(pair)
+    manifest = build_manifest(cfg, pair)
+
     checks = {
         "phase1_evidence_max_abs_diff": p1_diff,
         "phase1_evidence_present": bool(p1_diff > 0.0),
@@ -262,6 +494,15 @@ def run_correctness_checks(config: Optional[ProbeConfig] = None) -> Dict[str, An
         "zero_relation_ablation_passes": bool(zero_diff == 0.0),
         "no_excitation_phase1_max_abs_diff": no_exc_p1,
         "no_excitation_unidentifiable_expected": bool(no_exc_p1 == 0.0),
+        "non_ancestor_do_invariant": non_ancestor_invariant,
+        "crn_phase2_diff_should_be_zero": crn_phase2_diff,
+        "independent_noise_phase2_diff_should_be_nonzero": indep_phase2_diff,
+        "independent_noise_phase2_nonzero": bool(indep_phase2_diff > 0.0),
+        "known_dynamics_r0_identifiable": bool(known["identifiable"]),
+        "known_dynamics_r0_hat": known.get("r0_hat"),
+        "unknown_dynamics_design_rank": unknown_rank,
+        "history_future_mismatch": mismatch,
+        "manifest_config_sha256": manifest["config_sha256"],
         "phase_lengths": [cfg.t_phase1, cfg.t_phase2, cfg.t_phase3],
         "boundary_order": "do_before_record_and_relation_update",
     }
