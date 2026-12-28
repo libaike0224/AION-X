@@ -11,12 +11,12 @@
 ## 文件与 SHA-256（本地计算，提交后以 commit 内文件为准）
 | 路径 | sha256 |
 |---|---|
-| protocol/00_24_DIAG_01_protocol_v0.3.md | 0b60a33998ccacbff5f51b01092a25afe87741be1901f88267f2f0e53b90c17c |
-| protocol/candidate_constants.json | b2a593accfe643c42e650553532d69fe0d7328c6f4d9bb27e158473ca35c68df |
-| protocol/make_seed_manifest.py | 13b91a37451db25873b394c54a91d559c4978737cedf3a0352c5be70b9ecf81d |
+| protocol/00_24_DIAG_01_protocol_v0.3.md | 437323ac959476262fe3900a923b3d82266c165f4ed4c37bd8ce4ee9039d53b2 |
+| protocol/candidate_constants.json | 5f194cdd04e6b31b7e753a5cb80e4daef85800a4c4ba8eb74a102364e257cd70 |
+| protocol/make_seed_manifest.py | cdc31c1de97c5897161d4051814e832efab25e093cd7b917a7a3f8addc4e11bd |
 | protocol/seed_manifest.json | 15681b6d23dfd905de7605ea0a70da170b4676852367094811c97c83e72afbfb |
 | protocol/seed_manifest.sha256 | 498364a6873c163ed1fca3c227eaeb018c5cbe2116a49294f73f667e24e5a230 |
-| aionx/diagnostics/diag01_oracle_slow.py | e1646b88e4fa83c5921044b172c2f00936100cd15238b44b9702ab3d05befc6b |
+| aionx/diagnostics/diag01_oracle_slow.py | 672363078ca0dd31159756e05a1033cf5e3f195c731d81ee13bddcb07dcfba16 |
 | aionx/diagnostics/diag01_dual_channel.py | c91153ab5503726f43372e0e45fd28d26ef246074b0dc1339eed219a6c192228 |
 | aionx/diagnostics/diag01_n4_analysis.py | 567a3ba7a069e673599a87d61ce2b43601a43a1fff23ed04a1f01cec7e557b66 |
 | aionx/diagnostics/__init__.py | a243f7e87191eeeaa6551fa6452c9ee1842fabe4c5d98b2bf7a3c2faabc00159 |
